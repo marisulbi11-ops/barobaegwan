@@ -842,7 +842,8 @@ CSS = r"""
 }
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.66;
-  -webkit-font-smoothing:antialiased;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(92px + env(safe-area-inset-bottom));
+  word-break:keep-all;overflow-wrap:break-word}
 img,svg{max-width:100%}
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -1680,8 +1681,7 @@ def request_form(root: str) -> str:
   </div>
   <label class="agree">
     <input type="checkbox" id="fAgree" required>
-    <span>개인정보 수집·이용에 동의합니다. (항목: 연락처·지역·증상 / 보유: 상담 완료 후 3개월)
-    <a href="{root}privacy.html">자세히</a></span>
+    <span>개인정보 수집·이용에 동의합니다 (항목: 연락처·지역·증상 / 보유 3개월). <a href="{root}privacy.html">자세히</a></span>
   </label>
   <div class="err" id="formErr"></div>
   <button class="submit-btn" type="submit">문자로 접수하기</button>
