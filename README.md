@@ -10,7 +10,8 @@
 ## 구성
 
 ```
-index.html                    메인 (5대 분야 / 실제 시공 사진 / 투명 견적 4단계 / 견적 접수 폼 / FAQ)
+index.html                    메인 (첫 화면 대형 전화 버튼 / 전문 분야 6종 카드 / 고단가 4종 강조 /
+                              접수 폼 / 쉬운 말 설명 / 견적 기준 / 신뢰 안내 / 지역 링크 / FAQ)
 services/nusu.html            💧 누수탐지
 services/hasugu.html          🌀 하수구·고압세척
 services/bangsu.html          🛡️ 방수공사
@@ -22,8 +23,9 @@ privacy.html                  개인정보처리방침 (접수 폼 수집 항목
 404.html                      오류 페이지 (noindex)
 sitemap.xml                   URL 208개
 robots.txt                    Sitemap 안내
-assets/style.css              공통 디자인 (딥 네이비 #0c2238 / 블루 #1665d8 / 앰버 #f59e0b)
-assets/main.js                접수 폼 동작 (지역·증상 자동 채움, 문자/엔드포인트 전송, GA4 전환 이벤트)
+assets/style.css              공통 디자인 (네이비 #123556 / 노랑 #FFC107, 모바일 우선)
+assets/cases/thumbs/          카드·지역 페이지용 520px 썸네일 (build.py가 자동 생성)
+assets/main.js                접수 폼 동작 (3항목 검증, 문자 앱 호출 + 원클릭 복사, GA4 이벤트)
 assets/favicon.svg            파비콘
 assets/cases/                 실제 시공 사진 70장 (업종별 14장) + cases.json 목록
 build.py                      생성 스크립트
@@ -62,6 +64,17 @@ canonical, og:url, og:image, sitemap.xml, robots.txt가 함께 갱신됩니다.
 값을 채우면 **모든 HTML `<head>`**에 자동으로 들어갑니다. GA4는 `assets/main.js`의
 접수 폼 제출 처리에서 `gtag('event','generate_lead', {lead_source, form_id, area, task, send_method})`를
 정상 접수 시 1회 발화합니다(Endpoint 성공 / 문자 전송 / 복사 안내 각 경로).
+
+## 모바일 전환(CRO) 규칙 — 수정할 때 지킬 것
+
+- 첫 화면에 대표 번호 `010-9802-7755`가 대형 노란 버튼(`.call-big`)으로 보여야 합니다. 버튼 높이 88px 이상, 번호 29~38px.
+- 모든 페이지 하단에 고정 상담 바(`.bottom-bar`, 높이 58px 버튼 2개: 전화 / 사진 상담)를 둡니다. `position:fixed`, `body` 하단 여백 92px.
+- 본문 글자는 모바일에서 16px 이상, 버튼·터치 영역은 48px 이상을 유지합니다.
+- 영문 섹션 소제목(kicker)은 쓰지 않습니다.
+- 전문 분야 카드는 2열(모바일)·3열(760px 이상), 각 카드에 실제 시공 사진 썸네일을 넣습니다.
+- 접수 폼 필수 항목은 **지역·증상·연락처 3개**입니다. 작업 종류는 숨은 필드(`#fType`)로 넘기고, 제출 시 `sms:01098027755?body=` 로 문자 앱을 열며 원클릭 복사 버튼을 함께 제공합니다.
+- 무료 범위 문구는 **"전화·사진 사전 상담은 무료 / 현장 점검·시공 비용은 작업 전 안내"** 로 통일합니다. "무료 방문"처럼 출장비까지 무료로 읽히는 표현은 쓰지 않습니다.
+- 웹폰트(Pretendard CDN 등)는 쓰지 않습니다. 약 3.8MB를 차지해 모바일 첫 로딩을 크게 늦춥니다(시스템 한글 폰트 사용).
 
 ## 지역 공공데이터 (복제 페이지 차별화)
 
@@ -115,4 +128,6 @@ python3 cases_pick.py      # 필터·리사이즈 → assets/cases/ + cases.json
 2. GA4 속성 생성 후 `--ga4`로 측정 ID 삽입, 전환 이벤트 `generate_lead` 확인
 3. 네이버 플레이스(비즈니스) 등록과 사이트 주소 연결
 4. 사업자 정보(상호·대표·사업자등록번호·주소) 푸터 반영
-5. 접수 폼 실제 수신 테스트 (테스트 접수 1건 넣어 확인)
+5. 접수 폼 서버 수신 연결 — 현재 `FORM_ENDPOINT`가 비어 있어 문자 앱 호출 + 복사 방식으로만 동작합니다.
+   Formspree 등 수신 주소를 넣고 재빌드하면 서버 전송으로 바뀝니다(테스트 접수 1건으로 확인 필요).
+6. 출장비·무료 범위와 당일 방문 가능 기준(지역·시간대)을 정해 문구에 반영
