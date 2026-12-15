@@ -1776,7 +1776,7 @@ def plumber_ld(area_name: str | None = None) -> dict:
         "name": BRAND,
         "url": url_for(""),
         "description": "전국 누수탐지, 하수구 고압세척, 방수공사, 배관 수리, 배관 신설 전문 시공",
-        "areaServed": [{"@type": "AdministrativeArea", "name": f"{k} {v['full']}"} for k, v in SIDO_META.items()],
+        "areaServed": [{"@type": "AdministrativeArea", "name": v["full"]} for v in SIDO_META.values()],
         "serviceType": [s["name"] for s in SERVICES],
         "knowsLanguage": "ko",
     }
