@@ -124,7 +124,7 @@ def main():
             clean.paste(im)
             name = f"case-{cat}-{n:02d}.jpg"
             clean.save(OUT / name, "JPEG", quality=80, optimize=True, progressive=True)
-            saved.append({"file": name, "w": clean.size[0], "h": clean.size[1], "post": it["post"]})
+            saved.append({"file": name, "w": clean.size[0], "h": clean.size[1]})
         out[cat] = saved
         print(f"{cat:8s} {len(saved):2d}장")
 

@@ -1131,6 +1131,10 @@ def phone_link():
     return "tel:" + re.sub(r"[^0-9+]", "", PHONE)
 
 
+def tel_href(number: str) -> str:
+    return "tel:" + re.sub(r"[^0-9]", "", number)
+
+
 def jsonld_block(obj) -> str:
     return ('<script type="application/ld+json">'
             + json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
@@ -1798,7 +1802,7 @@ def nearby_regions(region, n=4):
 def water_section(region, short: str) -> str:
     """관할 수도사업소·대표 전화·누수 요금 감면 안내 (지역 공공데이터)"""
     w = water_info(region)
-    tel = "tel:" + re.sub(r"[^0-9]", "", w["phone"])
+    tel = tel_href(w["phone"])
     src_links = " · ".join(
         f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in w["sources"]
     )
@@ -2069,6 +2073,25 @@ def build_area_hub():
         )
 
     crumbs = crumbs_html([("홈", "index.html"), ("지역별 안내", None)], root)
+    pub_rows = "".join(
+        f'<tr><td><a href="{r["slug"]}-nusu.html">{e(r["name"])}</a></td>'
+        f'<td>{e(water_info(r)["office"])}</td>'
+        f'<td><a href="{tel_href(water_info(r)["phone"])}">{e(water_info(r)["phone"])}</a></td></tr>'
+        for r in REGIONS
+    )
+    pub_table = f'''<section class="section tight">
+  <div class="wrap">
+    <p class="kicker">Public data</p>
+    <h2 class="sec-title">지역별 관할 수도사업소·대표 전화</h2>
+    <p class="sec-sub">수도 요금과 누수 신고는 지자체 수도사업소 업무입니다. 40개 지역 기준으로 공식 안내를 정리했습니다(확인일 {DATA_CHECKED}).
+      지역을 누르면 해당 지역 누수탐지 안내로 이동합니다.</p>
+    <div class="table-card"><table>
+      <thead><tr><th>지역</th><th>관할 수도사업소</th><th>대표 전화</th></tr></thead>
+      <tbody>{pub_rows}</tbody>
+    </table></div>
+  </div>
+</section>
+'''
     body = f"""{crumbs}
 <section class="area-hero">
   <div class="wrap">
@@ -2080,6 +2103,7 @@ def build_area_hub():
 </section>
 <div class="wrap">
 {''.join(groups)}
+{pub_table}
 </div>
 """
     return page(
@@ -2119,6 +2143,7 @@ def build_privacy():
         <li>필수: 연락처, 지역(시·구·동), 증상 설명, 필요한 작업</li>
         <li>선택: 현장 사진</li>
         <li>자동 수집: 접수 경로(페이지 주소), 접수 시각</li>
+        <li>통계 도구(Google Analytics 4)를 통한 방문 기록: 접속 기기·브라우저, 방문 페이지, 유입 경로, 대략적인 지역. 쿠키를 사용하며 개인을 식별하는 데 쓰지 않습니다.</li>
       </ul>
     </div>
 
