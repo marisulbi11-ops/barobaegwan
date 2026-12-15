@@ -4,115 +4,161 @@
   var cfg = {};
   try { cfg = JSON.parse(cfgEl.textContent || '{}'); } catch (e) { cfg = {}; }
 
-  // GA4 전환 이벤트 — 접수 폼이 정상 처리되면 generate_lead 1회 발화
+  // GA4 이벤트 (측정 ID가 설정된 경우에만 실제 전송)
+  function track(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params || {});
+  }
+
   var leadSent = false;
   function trackLead(area, task, method) {
     if (leadSent) return;
     leadSent = true;
-    if (typeof window.gtag !== 'function') return;
-    window.gtag('event', 'generate_lead', {
-      currency: 'KRW',
-      value: 0,
-      lead_source: 'website_form',
-      form_id: 'reqForm',
-      area: area || '',
-      task: task || '',
-      send_method: method
+    track('generate_lead', {
+      currency: 'KRW', value: 0, lead_source: 'website_form',
+      form_id: 'reqForm', area: area || '', task: task || '', send_method: method
     });
   }
 
-  // 접수 폼
+  // 전화 걸기 버튼 클릭 추적
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+    if (a) track('phone_click', { page: location.pathname, link_text: (a.textContent || '').trim().slice(0, 40) });
+  }, true);
+
   var form = document.getElementById('reqForm');
-  if (form) {
-    var fArea = document.getElementById('fArea');
-    var fType = document.getElementById('fType');
-    var fDesc = document.getElementById('fDesc');
-    var fPhone = document.getElementById('fPhone');
-    var fAgree = document.getElementById('fAgree');
-    var fFile = document.getElementById('fPhoto');
-    var result = document.getElementById('formResult');
-    var err = document.getElementById('formErr');
-    var copyBtn = document.getElementById('copyBtn');
-    var lastText = '';
+  if (!form) return;
 
-    var q = new URLSearchParams(location.search);
-    if (q.get('area') && fArea) fArea.value = q.get('area');
-    if (q.get('task') && fType) {
-      for (var i = 0; i < fType.options.length; i++) {
-        if (fType.options[i].value === q.get('task')) fType.selectedIndex = i;
-      }
+  var fArea = document.getElementById('fArea');
+  var fDesc = document.getElementById('fDesc');
+  var fPhone = document.getElementById('fPhone');
+  var fAgree = document.getElementById('fAgree');
+  var fType = document.getElementById('fType');
+  var fFile = document.getElementById('fPhoto');
+  var result = document.getElementById('formResult');
+  var err = document.getElementById('formErr');
+  var copyBtn = document.getElementById('copyBtn');
+  var smsBtn = document.getElementById('smsBtn');
+  var lastText = '';
+
+  // 지역·작업 안내 링크에서 넘어온 값 채우기
+  var q = new URLSearchParams(location.search);
+  if (q.get('area') && fArea && !fArea.value) fArea.value = q.get('area');
+  if (q.get('task') && fType) fType.value = q.get('task');
+
+  function showErr(text) {
+    if (!err) return;
+    err.textContent = text || '';
+    err.classList.toggle('show', !!text);
+  }
+
+  function sendText() {
+    var p = (cfg.phone || '010-9802-7755').replace(/[^0-9]/g, '');
+    if (!p) return false;
+    location.href = 'sms:' + p + '?body=' + encodeURIComponent(lastText);
+    return true;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var area = (fArea && fArea.value || '').trim();
+    var desc = (fDesc && fDesc.value || '').trim();
+    var phone = (fPhone && fPhone.value || '').trim();
+    var task = (fType && fType.value || '').trim();
+
+    if (!area || !desc || !phone) {
+      showErr('지역, 증상, 연락처를 모두 입력해 주세요.');
+      (!area ? fArea : !desc ? fDesc : fPhone).focus();
+      return;
     }
-
-    function show(text, isError) {
-      if (!result) return;
-      result.textContent = text;
-      result.classList.add('show');
-      if (err) { err.classList.toggle('show', !!isError); err.textContent = isError ? '입력하지 않은 항목이 있습니다.' : ''; }
+    if (fAgree && !fAgree.checked) {
+      showErr('개인정보 수집·이용에 동의해 주세요.');
+      fAgree.focus();
+      return;
     }
+    showErr('');
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var area = (fArea.value || '').trim();
-      var desc = (fDesc.value || '').trim();
-      var phone = (fPhone.value || '').trim();
-      if (!area || !desc || !phone) { show('', true); return; }
-      if (fAgree && !fAgree.checked) { show('', true); if (err) err.textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
-      if (err) err.classList.remove('show');
+    var photos = fFile && fFile.files ? fFile.files.length : 0;
+    lastText = '[바로배관 견적 문의]'
+      + '\n연락처: ' + phone
+      + '\n지역: ' + area
+      + '\n증상: ' + desc
+      + (task ? '\n작업: ' + task : '')
+      + (photos ? '\n사진: ' + photos + '장 (문자로 함께 보내주세요)' : '')
+      + '\n접수 페이지: ' + location.href;
 
-      var payload = {
-        area: area, task: fType.value, desc: desc, phone: phone,
-        page: location.href, at: new Date().toISOString()
-      };
-      lastText = '[바로배관 견적 접수]\n지역: ' + area + '\n작업: ' + fType.value +
-                 '\n증상: ' + desc + '\n연락처: ' + phone +
-                 (fFile && fFile.files.length ? '\n사진: ' + fFile.files.length + '장 (문자로 함께 보내주세요)' : '');
+    var payload = { area: area, task: task, desc: desc, phone: phone, page: location.href, at: new Date().toISOString() };
 
-      if (cfg.endpoint) {
-        fetch(cfg.endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).then(function (r) {
-          if (!r.ok) throw new Error('http ' + r.status);
-          trackLead(area, fType.value, 'endpoint');
-          show('✅ 접수가 완료되었습니다. 담당 기사가 확인 후 연락드립니다.');
-        }).catch(function () {
-          show('전송이 지연되고 있습니다. 아래 내용을 복사해 문자로 보내주시면 바로 확인합니다.');
-          if (copyBtn) copyBtn.style.display = 'inline-block';
-        });
-        return;
-      }
-
-      if (cfg.phone) {
-        var p = cfg.phone.replace(/[^0-9]/g, '');
-        trackLead(area, fType.value, 'sms');
-        show('문자 앱으로 접수 내용을 전달합니다.\n\n' + lastText);
-        location.href = 'sms:' + p + '?body=' + encodeURIComponent(lastText);
-        return;
-      }
-
-      trackLead(area, fType.value, 'copy');
-      show('아래 접수 내용을 복사해 문자·카카오톡으로 보내주세요.\n\n' + lastText);
-      if (copyBtn) copyBtn.style.display = 'inline-block';
-    });
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        var text = lastText || (result ? result.textContent : '');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            copyBtn.textContent = '복사되었습니다 ✓';
-            setTimeout(function () { copyBtn.textContent = '접수 내용 복사'; }, 2000);
-          });
+    if (cfg.endpoint) {
+      fetch(cfg.endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        trackLead(area, task, 'endpoint');
+        if (result) {
+          result.textContent = '접수가 완료되었습니다. 담당 기사가 확인 후 연락드립니다.\n\n' + lastText;
+          result.classList.add('show');
         }
+      }).catch(function () {
+        trackLead(area, task, 'sms');
+        if (result) {
+          result.textContent = '전송이 지연되고 있습니다. 아래 내용을 복사해 문자로 보내주시면 바로 확인합니다.\n\n' + lastText;
+          result.classList.add('show');
+        }
+        if (copyBtn) copyBtn.hidden = false;
       });
+      return;
     }
 
-    if (fFile) {
-      fFile.addEventListener('change', function () {
-        var hint = document.getElementById('photoHint');
-        if (hint) hint.textContent = fFile.files.length ? fFile.files.length + '장 선택됨' : '선택된 파일 없음';
-      });
+    trackLead(area, task, 'sms');
+    if (result) {
+      result.textContent = '문자 앱이 열리면 그대로 보내주세요. 열리지 않으면 아래 [접수 내용 복사] 후 010-9802-7755로 보내주시면 됩니다.\n\n' + lastText;
+      result.classList.add('show');
     }
+    if (copyBtn) copyBtn.hidden = false;
+    sendText();
+    if (result) result.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  if (smsBtn) {
+    smsBtn.addEventListener('click', function () {
+      if (!lastText) { form.requestSubmit ? form.requestSubmit() : form.submit(); return; }
+      sendText();
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = lastText || (result ? result.textContent : '');
+      if (!text) return;
+      function done() {
+        copyBtn.textContent = '복사되었습니다 ✓';
+        setTimeout(function () { copyBtn.textContent = '접수 내용 복사'; }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+      } else {
+        legacyCopy(text, done);
+      }
+    });
+  }
+
+  function legacyCopy(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch (e) { /* noop */ }
+    document.body.removeChild(ta);
+  }
+
+  if (fFile) {
+    fFile.addEventListener('change', function () {
+      var hint = document.getElementById('photoHint');
+      if (hint) hint.textContent = fFile.files.length ? fFile.files.length + '장 선택됨' : '선택된 파일 없음';
+    });
   }
 })();

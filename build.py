@@ -87,7 +87,7 @@ SERVICES = [
         "home_desc": "아랫집 천장 물 자국, 계량기 미세 회전, 보일러 압력 저하. 계통을 분리해 누수 지점을 먼저 특정합니다.",
         "lead": [
             "벽과 천장에 물 자국이 번지거나 아랫집에서 누수 연락이 오면, 원인을 모른 채 뜯는 것이 가장 큰 손실입니다. "
-            "바로배관은 계통을 분리해 누수 지점을 먼저 특정하고, 수리에 꼭 필요한 구간만 최소한으로 개방합니다.",
+            "바로배관은 계통을 분리해 누수 지점을 먼저 특정하고, 수리에 꼭 필요한 곳만 열고 보수합니다.",
             "급수·온수·난방·배수 계통을 나눠 점검해 배관 누수인지, 방수층 파손인지, 결로인지 구분한 뒤 "
             "작업 범위와 비용을 작업 전에 확정합니다.",
         ],
@@ -108,9 +108,9 @@ SERVICES = [
         ],
         "steps": [
             ("접수·사진 확인", "증상 사진과 계량기 상태, 아래층 피해 여부를 먼저 확인해 필요한 장비와 방문 시간을 정합니다."),
-            ("계통 분리·탐지", "급수·온수·난방·배수를 각각 분리해 어느 계통에서 새는지부터 좁힙니다."),
+            ("누수 지점 찾기", "급수·온수·난방·배수를 나눠 어디에서 새는지부터 좁힙니다."),
             ("지점 특정·견적 확정", "탐지 결과와 사진을 보여 드리고 보수 범위·마감 포함 여부를 작업 전에 확정합니다."),
-            ("최소 개방 보수", "필요한 구간만 열어 보수하고 미장·타일·도배 복구 후 가압·담수 테스트로 확인합니다."),
+            ("필요한 곳만 철거·보수", "원인을 찾은 뒤 필요한 구간만 열어 보수하고 미장·타일·도배 복구 후 가압·담수 테스트로 확인합니다."),
         ],
         "price": [
             ("출장·진단", "탐지 실패 시 정산 기준과 재방문 조건을 방문 전에 안내합니다."),
@@ -316,7 +316,7 @@ SERVICES = [
         ],
         "steps": [
             ("현장·도면 검토", "기존 설비 용량과 배관 위치, 구배 가능성을 도면과 실측으로 확인합니다."),
-            ("설계·견적 확정", "관경·구배·통기 계획과 자재, 홈파기 범위를 정리해 견적을 확정합니다."),
+            ("범위·견적 확정", "관경·구배·통기 계획과 자재, 홈파기 범위를 정리해 견적을 확정합니다."),
             ("시공", "바닥 홈파기와 배관 신설, 분배기·펌프 설치를 인테리어 공정에 맞춰 진행합니다."),
             ("테스트·마감", "통수·가압 테스트로 누수를 확인하고 몰탈·마감 복구까지 진행합니다."),
         ],
@@ -336,6 +336,82 @@ SERVICES = [
         ],
         "local_angle": "이런 {short} 환경에서는 기존 설비 용량과 구배, 통기관 조건을 먼저 확인해야 증설 후 역류·배수 지연이 생기지 않습니다.",
     },
+]
+
+# ── 소비자용 표현 / 홈 카드 데이터 ─────────────────────────────
+#   tag·meta는 title/description(메타데이터)에 쓰이므로 그대로 두고,
+#   화면에 보이는 문구만 쉬운 말로 따로 둡니다.
+SVC_EXTRA = {
+    "nusu": {
+        "plain": "누수 원인을 찾아 수리합니다",
+        "card_desc": "천장·벽·바닥 누수",
+        "photo": "case-nusu-02.jpg",
+        "hero_line": "아랫집 천장 물 자국, 계량기 회전, 보일러 압력 저하. 어디에서 새는지 먼저 찾고 필요한 곳만 고칩니다.",
+    },
+    "hasugu": {
+        "plain": "막힌 곳을 확인하고 뚫습니다",
+        "card_desc": "변기·싱크대·역류",
+        "photo": "case-hasugu-13.jpg",
+        "hero_line": "싱크대·화장실·상가 주방이 반복해서 막히면, 막힌 곳을 눈으로 확인하고 뚫은 뒤 다시 막히지 않게 점검합니다.",
+    },
+    "bangsu": {
+        "plain": "철거가 필요한지부터 확인합니다",
+        "card_desc": "욕실·베란다·옥상",
+        "photo": "case-bangsu-08.jpg",
+        "hero_line": "욕실·베란다·옥상 물 샘은 배관 문제인지 방수 문제인지에 따라 공사 범위가 달라집니다. 철거가 필요한지부터 확인합니다.",
+    },
+    "suri": {
+        "plain": "물 새는 곳을 바로 고칩니다",
+        "card_desc": "노후·파손·동파",
+        "photo": "case-suri-10.jpg",
+        "hero_line": "수도꼭지·밸브·변기·분배기 고장과 겨울철 동파를 그날 바로 고칩니다.",
+    },
+    "sinseol": {
+        "plain": "물이 잘 빠지도록 시공합니다",
+        "card_desc": "상가·주방·화장실",
+        "photo": "case-sinseol-05.jpg",
+        "hero_line": "상가 주방·화장실 증설에 따른 급배수 신설과 바닥 홈파기·배관 이설을 물이 잘 빠지도록 시공합니다.",
+    },
+}
+for _s in SERVICES:
+    _s.update(SVC_EXTRA[_s["slug"]])
+
+# 홈 첫 화면의 6개 아이콘 카드 (요구: 누수탐지·하수구 막힘·배관 수리·배관 신설·방수공사·고압세척)
+HOME_CARDS = [
+    ("누수탐지", "천장·벽·바닥 누수", "services/nusu.html",
+     "M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z", "case-nusu-02.jpg",
+     "바로배관 누수탐지 시공 현장 — 욕실 벽체 누수 확인 작업"),
+    ("하수구 막힘", "변기·싱크대·역류", "services/hasugu.html",
+     "M4 9h16M4 9a8 8 0 0 0 16 0M8 9v6a4 4 0 0 0 8 0V9", "case-hasugu-13.jpg",
+     "바로배관 하수구 막힘 해소 시공 현장 — 배수구 내부 확인"),
+    ("배관 수리", "노후·파손·동파", "services/suri.html",
+     "M14 4a4 4 0 0 0-5.2 5.2L4 14v6h6l4.8-4.8A4 4 0 0 0 20 10l-3 3-3-3 3-3a4 4 0 0 0-3-3z", "case-suri-10.jpg",
+     "바로배관 배관 수리 시공 현장 — 노후 배관·밸브 교체"),
+    ("배관 신설", "상가·주방·화장실", "services/sinseol.html",
+     "M4 20V9l8-5 8 5v11M4 20h16M9 20v-6h6v6", "case-sinseol-05.jpg",
+     "바로배관 배관 신설 시공 현장 — 바닥 급배수 배관 매립"),
+    ("방수공사", "욕실·베란다·옥상", "services/bangsu.html",
+     "M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z", "case-bangsu-08.jpg",
+     "바로배관 방수공사 시공 현장 — 욕실 도막방수"),
+    ("고압세척", "반복 막힘·배수 불량", "services/hasugu.html#work",
+     "M3 12h4l2-6 4 12 2-6h4", "case-hasugu-02.jpg",
+     "바로배관 고압세척 시공 현장 — 상가 주방 배관 세척"),
+]
+
+# 별도 강조: 단가가 다른 고단가 시공 4종
+HIGH_VALUE = [
+    ("상가·식당 급배수 신설", "주방·홀·화장실 배관을 새로 깝니다. 영업 일정에 맞춰 공정을 나눠 진행합니다.",
+     "case-sinseol-02.jpg", "바로배관 상가 급배수 신설 시공 현장",
+     "services/sinseol.html", "배관 신설"),
+    ("노후 수도배관 교체", "낡아서 물이 새는 수도관을 구간별로 교체합니다. 규격에 맞는 부속을 씁니다.",
+     "case-suri-10.jpg", "바로배관 노후 수도배관 교체 시공 현장",
+     "services/suri.html", "배관 수리"),
+    ("바닥 홈파기·배관 이설", "바닥을 필요한 만큼만 파서 배관 위치를 옮기고 마감까지 복구합니다.",
+     "case-sinseol-06.jpg", "바로배관 바닥 홈파기 작업 현장",
+     "services/sinseol.html", "배관 신설"),
+    ("배수펌프 설치", "물이 스스로 빠지지 않는 현장에 배수펌프를 설치하고 배출까지 확인합니다.",
+     "case-hasugu-12.jpg", "바로배관 배수 설비 시공 현장",
+     "services/suri.html", "배관 수리"),
 ]
 
 # ══════════════════════════════════════════════════════════════
@@ -673,6 +749,34 @@ def load_cases() -> dict:
 
 CASES = load_cases()
 
+try:
+    from PIL import Image
+except Exception:  # Pillow가 없는 환경에서도 빌드는 계속 진행(원본 사진 사용)
+    Image = None  # type: ignore
+
+THUMB_WIDTH = 520   # 홈 카드·지역 페이지용 작은 사진 폭(px) — 모바일 전송량 절약
+
+
+def build_case_thumbs(out_root: Path, written: list) -> None:
+    """모든 시공 사진의 720px 썸네일을 assets/cases/thumbs/ 에 생성"""
+    if Image is None:
+        return
+    dest_dir = out_root / "assets" / "cases" / "thumbs"
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    for items in CASES.values():
+        for it in items:
+            src = CASE_DIR / it["file"]
+            if not src.exists():
+                continue
+            target = dest_dir / it["file"]
+            rel = f"assets/cases/thumbs/{it['file']}"
+            if not (target.exists() and target.stat().st_mtime >= src.stat().st_mtime):
+                im = Image.open(src).convert("RGB")
+                if im.width > THUMB_WIDTH:
+                    im = im.resize((THUMB_WIDTH, round(im.height * THUMB_WIDTH / im.width)), Image.LANCZOS)
+                im.save(target, "JPEG", quality=70, optimize=True, progressive=True)
+            written.append(rel)
+
 
 def case_pool(svc_slug: str) -> list:
     return CASES.get(svc_slug, [])
@@ -695,14 +799,30 @@ def og_rotating(pool: list, i: int) -> dict | None:
     return pool[0] if pool else None
 
 
-def case_figure(item: dict, svc: dict, root: str, no: int) -> str:
+def case_figure(item: dict, svc: dict, root: str, no: int, thumb: bool = False) -> str:
     """실제 시공 사례 figure — 지역명을 붙이지 않고 업종 기준으로만 표기"""
     alt = f"{BRAND} 실제 {svc['name']} 시공 사례 {no} — {svc['full']}"
     cap = f"{BRAND} 실제 {svc['name']} 시공 현장 · 업종 대표 사례"
+    src = f"{root}assets/cases/{'thumbs/' if thumb else ''}{item['file']}"
     return (f'<figure class="case-figure">'
-            f'<img src="{root}assets/cases/{item["file"]}" alt="{e(alt)}" '
+            f'<img src="{src}" alt="{e(alt)}" '
             f'width="{item["w"]}" height="{item["h"]}" loading="lazy" decoding="async">'
             f'<figcaption>{e(cap)}</figcaption></figure>')
+
+
+def case_thumb_src(root: str, file: str) -> str:
+    """홈 카드용 작은 사진 (build 단계에서 생성, 없으면 원본 사용)"""
+    return f"{root}assets/cases/thumbs/{file}" if Image is not None else f"{root}assets/cases/{file}"
+
+
+def home_card(name: str, desc: str, href: str, icon: str, photo: str, alt: str, root: str = "") -> str:
+    """아이콘 + 한 줄 설명 + 실제 시공 사진 카드"""
+    return (f'<a class="svc-card" href="{root}{href}">'
+            f'<span class="svc-photo"><img src="{case_thumb_src(root, photo)}" alt="{e(alt)}" '
+            f'loading="lazy" decoding="async" width="720" height="540"></span>'
+            f'<div class="svc-body"><span class="svc-ico">'
+            f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{icon}"/></svg></span>'
+            f'<h3>{e(name)}</h3><p>{e(desc)}</p></div></a>')
 
 # ══════════════════════════════════════════════════════════════
 # 공통 자산 (CSS / JS / 아이콘)
@@ -710,271 +830,333 @@ def case_figure(item: dict, svc: dict, root: str, no: int) -> str:
 CSS = r"""
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --bg:#f4f7fb;--surface:#fff;--surface-soft:#eef3fa;
-  --ink:#0f172a;--ink-muted:#475569;--navy:#0c2238;--navy-2:#153c66;
-  --blue:#1665d8;--blue-soft:#e6f0ff;--amber:#f59e0b;--amber-soft:#fef3c7;
-  --line:#dbe4f0;--ok:#059669;--radius:16px;
-  --shadow:0 1px 2px rgba(12,34,56,.06),0 10px 30px rgba(12,34,56,.07);
-  --font:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  --display:'Do Hyeon','Pretendard',-apple-system,sans-serif;
+  --bg:#f4f7fb;--surface:#fff;--surface-soft:#eef3f9;
+  --ink:#0e1b2c;--ink-muted:#3f5168;--navy:#123556;--navy-deep:#0c2743;--navy-2:#1b4f7d;
+  --blue:#1a63c9;--blue-soft:#e7f0fd;
+  --yellow:#FFC107;--yellow-dark:#e4ab00;--yellow-soft:#fff6d5;
+  --amber:#FFC107;--amber-soft:#fff6d5;
+  --line:#d8e2ee;--ok:#0a7c53;--radius:14px;
+  --shadow:0 1px 2px rgba(18,53,86,.08),0 8px 24px rgba(18,53,86,.06);
+  --font:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --display:var(--font);
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0b1320;--surface:#131f33;--surface-soft:#1a2942;
-    --ink:#f1f5f9;--ink-muted:#94a3b8;--navy:#091628;--navy-2:#122c4a;
-    --blue:#63a0ff;--blue-soft:#1a3357;--amber:#fbbf24;--amber-soft:#3a2b0d;
-    --line:#233552;--ok:#34d399;--shadow:none;
-  }
-}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.62;
-  -webkit-font-smoothing:antialiased;font-size:16px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.66;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
 img,svg{max-width:100%}
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
-h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.02em}
-p{margin:0 0 12px}
+h1,h2,h3,h4{margin:0;line-height:1.32;letter-spacing:-.02em;font-weight:800}
+p{margin:0 0 12px;font-size:17px}
 ul{margin:0;padding:0;list-style:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 .skip{position:absolute;left:-9999px}
-.skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:#0c2238;padding:10px 14px;border-radius:8px}
+.skip:focus{left:12px;top:12px;z-index:99;background:#fff;color:var(--navy);padding:10px 14px;border-radius:8px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ── 헤더 ─────────────────────────────── */
-.topbar{position:sticky;top:0;z-index:40;background:rgba(12,34,56,.97);backdrop-filter:blur(8px);
-  border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
-.topbar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:11px 18px}
-.brand{display:flex;align-items:center;gap:9px;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.02em}
-.brand:hover{text-decoration:none}
-.brand-mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(140deg,#f59e0b,#d97706);
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.1)}
+.topbar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:9px;padding:8px 14px;min-height:58px}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand:hover{color:#fff;text-decoration:none}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:var(--yellow);
   display:grid;place-items:center;flex:0 0 auto}
-.brand-mark svg{width:17px;height:17px;fill:none;stroke:#0f172a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.brand-badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);font-size:11px;font-weight:700;
-  padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap}
-.nav{display:none;gap:18px;margin-left:auto;font-size:14px;font-weight:600}
-.nav a{color:rgba(255,255,255,.86)}
-.nav a:hover{color:#fff;text-decoration:none}
-.top-cta{margin-left:auto;background:var(--blue);color:#fff;font-size:13px;font-weight:800;padding:8px 14px;
-  border-radius:10px;white-space:nowrap}
-.top-cta:hover{text-decoration:none;filter:brightness(1.08)}
-@media(min-width:820px){.nav{display:flex}.top-cta{margin-left:0}}
-@media(max-width:400px){.brand-badge{display:none}.topbar-in{gap:8px}}
+.brand-mark svg{width:19px;height:19px;fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.brand-badge{display:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);font-size:12.5px;
+  font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.nav{display:none}
+.top-cta{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--yellow);color:#10243a;font-size:16px;font-weight:800;padding:0 14px;
+  min-height:48px;border-radius:11px;white-space:nowrap}
+.top-cta:hover{text-decoration:none;filter:brightness(.96)}
+@media(min-width:860px){
+  .topbar-in{padding:10px 18px;min-height:66px}
+  .brand{font-size:20px}
+  .brand-badge{display:inline-block}
+  .nav{display:flex;gap:20px;margin-left:auto;font-size:15px;font-weight:700}
+  .nav a{color:rgba(255,255,255,.88)}
+  .nav a:hover{color:#fff;text-decoration:none}
+  .top-cta{margin-left:4px}
+}
 
 /* ── 히어로 ────────────────────────────── */
-.hero{background:linear-gradient(158deg,#0c2238 0%,#153c66 62%,#1665d8 100%);color:#fff;padding:34px 0 36px}
-.hero-tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
-  font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;margin-bottom:14px}
-.hero h1{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.26;margin-bottom:12px}
-.hero h1 .accent{color:#fbbf24}
-.hero .sub{font-size:14.5px;color:rgba(255,255,255,.9);max-width:62ch;margin-bottom:20px}
-.hero-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
-.hero-pt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:10px;
-  padding:9px 11px;font-size:12.5px;font-weight:600;line-height:1.4}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero{background:linear-gradient(165deg,#123556 0%,#123556 58%,#1b4f7d 100%);color:#fff;padding:16px 0 26px}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.26);
+  font-size:16px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:12px;color:#fff}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(27px,7.4vw,42px);line-height:1.28;
+  margin-bottom:12px;letter-spacing:-.03em}
+.hero h1 .accent{color:var(--yellow)}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.93);margin:0 0 18px;max-width:60ch}
+.hero-sub b{color:#fff;font-weight:800}
+.hero-pt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:10px;
+  padding:10px 12px;font-size:16px;font-weight:600;line-height:1.45}
+.hero-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-actions .btn{flex:1 1 200px}
+
+/* 대형 전화 버튼 */
+.call-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:var(--yellow);color:#10243a;border-radius:14px;padding:12px 16px;min-height:88px;
+  box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.call-big:hover{text-decoration:none;filter:brightness(.97)}
+.call-big-label{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.call-big-num{font-size:clamp(29px,8.6vw,38px);font-weight:900;letter-spacing:.01em;line-height:1.16;
+  font-variant-numeric:tabular-nums}
+.photo-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;background:#fff;
+  color:var(--navy);border-radius:14px;min-height:62px;font-size:18px;font-weight:800}
+.photo-btn:hover{text-decoration:none;background:#f3f7fc}
+.photo-btn svg{width:22px;height:22px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hero-foot{margin:12px 0 0;font-size:16px;color:rgba(255,255,255,.86);text-align:center;line-height:1.5}
 @media(min-width:760px){
-  .hero h1{font-size:40px}
-  .hero-points{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hero{padding:34px 0 40px}
+  .hero-sub{font-size:18px}
+  .hero-actions .btn{flex:0 1 auto;min-width:220px}
+  .call-big,.photo-btn{max-width:520px}
+  .hero-foot{text-align:left}
 }
 
 /* ── 버튼 ─────────────────────────────── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;
-  padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
+  padding:12px 18px;min-height:52px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;
+  text-align:center;line-height:1.3}
 .btn:hover{text-decoration:none}
-.btn-amber{background:var(--amber);color:#0f172a}
-.btn-amber:hover{filter:brightness(1.06)}
+.btn-amber{background:var(--yellow);color:#10243a}
+.btn-amber:hover{filter:brightness(.96)}
 .btn-blue{background:var(--blue);color:#fff}
-.btn-ghost{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.34)}
 .btn-line{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.btn-sm{padding:10px 14px;font-size:13.5px}
+.btn-sm{padding:10px 14px;font-size:16px;min-height:48px}
 
 /* ── 섹션 ─────────────────────────────── */
-.section{padding:38px 0}
-.section.tight{padding:26px 0}
+.section{padding:32px 0}
+.section.tight{padding:22px 0}
 .section.soft{background:var(--surface-soft)}
-.kicker{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
-.sec-title{font-size:23px;font-weight:800;margin-bottom:8px}
-.sec-sub{color:var(--ink-muted);font-size:14.5px;margin-bottom:22px;max-width:70ch}
-.lead{font-size:15.5px;color:var(--ink-muted)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.sec-title{font-size:22px;font-weight:800;margin-bottom:8px;letter-spacing:-.03em}
+.sec-sub{color:var(--ink-muted);font-size:16.5px;margin-bottom:20px;max-width:70ch}
+.lead{font-size:17px;color:var(--ink-muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+@media(min-width:760px){.section{padding:46px 0}.sec-title{font-size:27px}}
 
 /* ── 전문분야 카드 ─────────────────────── */
-.svc-grid{display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:640px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:980px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.svc-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .svc-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
-.svc-card:hover{transform:translateY(-2px);border-color:var(--blue);text-decoration:none}
-.svc-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.svc-ico{width:38px;height:38px;border-radius:11px;background:var(--blue-soft);display:grid;place-items:center;flex:0 0 auto}
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);color:inherit;text-align:center}
+.svc-card:hover{border-color:var(--navy-2);text-decoration:none;box-shadow:0 6px 20px rgba(18,53,86,.12)}
+.svc-photo{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--surface-soft)}
+.svc-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.svc-body{display:block;padding:12px 10px 14px}
+.svc-ico{width:36px;height:36px;border-radius:11px;background:var(--blue-soft);display:grid;place-items:center;
+  margin:0 auto 6px}
 .svc-ico svg{width:20px;height:20px;fill:none;stroke:var(--blue);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.svc-card h3{font-size:17px;font-weight:800;color:var(--ink)}
-.svc-card p{font-size:13.5px;color:var(--ink-muted);margin:0 0 12px}
-.svc-more{margin-top:auto;font-size:13px;font-weight:800;color:var(--blue)}
+.svc-card h3{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.svc-card p{font-size:16px;color:var(--ink-muted);margin:0}
+.svc-more{display:block;margin-top:8px;font-size:15px;font-weight:800;color:var(--blue)}
+
+/* ── 고단가 강조 카드 ─────────────────── */
+.hv-grid{display:grid;gap:14px}
+@media(min-width:700px){.hv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hv-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+  border-top:4px solid var(--yellow);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);color:inherit}
+.hv-card:hover{text-decoration:none;box-shadow:0 8px 22px rgba(18,53,86,.13)}
+.hv-photo{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--surface-soft)}
+.hv-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hv-body{display:block;padding:14px 16px 16px}
+.hv-card h3{font-size:18.5px;margin-bottom:6px}
+.hv-card p{font-size:16.5px;color:var(--ink-muted);margin:0 0 10px}
+.hv-cta{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:800;color:var(--blue)}
 
 /* ── 칩 / 목록 ─────────────────────────── */
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
-.chip{background:var(--blue-soft);color:var(--blue);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:8px}
-.check-list{display:grid;gap:9px}
-.check-list li{position:relative;padding-left:26px;font-size:14.5px;color:var(--ink)}
-.check-list li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;
-  background:var(--blue-soft);border:1px solid var(--blue)}
-@media(min-width:760px){.check-list.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chip{background:var(--blue-soft);color:var(--blue);font-size:15px;font-weight:700;padding:6px 12px;border-radius:8px}
+.check-list{display:grid;gap:10px}
+.check-list li{position:relative;padding-left:30px;font-size:17px;color:var(--ink);line-height:1.6}
+.check-list li::before{content:"";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;
+  background:var(--blue-soft);border:1.5px solid var(--blue)}
+@media(min-width:760px){.check-list.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px}}
+
+/* ── 이렇게 일합니다 (쉬운 말 목록) ─────── */
+.plain-list{display:grid;gap:10px;margin:0 0 18px}
+@media(min-width:700px){.plain-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}}
+.plain-list li{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:13px 14px;font-size:17px;font-weight:700;color:var(--ink);box-shadow:var(--shadow)}
+.plain-list li .tick{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--yellow);
+  color:#10243a;display:grid;place-items:center;font-size:14px;font-weight:900;line-height:1}
+.plain-list li small{display:block;font-size:15.5px;font-weight:600;color:var(--ink-muted);margin-top:2px}
+
+/* ── 신뢰 카드 ─────────────────────────── */
+.trust-grid{display:grid;gap:12px}
+@media(min-width:700px){.trust-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trust-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.trust-card strong{display:block;font-size:17.5px;margin-bottom:6px}
+.trust-card span{font-size:16.5px;color:var(--ink-muted);line-height:1.6}
 
 /* ── 장비 그리드 ───────────────────────── */
 .equip-grid{display:grid;gap:10px}
 @media(min-width:720px){.equip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.equip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
-.equip strong{display:block;font-size:14px;margin-bottom:3px}
-.equip span{font-size:13px;color:var(--ink-muted)}
+.equip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px}
+.equip strong{display:block;font-size:16.5px;margin-bottom:4px}
+.equip span{font-size:16px;color:var(--ink-muted);line-height:1.6}
 
 /* ── 절차 ─────────────────────────────── */
 .steps{display:grid;gap:12px;counter-reset:step}
 @media(min-width:720px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1000px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
-.step-no{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);
-  color:#fff;font-size:12.5px;font-weight:800;margin-bottom:9px}
-.step h4{font-size:14.5px;font-weight:800;margin-bottom:5px}
-.step p{font-size:13px;color:var(--ink-muted);margin:0}
+.step-no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);
+  color:#fff;font-size:15px;font-weight:800;margin-bottom:9px}
+.step h4{font-size:17px;font-weight:800;margin-bottom:5px}
+.step p{font-size:16.5px;color:var(--ink-muted);margin:0}
 
 /* ── 표 ───────────────────────────────── */
 .table-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--surface-soft);font-weight:800;width:32%;font-size:13.5px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:17px}
+th{background:var(--surface-soft);font-weight:800;width:36%}
 tr:last-child th,tr:last-child td{border-bottom:0}
-@media(max-width:560px){th{width:38%}th,td{padding:11px 12px;font-size:13.5px}}
+@media(max-width:560px){th{width:34%}th,td{padding:11px 12px}}
 
 /* ── FAQ ──────────────────────────────── */
 .faq{display:grid;gap:9px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+summary{display:flex;align-items:center;gap:10px;min-height:56px;font-weight:800;font-size:17px;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;color:var(--blue);font-weight:800}
+summary::after{content:"+";margin-left:auto;color:var(--blue);font-weight:900;font-size:20px;line-height:1}
 details[open] summary::after{content:"–"}
-details p{margin:10px 0 0;font-size:14px;color:var(--ink-muted)}
+details p{margin:0 0 14px;font-size:17px;color:var(--ink-muted)}
 
 /* ── 폼 ───────────────────────────────── */
-.form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+.form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;
   display:grid;gap:14px;box-shadow:var(--shadow)}
 .form-row{display:grid;gap:14px}
 @media(min-width:700px){.form-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.field label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
-.field .hint{font-size:12px;color:var(--ink-muted);font-weight:500}
-input[type=text],input[type=tel],input[type=file],select,textarea{width:100%;border:1px solid var(--line);
-  background:var(--surface-soft);color:var(--ink);border-radius:10px;padding:12px;font-size:15px;font-family:inherit}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
-textarea{resize:vertical;min-height:88px}
-.agree{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--ink-muted)}
-.agree input{width:18px;height:18px;margin-top:2px;flex:0 0 auto}
-.agree a{font-weight:700}
-.submit-btn{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:15px;font-size:16px;
-  font-weight:800;cursor:pointer;font-family:inherit}
-.submit-btn:hover{filter:brightness(1.06)}
-.form-note{font-size:12.5px;color:var(--ink-muted)}
-.form-result{display:none;background:var(--amber-soft);border:1px solid var(--amber);border-radius:12px;
-  padding:14px 16px;font-size:14px;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.field label{display:block;font-size:16.5px;font-weight:800;margin-bottom:6px}
+.field .hint{font-size:15px;color:var(--ink-muted);font-weight:600}
+input[type=text],input[type=tel],input[type=file],select,textarea{width:100%;border:1.5px solid var(--line);
+  background:var(--surface-soft);color:var(--ink);border-radius:11px;padding:13px;font-size:17px;font-family:inherit;
+  min-height:54px}
+input[type=file]{padding:10px;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(26,99,201,.35);outline-offset:0;border-color:var(--blue)}
+textarea{resize:vertical;min-height:100px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;color:var(--ink-muted);line-height:1.55}
+.agree input{width:22px;height:22px;margin-top:2px;flex:0 0 auto}
+.agree a{font-weight:800;text-decoration:underline}
+.submit-btn{background:var(--yellow);color:#10243a;border:0;border-radius:12px;padding:16px;font-size:18px;
+  font-weight:900;cursor:pointer;font-family:inherit;min-height:60px}
+.submit-btn:hover{filter:brightness(.96)}
+.form-note{font-size:16px;color:var(--ink-muted);margin:0}
+.form-result{display:none;background:var(--yellow-soft);border:1.5px solid var(--yellow);border-radius:12px;
+  padding:14px 16px;font-size:16px;color:var(--ink);white-space:pre-wrap;word-break:break-word;line-height:1.6}
 .form-result.show{display:block}
-.copy-btn{margin-top:10px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 14px;
-  font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
-.err{color:#dc2626;font-size:13px;font-weight:700;display:none}
+.copy-btn{margin-top:10px;background:var(--navy);color:#fff;border:0;border-radius:11px;padding:12px 16px;
+  font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;min-height:52px}
+.err{color:#c02418;font-size:16px;font-weight:800;display:none}
 .err.show{display:block}
 
 /* ── CTA 밴드 ─────────────────────────── */
-.cta-band{background:linear-gradient(150deg,#0c2238,#153c66 70%,#1a5490);color:#fff;border-radius:20px;
-  padding:28px 24px;display:grid;gap:16px;align-items:center}
-@media(min-width:860px){.cta-band{grid-template-columns:1.4fr 1fr}}
-.cta-band h2{font-family:var(--display);font-weight:400;font-size:25px;margin-bottom:6px}
-.cta-band p{color:rgba(255,255,255,.86);font-size:14px;margin:0}
+.cta-band{background:linear-gradient(155deg,#123556,#1b4f7d);color:#fff;border-radius:18px;padding:24px 20px;
+  display:grid;gap:16px}
+@media(min-width:860px){.cta-band{grid-template-columns:1.35fr 1fr;align-items:center;padding:30px 26px}}
+.cta-band h2{font-family:var(--display);font-weight:800;font-size:23px;margin-bottom:6px}
+.cta-band p{color:rgba(255,255,255,.9);font-size:16.5px;margin:0}
 .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cta-actions .btn{flex:1 1 150px}
 
 /* ── 지역 링크 ─────────────────────────── */
 .area-groups{display:grid;gap:20px}
-.area-group h3{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.area-group h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
-.area-strip{display:flex;flex-wrap:wrap;gap:7px}
-.area-link{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;
-  padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink)}
+.area-group h3{font-size:17.5px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.area-group h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--yellow)}
+.area-strip{display:flex;flex-wrap:wrap;gap:8px}
+.area-link{display:inline-flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:10px 15px;font-size:16px;font-weight:700;color:var(--ink);min-height:46px}
 .area-link:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
 .area-cards{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:640px){.area-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1000px){.area-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .area-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
-.area-card h4{font-size:16px;font-weight:800;margin-bottom:9px}
-.area-card ul{display:flex;flex-wrap:wrap;gap:6px}
-.area-card li a{display:inline-block;font-size:12.5px;font-weight:600;color:var(--ink-muted);
-  background:var(--surface-soft);border-radius:7px;padding:4px 9px}
+.area-card h4{font-size:17px;font-weight:800;margin-bottom:10px}
+.area-card ul{display:flex;flex-wrap:wrap;gap:7px}
+.area-card li a{display:inline-block;font-size:15px;font-weight:700;color:var(--ink-muted);
+  background:var(--surface-soft);border-radius:8px;padding:8px 11px;min-height:38px}
 .area-card li a:hover{color:var(--blue);text-decoration:none}
 
 /* ── 브레드크럼 ───────────────────────── */
-.crumbs{padding:12px 0 0;font-size:12.5px;color:var(--ink-muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumbs{padding:10px 0 0;font-size:14.5px;color:var(--ink-muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .crumbs a{color:var(--ink-muted)}
-.crumbs span.sep{opacity:.5}
-.crumbs strong{color:var(--ink);font-weight:700}
+.crumbs span.sep{opacity:.6}
+.crumbs strong{color:var(--ink);font-weight:800}
 
 /* ── 지역 페이지 상단 ──────────────────── */
-.area-hero{background:linear-gradient(158deg,#0c2238 0%,#153c66 70%,#1665d8 100%);color:#fff;padding:26px 0 30px}
-.area-hero .pin{font-size:12.5px;font-weight:700;color:#fbbf24;margin-bottom:8px;display:flex;align-items:center;gap:6px}
-.area-hero h1{font-family:var(--display);font-weight:400;font-size:29px;margin-bottom:10px}
-.area-hero p{font-size:14.5px;color:rgba(255,255,255,.88);max-width:64ch;margin-bottom:18px}
-@media(min-width:760px){.area-hero h1{font-size:38px}}
-.quick-facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.quick-facts span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:999px;
-  padding:5px 12px;font-size:12.5px;font-weight:600}
+.area-hero{background:linear-gradient(165deg,#123556 0%,#123556 62%,#1b4f7d 100%);color:#fff;padding:16px 0 24px}
+.area-hero .pin{font-size:16px;font-weight:800;color:var(--yellow);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.area-hero h1{font-family:var(--display);font-weight:800;font-size:clamp(24px,6.6vw,36px);margin-bottom:10px;letter-spacing:-.03em}
+.area-hero p{font-size:17px;color:rgba(255,255,255,.9);max-width:64ch;margin-bottom:16px}
+.quick-facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.quick-facts span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;
+  padding:7px 13px;font-size:16px;font-weight:700}
+@media(min-width:760px){.area-hero{padding:26px 0 34px}}
 
 /* ── 관련 링크 ─────────────────────────── */
 .related{display:grid;gap:14px}
 @media(min-width:700px){.related{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .related-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
-.related-card h3{font-size:14px;font-weight:800;margin-bottom:10px;color:var(--ink-muted)}
-.related-card ul{display:grid;gap:8px}
-.related-card li a{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.related-card h3{font-size:15.5px;font-weight:800;margin-bottom:10px;color:var(--ink-muted)}
+.related-card ul{display:grid;gap:6px}
+.related-card li a{font-size:16.5px;font-weight:700;display:flex;justify-content:space-between;gap:8px;min-height:44px;align-items:center}
 .related-card li a:hover{color:var(--blue)}
 
 /* ── 공지 ─────────────────────────────── */
 .notice{background:var(--blue-soft);border-left:4px solid var(--blue);border-radius:10px;padding:14px 16px;
-  font-size:13.5px;color:var(--ink)}
+  font-size:16.5px;color:var(--ink);line-height:1.65}
 .notice strong{color:var(--blue)}
 
 /* ── 시공 사례 사진 ───────────────────── */
 .case-figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .case-figure img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.case-figure figcaption{padding:10px 12px;font-size:12.5px;color:var(--ink-muted);line-height:1.5}
+.case-figure figcaption{padding:10px 12px;font-size:16px;color:var(--ink-muted);line-height:1.5}
 .case-grid{display:grid;gap:14px}
-@media(min-width:700px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr)}}}
-@media(min-width:960px){.case-grid.three{grid-template-columns:repeat(3,minmax(0,1fr)}}}
+@media(min-width:700px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.case-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .case-hero{margin:0 0 18px}
 .case-hero img{width:100%;max-height:420px;object-fit:cover;border-radius:16px}
 
 /* ── 공공데이터(수도사업소) 카드 ──────────── */
-.pub-badge{display:inline-block;background:var(--amber-soft);color:#7c4a03;border-radius:999px;
-  padding:2px 9px;font-size:11.5px;font-weight:800;margin-left:6px;vertical-align:middle}
-.pub-src{font-size:12.5px;color:var(--ink-muted);margin-top:10px;line-height:1.7}
-.pub-src a{font-weight:600}
-.pub-tel{font-weight:800;font-size:15px}
+.pub-badge{display:inline-block;background:var(--yellow-soft);color:#6b4300;border-radius:999px;
+  padding:2px 9px;font-size:14px;font-weight:800;margin-left:6px;vertical-align:middle}
+.pub-src{font-size:16px;color:var(--ink-muted);margin-top:10px;line-height:1.7}
+.pub-src a{font-weight:700}
+.pub-tel{font-weight:800;font-size:17px}
 
 /* ── 푸터 ─────────────────────────────── */
-.footer{background:var(--navy);color:rgba(255,255,255,.72);margin-top:44px;padding:34px 0 calc(28px + env(safe-area-inset-bottom))}
-.footer-in{max-width:1080px;margin:0 auto;padding:0 18px;display:grid;gap:22px}
+.footer{background:var(--navy);color:rgba(255,255,255,.78);margin-top:32px;padding:30px 0 26px}
+.footer-in{max-width:1080px;margin:0 auto;padding:0 16px;display:grid;gap:22px}
 @media(min-width:820px){.footer-in{grid-template-columns:1.3fr 1fr 1fr}}
-.footer h4{color:#fff;font-size:15px;font-weight:800;margin-bottom:10px}
-.footer p{font-size:13px;margin:0 0 6px;line-height:1.65}
-.footer a{color:rgba(255,255,255,.78);font-size:13px}
-.footer-links{display:grid;gap:7px;align-content:start}
-.footer-biz{font-size:12.5px;line-height:1.8;color:rgba(255,255,255,.6)}
-.footer-copy{max-width:1080px;margin:22px auto 0;padding:16px 18px 0;border-top:1px solid rgba(255,255,255,.1);
-  font-size:12px;color:rgba(255,255,255,.5)}
+.footer h4{color:#fff;font-size:17px;font-weight:800;margin-bottom:10px}
+.footer p{font-size:16px;margin:0 0 6px;line-height:1.65}
+.footer a{color:rgba(255,255,255,.84);font-size:16px}
+.footer-call{display:inline-flex;align-items:center;gap:8px;margin:6px 0 4px;background:var(--yellow);
+  color:#10243a;font-weight:900;font-size:19px;padding:10px 14px;border-radius:11px;min-height:52px}
+.footer-call:hover{text-decoration:none}
+.footer-links{display:grid;gap:9px;align-content:start}
+.footer-links a{min-height:36px;display:inline-flex;align-items:center}
+.footer-biz{max-width:1080px;margin:0 auto;padding:0 16px;font-size:15px;line-height:1.8;color:rgba(255,255,255,.62)}
+.footer-copy{max-width:1080px;margin:20px auto 0;padding:14px 16px 0;border-top:1px solid rgba(255,255,255,.12);
+  font-size:16px;color:rgba(255,255,255,.6)}
 
-/* ── 하단 고정 바 ──────────────────────── */
-.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;gap:9px;
-  background:var(--surface);border-top:1px solid var(--line);
-  padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(12,34,56,.08)}
-.bottom-bar a{flex:1;text-align:center;padding:12px;border-radius:12px;font-size:14px;font-weight:800;color:#fff}
+/* ── 하단 고정 상담 바 ─────────────────── */
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:9px;
+  background:rgba(255,255,255,.98);border-top:1px solid var(--line);
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -8px 22px rgba(18,53,86,.14)}
+.bottom-bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:58px;border-radius:12px;font-size:17.5px;font-weight:900;color:#fff;letter-spacing:-.01em;line-height:1.2}
 .bottom-bar a:hover{text-decoration:none}
-.bar-call{background:var(--navy)}
-.bar-form{background:var(--blue)}
-body{padding-bottom:76px}
-@media(min-width:820px){.bottom-bar{display:none}body{padding-bottom:0}}
+.bottom-bar a small{display:block;font-size:13px;font-weight:700;opacity:.85;line-height:1.1}
+.bar-call{background:var(--navy);color:#fff}
+.bar-call:hover{background:var(--navy-deep)}
+.bar-form{background:var(--yellow);color:#10243a!important}
+.bar-form:hover{filter:brightness(.96)}
+@media(min-width:900px){.bottom-bar{display:none}body{padding-bottom:0}}
 """
 
 MAIN_JS = r"""
@@ -983,116 +1165,162 @@ MAIN_JS = r"""
   var cfg = {};
   try { cfg = JSON.parse(cfgEl.textContent || '{}'); } catch (e) { cfg = {}; }
 
-  // GA4 전환 이벤트 — 접수 폼이 정상 처리되면 generate_lead 1회 발화
+  // GA4 이벤트 (측정 ID가 설정된 경우에만 실제 전송)
+  function track(name, params) {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params || {});
+  }
+
   var leadSent = false;
   function trackLead(area, task, method) {
     if (leadSent) return;
     leadSent = true;
-    if (typeof window.gtag !== 'function') return;
-    window.gtag('event', 'generate_lead', {
-      currency: 'KRW',
-      value: 0,
-      lead_source: 'website_form',
-      form_id: 'reqForm',
-      area: area || '',
-      task: task || '',
-      send_method: method
+    track('generate_lead', {
+      currency: 'KRW', value: 0, lead_source: 'website_form',
+      form_id: 'reqForm', area: area || '', task: task || '', send_method: method
     });
   }
 
-  // 접수 폼
+  // 전화 걸기 버튼 클릭 추적
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
+    if (a) track('phone_click', { page: location.pathname, link_text: (a.textContent || '').trim().slice(0, 40) });
+  }, true);
+
   var form = document.getElementById('reqForm');
-  if (form) {
-    var fArea = document.getElementById('fArea');
-    var fType = document.getElementById('fType');
-    var fDesc = document.getElementById('fDesc');
-    var fPhone = document.getElementById('fPhone');
-    var fAgree = document.getElementById('fAgree');
-    var fFile = document.getElementById('fPhoto');
-    var result = document.getElementById('formResult');
-    var err = document.getElementById('formErr');
-    var copyBtn = document.getElementById('copyBtn');
-    var lastText = '';
+  if (!form) return;
 
-    var q = new URLSearchParams(location.search);
-    if (q.get('area') && fArea) fArea.value = q.get('area');
-    if (q.get('task') && fType) {
-      for (var i = 0; i < fType.options.length; i++) {
-        if (fType.options[i].value === q.get('task')) fType.selectedIndex = i;
-      }
+  var fArea = document.getElementById('fArea');
+  var fDesc = document.getElementById('fDesc');
+  var fPhone = document.getElementById('fPhone');
+  var fAgree = document.getElementById('fAgree');
+  var fType = document.getElementById('fType');
+  var fFile = document.getElementById('fPhoto');
+  var result = document.getElementById('formResult');
+  var err = document.getElementById('formErr');
+  var copyBtn = document.getElementById('copyBtn');
+  var smsBtn = document.getElementById('smsBtn');
+  var lastText = '';
+
+  // 지역·작업 안내 링크에서 넘어온 값 채우기
+  var q = new URLSearchParams(location.search);
+  if (q.get('area') && fArea && !fArea.value) fArea.value = q.get('area');
+  if (q.get('task') && fType) fType.value = q.get('task');
+
+  function showErr(text) {
+    if (!err) return;
+    err.textContent = text || '';
+    err.classList.toggle('show', !!text);
+  }
+
+  function sendText() {
+    var p = (cfg.phone || '010-9802-7755').replace(/[^0-9]/g, '');
+    if (!p) return false;
+    location.href = 'sms:' + p + '?body=' + encodeURIComponent(lastText);
+    return true;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var area = (fArea && fArea.value || '').trim();
+    var desc = (fDesc && fDesc.value || '').trim();
+    var phone = (fPhone && fPhone.value || '').trim();
+    var task = (fType && fType.value || '').trim();
+
+    if (!area || !desc || !phone) {
+      showErr('지역, 증상, 연락처를 모두 입력해 주세요.');
+      (!area ? fArea : !desc ? fDesc : fPhone).focus();
+      return;
     }
-
-    function show(text, isError) {
-      if (!result) return;
-      result.textContent = text;
-      result.classList.add('show');
-      if (err) { err.classList.toggle('show', !!isError); err.textContent = isError ? '입력하지 않은 항목이 있습니다.' : ''; }
+    if (fAgree && !fAgree.checked) {
+      showErr('개인정보 수집·이용에 동의해 주세요.');
+      fAgree.focus();
+      return;
     }
+    showErr('');
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var area = (fArea.value || '').trim();
-      var desc = (fDesc.value || '').trim();
-      var phone = (fPhone.value || '').trim();
-      if (!area || !desc || !phone) { show('', true); return; }
-      if (fAgree && !fAgree.checked) { show('', true); if (err) err.textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
-      if (err) err.classList.remove('show');
+    var photos = fFile && fFile.files ? fFile.files.length : 0;
+    lastText = '[바로배관 견적 문의]'
+      + '\n연락처: ' + phone
+      + '\n지역: ' + area
+      + '\n증상: ' + desc
+      + (task ? '\n작업: ' + task : '')
+      + (photos ? '\n사진: ' + photos + '장 (문자로 함께 보내주세요)' : '')
+      + '\n접수 페이지: ' + location.href;
 
-      var payload = {
-        area: area, task: fType.value, desc: desc, phone: phone,
-        page: location.href, at: new Date().toISOString()
-      };
-      lastText = '[바로배관 견적 접수]\n지역: ' + area + '\n작업: ' + fType.value +
-                 '\n증상: ' + desc + '\n연락처: ' + phone +
-                 (fFile && fFile.files.length ? '\n사진: ' + fFile.files.length + '장 (문자로 함께 보내주세요)' : '');
+    var payload = { area: area, task: task, desc: desc, phone: phone, page: location.href, at: new Date().toISOString() };
 
-      if (cfg.endpoint) {
-        fetch(cfg.endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).then(function (r) {
-          if (!r.ok) throw new Error('http ' + r.status);
-          trackLead(area, fType.value, 'endpoint');
-          show('✅ 접수가 완료되었습니다. 담당 기사가 확인 후 연락드립니다.');
-        }).catch(function () {
-          show('전송이 지연되고 있습니다. 아래 내용을 복사해 문자로 보내주시면 바로 확인합니다.');
-          if (copyBtn) copyBtn.style.display = 'inline-block';
-        });
-        return;
-      }
-
-      if (cfg.phone) {
-        var p = cfg.phone.replace(/[^0-9]/g, '');
-        trackLead(area, fType.value, 'sms');
-        show('문자 앱으로 접수 내용을 전달합니다.\n\n' + lastText);
-        location.href = 'sms:' + p + '?body=' + encodeURIComponent(lastText);
-        return;
-      }
-
-      trackLead(area, fType.value, 'copy');
-      show('아래 접수 내용을 복사해 문자·카카오톡으로 보내주세요.\n\n' + lastText);
-      if (copyBtn) copyBtn.style.display = 'inline-block';
-    });
-
-    if (copyBtn) {
-      copyBtn.addEventListener('click', function () {
-        var text = lastText || (result ? result.textContent : '');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            copyBtn.textContent = '복사되었습니다 ✓';
-            setTimeout(function () { copyBtn.textContent = '접수 내용 복사'; }, 2000);
-          });
+    if (cfg.endpoint) {
+      fetch(cfg.endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        trackLead(area, task, 'endpoint');
+        if (result) {
+          result.textContent = '접수가 완료되었습니다. 담당 기사가 확인 후 연락드립니다.\n\n' + lastText;
+          result.classList.add('show');
         }
+      }).catch(function () {
+        trackLead(area, task, 'sms');
+        if (result) {
+          result.textContent = '전송이 지연되고 있습니다. 아래 내용을 복사해 문자로 보내주시면 바로 확인합니다.\n\n' + lastText;
+          result.classList.add('show');
+        }
+        if (copyBtn) copyBtn.hidden = false;
       });
+      return;
     }
 
-    if (fFile) {
-      fFile.addEventListener('change', function () {
-        var hint = document.getElementById('photoHint');
-        if (hint) hint.textContent = fFile.files.length ? fFile.files.length + '장 선택됨' : '선택된 파일 없음';
-      });
+    trackLead(area, task, 'sms');
+    if (result) {
+      result.textContent = '문자 앱이 열리면 그대로 보내주세요. 열리지 않으면 아래 [접수 내용 복사] 후 010-9802-7755로 보내주시면 됩니다.\n\n' + lastText;
+      result.classList.add('show');
     }
+    if (copyBtn) copyBtn.hidden = false;
+    sendText();
+    if (result) result.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  if (smsBtn) {
+    smsBtn.addEventListener('click', function () {
+      if (!lastText) { form.requestSubmit ? form.requestSubmit() : form.submit(); return; }
+      sendText();
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = lastText || (result ? result.textContent : '');
+      if (!text) return;
+      function done() {
+        copyBtn.textContent = '복사되었습니다 ✓';
+        setTimeout(function () { copyBtn.textContent = '접수 내용 복사'; }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
+      } else {
+        legacyCopy(text, done);
+      }
+    });
+  }
+
+  function legacyCopy(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch (e) { /* noop */ }
+    document.body.removeChild(ta);
+  }
+
+  if (fFile) {
+    fFile.addEventListener('change', function () {
+      var hint = document.getElementById('photoHint');
+      if (hint) hint.textContent = fFile.files.length ? fFile.files.length + '장 선택됨' : '선택된 파일 없음';
+    });
   }
 })();
 """
@@ -1108,6 +1336,14 @@ BRAND_MARK_SVG = (
     '<svg viewBox="0 0 24 24" aria-hidden="true">'
     '<path d="M5 18V6h4a4 4 0 0 1 0 8H5"/><path d="M14 18V6h3.5a4 4 0 0 1 0 8H14"/></svg>'
 )
+
+PHONE_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true" style="width:19px;height:19px;fill:none;'
+             'stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round">'
+             '<path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2'
+             'A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg>')
+
+CAMERA_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2h6.8L17 8h3v11H4z"/>'
+              '<circle cx="12" cy="13" r="3.2"/></svg>')
 
 # ══════════════════════════════════════════════════════════════
 # 유틸
@@ -1194,9 +1430,9 @@ def breadcrumb_ld(items) -> dict:
 def header_html(root: str) -> str:
     call = phone_link()
     top_cta = (
-        f'<a class="top-cta" href="{call}">📞 전화 상담</a>'
+        f'<a class="top-cta" href="{call}">{PHONE_SVG}전화 상담</a>'
         if call else
-        f'<a class="top-cta" href="{root}index.html#apply">빠른 접수</a>'
+        f'<a class="top-cta" href="{root}index.html#apply">📷 사진 접수</a>'
     )
     return f"""<a class="skip" href="#main">본문 바로가기</a>
 <header class="topbar">
@@ -1208,6 +1444,7 @@ def header_html(root: str) -> str:
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="{root}index.html#services">전문 분야</a>
+      <a href="{root}index.html#high">상가·노후 배관</a>
       <a href="{root}area/index.html">지역별 안내</a>
       <a href="{root}index.html#estimate">견적 기준</a>
       <a href="{root}index.html#faq">자주 묻는 질문</a>
@@ -1229,9 +1466,9 @@ def footer_html(root: str) -> str:
     call = phone_link()
     contact = ""
     if call:
-        contact = f'<p><a href="{call}">📞 {e(PHONE)}</a></p>'
+        contact = f'<a class="footer-call" href="{call}">{PHONE_SVG}{e(PHONE)}</a>'
     if KAKAO_URL:
-        contact += f'<p><a href="{e(KAKAO_URL)}">💬 카카오톡 상담</a></p>'
+        contact += f'<p><a href="{e(KAKAO_URL)}">카카오톡 상담</a></p>'
 
     return f"""<footer class="footer">
   <div class="footer-in">
@@ -1239,6 +1476,7 @@ def footer_html(root: str) -> str:
       <h4>{BRAND}</h4>
       <p>서울 · 경기 · 인천 배관 전문<br>누수탐지 · 하수구·고압세척 · 방수공사 · 배관 수리 · 배관 신설</p>
       {contact}
+      <p style="margin-top:8px;font-size:16px;color:rgba(255,255,255,.72)">전화·사진 사전 상담은 무료 · 현장 점검·시공 비용은 작업 전 안내</p>
     </div>
     <div class="footer-links">
       <h4>전문 분야</h4>
@@ -1252,25 +1490,26 @@ def footer_html(root: str) -> str:
       <h4>이용 안내</h4>
       <a href="{root}area/index.html">지역별 안내</a>
       <a href="{root}index.html#estimate">투명 견적 기준</a>
-      <a href="{root}index.html#apply">빠른 견적 접수</a>
+      <a href="{root}index.html#apply">사진으로 견적 문의</a>
       <a href="{root}privacy.html">개인정보처리방침</a>
     </div>
   </div>
   {biz_html}
-  <p class="footer-copy">© {date.today().year} {BRAND}. All rights reserved.</p>
+  <p class="footer-copy">© {date.today().year} {BRAND}. 모든 권리 보유.</p>
 </footer>"""
 
 
-def bottom_bar(root: str) -> str:
+def bottom_bar(root: str, apply_href: str | None = None) -> str:
     call = phone_link()
+    form_href = apply_href or f"{root}index.html#apply"
     first = (
-        f'<a class="bar-call" href="{call}">📞 전화 상담</a>'
+        f'<a class="bar-call" href="{call}">전화 상담<small>{e(PHONE)}</small></a>'
         if call else
-        f'<a class="bar-call" href="{root}area/index.html">📍 지역 찾기</a>'
+        f'<a class="bar-call" href="{root}area/index.html">지역 찾기</a>'
     )
-    return f"""<div class="bottom-bar">
+    return f"""<div class="bottom-bar" role="navigation" aria-label="빠른 상담">
   {first}
-  <a class="bar-form" href="{root}index.html#apply">📝 빠른 접수</a>
+  <a class="bar-form" href="{form_href}">사진 상담<small>문자로 접수</small></a>
 </div>"""
 
 
@@ -1289,7 +1528,7 @@ def crumbs_html(items, root: str) -> str:
 
 def page(*, title, description, canonical_path, depth, body, jsonld=None,
          og_type="website", geo_placename=None, geo_region=None, extra_head="",
-         og_image=None):
+         og_image=None, apply_href=None):
     root = rel(depth)
     ld_tags = ""
     for obj in (jsonld or []):
@@ -1347,11 +1586,8 @@ def page(*, title, description, canonical_path, depth, body, jsonld=None,
   <meta property="og:description" content="{e(description)}">
   <meta property="og:url" content="{url_for(canonical_path)}">
   <meta property="og:locale" content="ko_KR">
-{og_img_tags}{twitter_card}  <meta name="theme-color" content="#0c2238">
+{og_img_tags}{twitter_card}  <meta name="theme-color" content="#123556">
   <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap">
   <link rel="stylesheet" href="{root}assets/style.css">
 {ld_tags}{extra_head}{ga_tags}  <script type="application/json" id="site-config">{site_cfg}</script>
 </head>
@@ -1361,7 +1597,7 @@ def page(*, title, description, canonical_path, depth, body, jsonld=None,
 {body}
 </main>
 {footer_html(root)}
-{bottom_bar(root)}
+{bottom_bar(root, apply_href)}
 <script src="{root}assets/main.js" defer></script>
 </body>
 </html>
@@ -1374,12 +1610,12 @@ def service_icon(svc) -> str:
 
 def svc_card(svc, root: str) -> str:
     return f"""<a class="svc-card" href="{root}services/{svc['slug']}.html">
-  <div class="svc-head">
+  <div class="svc-body">
     <span class="svc-ico">{service_icon(svc)}</span>
     <h3>{e(svc['name'])}</h3>
+    <p>{e(svc.get('card_desc', svc['home_desc']))}</p>
+    <span class="svc-more">{e(svc['plain'])} →</span>
   </div>
-  <p>{e(svc['home_desc'])}</p>
-  <span class="svc-more">{e(svc['tag'])} →</span>
 </a>"""
 
 
@@ -1422,17 +1658,79 @@ HOME_FAQ = [
 ]
 
 
+def request_form(root: str) -> str:
+    """접수 폼 — 필수 3항목(지역·증상·연락처) + 문자 전송/복사"""
+    return f"""<form class="form-card" id="reqForm" novalidate>
+  <input type="hidden" id="fType" name="task" value="누수탐지">
+  <div class="field">
+    <label for="fArea">지역 <span class="hint">(필수) 시·구·동까지</span></label>
+    <input type="text" id="fArea" name="area" placeholder="예: 서울 강서구 화곡동" autocomplete="address-level2" required>
+  </div>
+  <div class="field">
+    <label for="fDesc">증상 <span class="hint">(필수) 언제부터, 어디서, 어느 정도인지</span></label>
+    <textarea id="fDesc" name="desc" rows="3" placeholder="예: 아랫집 천장에 물이 떨어지고 계량기가 조금씩 돕니다. 3일 전부터 시작됐습니다." required></textarea>
+  </div>
+  <div class="field">
+    <label for="fPhone">연락처 <span class="hint">(필수) 연락받으실 번호</span></label>
+    <input type="tel" id="fPhone" name="phone" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required>
+  </div>
+  <div class="field">
+    <label for="fPhoto">현장 사진 <span class="hint">(선택 · <span id="photoHint">선택된 파일 없음</span>)</span></label>
+    <input type="file" id="fPhoto" name="photo" accept="image/*" multiple>
+  </div>
+  <label class="agree">
+    <input type="checkbox" id="fAgree" required>
+    <span>개인정보 수집·이용에 동의합니다. (항목: 연락처·지역·증상 / 보유: 상담 완료 후 3개월)
+    <a href="{root}privacy.html">자세히</a></span>
+  </label>
+  <div class="err" id="formErr"></div>
+  <button class="submit-btn" type="submit">문자로 접수하기</button>
+  <button class="copy-btn" id="copyBtn" type="button" hidden>접수 내용 복사</button>
+  <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
+  <p class="form-note">접수 내용은 문자(<b>010-9802-7755</b>)로 전달됩니다. 사진은 문자에 함께 첨부해 주세요.<br>
+  전화·사진 사전 상담은 무료이며, 현장 점검·시공 비용은 작업 전에 안내합니다.</p>
+</form>"""
+
+
 def build_home():
     root = ""
-    services_cards = "".join(svc_card(s, root) for s in SERVICES)
-
-    area_links = area_groups_html(
-        0, lambda r: f"area/{r['slug']}-nusu.html"
+    cards = "".join(home_card(*c, root=root) for c in HOME_CARDS)
+    hv_cards = "".join(
+        f'<a class="hv-card" href="{root}index.html?task={quote(task)}#apply">'
+        f'<span class="hv-photo"><img src="{case_thumb_src(root, photo)}" alt="{e(alt)}" '
+        f'loading="lazy" decoding="async" width="720" height="450"></span>'
+        f'<div class="hv-body"><h3>{e(title)}</h3><p>{e(desc)}</p>'
+        f'<span class="hv-cta">사진으로 문의하기 →</span></div></a>'
+        for title, desc, photo, alt, _href, task in HIGH_VALUE
     )
 
-    # 메인 시공 사례 (업종별 첫 사진 3장)
+    plain_items = "".join(
+        f'<li><span class="tick">✓</span><span>{e(title)}<small>{e(detail)}</small></span></li>'
+        for title, detail in [
+            ("필요한 곳만 철거합니다", "원인을 찾은 뒤 뜯을 곳을 정합니다."),
+            ("어디에서 물이 새는지 찾습니다", "급수·온수·난방·배수를 나눠 확인합니다."),
+            ("물이 잘 빠지도록 시공합니다", "배관 기울기와 통기까지 맞춥니다."),
+            ("작업 전 비용을 알려드립니다", "포함·별도 항목을 먼저 확정합니다."),
+            ("누수 원인을 찾아 수리합니다", "탐지 결과를 보여 드리고 보수합니다."),
+            ("막힌 곳을 확인하고 뚫습니다", "내시경으로 보고 고압세척합니다."),
+        ]
+    )
+
+    trust_cards = "".join(
+        f'<div class="trust-card"><strong>{e(t)}</strong><span>{e(d)}</span></div>'
+        for t, d in [
+            ("실제 시공 사진", "위 사진은 바로배관이 실제로 시공한 현장입니다. 지역 촬영본이 아니라 업종 대표 사례로 싣습니다."),
+            ("작업 전 견적 확정", "포함·별도 항목을 작업 전에 알려 드리고, 추가 작업은 진행 전에 승인을 받습니다."),
+            ("시공 후 A/S 안내", "시공 후 하자 보증 기간을 안내하고, 하자가 생기면 다시 방문해 보수합니다."),
+            ("중개가 아닌 직접 시공", "배관 계통을 직접 다뤄 온 기사가 진단부터 시공·A/S까지 맡습니다."),
+            ("전화·사진 사전 상담 무료", "전화와 사진으로 먼저 상담하시면 예상 범위를 안내합니다. 현장 점검·시공 비용은 작업 전에 알려 드립니다."),
+        ]
+    )
+
+    area_links = area_groups_html(0, lambda r: f"area/{r['slug']}-nusu.html")
+
     home_pairs = [(s, case_pool(s["slug"])[0]) for s in SERVICES if case_pool(s["slug"])]
-    home_cases = "".join(case_figure(p, s, root, 1) for s, p in home_pairs[:3])
+    home_cases = "".join(case_figure(p, s, root, 1, thumb=True) for s, p in home_pairs[:3])
     home_og = url_for(f"assets/cases/{og_pick([p for _, p in home_pairs[:3]])['file']}") if home_pairs else None
 
     faq_html = "".join(
@@ -1443,97 +1741,95 @@ def build_home():
     estimate_rows = "".join(
         f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>"
         for k, v in [
-            ("1단계 · 방문·진단", "출장·진단 범위와 탐지 실패 시 정산 기준을 방문 전에 안내합니다."),
-            ("2단계 · 원인·위치 확인", "청음·열화상·내시경 등 사용 장비와 포함 여부를 명시합니다."),
+            ("1단계 · 출장·진단", "출장·진단 범위와 탐지 실패 시 정산 기준을 방문 전에 안내합니다."),
+            ("2단계 · 원인·위치 확인", "어떤 장비로 확인하는지, 비용에 포함되는지 먼저 알려 드립니다."),
             ("3단계 · 배관 시공", "부분 보수와 구간 교체·신설을 나눠 자재 규격과 함께 제시합니다."),
             ("4단계 · 마감·A/S", "미장·타일 복구 포함 여부와 시공 후 하자 보증 기간을 안내합니다."),
         ]
     )
 
-    form = f"""<form class="form-card" id="reqForm" novalidate>
-  <div class="form-row">
-    <div class="field">
-      <label for="fArea">지역 (시·구·동)</label>
-      <input type="text" id="fArea" name="area" placeholder="예: 서울 강서구 화곡동" autocomplete="address-level2" required>
-    </div>
-    <div class="field">
-      <label for="fType">필요한 작업</label>
-      <select id="fType" name="task">
-        <option value="누수탐지">누수탐지 · 천장/바닥 물 샘</option>
-        <option value="하수구·고압세척">하수구 막힘 · 고압세척</option>
-        <option value="방수공사">화장실 · 베란다 · 옥상 방수</option>
-        <option value="배관 수리">배관 수리 · 동파 · 수전/변기 교체</option>
-        <option value="배관 신설">배관 신설 · 상가 주방/욕실 증설</option>
-      </select>
-    </div>
-  </div>
-  <div class="field">
-    <label for="fDesc">증상 설명 <span class="hint">— 언제부터, 어디서, 어느 정도인지</span></label>
-    <textarea id="fDesc" name="desc" rows="3" placeholder="예: 아랫집 천장에 물이 떨어지고 계량기가 조금씩 돕니다. 3일 전부터 시작됐습니다." required></textarea>
-  </div>
-  <div class="field">
-    <label for="fPhoto">현장 사진 <span class="hint">— 선택, 1~2장이면 충분합니다 (<span id="photoHint">선택된 파일 없음</span>)</span></label>
-    <input type="file" id="fPhoto" name="photo" accept="image/*" multiple>
-  </div>
-  <div class="field">
-    <label for="fPhone">연락처</label>
-    <input type="tel" id="fPhone" name="phone" placeholder="010-0000-0000" autocomplete="tel" required>
-  </div>
-  <label class="agree">
-    <input type="checkbox" id="fAgree" required>
-    <span>개인정보 수집·이용에 동의합니다. (항목: 연락처·지역·증상 / 목적: 견적 상담 및 방문 안내 / 보유: 상담 완료 후 3개월)
-    <a href="{root}privacy.html">자세히</a></span>
-  </label>
-  <div class="err" id="formErr"></div>
-  <button class="submit-btn" type="submit">무료 방문·견적 문의 접수하기</button>
-  <p class="form-note">접수 후 담당 기사가 확인해 방문 가능 시간과 예상 견적 범위를 안내합니다. 방문 전 상담은 무료입니다.</p>
-  <noscript><p class="form-note">브라우저에서 자바스크립트를 켜 주시면 접수 내용이 정리됩니다. 켜기 어려우시면 전화로 문의해 주세요.</p></noscript>
-  <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
-  <button class="copy-btn" id="copyBtn" type="button" style="display:none">접수 내용 복사</button>
-</form>"""
+    call = phone_link()
+    hero_call = (
+        f'<a class="call-big" href="{call}" aria-label="전화 상담 {e(PHONE)}">'
+        f'<span class="call-big-label">전화 상담 바로 연결</span>'
+        f'<span class="call-big-num">{e(PHONE)}</span></a>'
+    ) if call else ""
 
     body = f"""
 <section class="hero">
   <div class="wrap">
-    <span class="hero-tag">서울·경기·인천 배관 전문 · 방문 전 담당 기사 안내</span>
-    <h1>누수·하수구·방수·배관,<br><span class="accent">원인부터 찾고</span> 견적 확정 후 시공합니다</h1>
-    <p class="sub">아무 기사나 연결하는 중개가 아니라, 배관 계통을 직접 다뤄 온 기사가 진단부터 시공·A/S까지 맡습니다.
-    증상 사진 한 장이면 방문 가능 시간과 예상 범위를 먼저 안내합니다.</p>
-    <div class="hero-points">
-      <div class="hero-pt">✓ 방문 전 담당 기사 정보 사전 안내</div>
-      <div class="hero-pt">✓ 작업 전 포함·별도 견적 확정</div>
-      <div class="hero-pt">✓ 서울·경기·인천 당일 방문</div>
-      <div class="hero-pt">✓ 시공 후 하자 보증</div>
-    </div>
-    <div class="hero-actions">
-      <a class="btn btn-amber" href="#apply">📸 사진 보내고 빠른 견적</a>
-      <a class="btn btn-ghost" href="#estimate">📋 투명 견적 기준 보기</a>
-    </div>
+    <p class="hero-tag">서울·경기·인천 방문 시공 · 배관 전문</p>
+    <h1>물이 새나요?<br>배관이 막혔나요?</h1>
+    <p class="hero-sub">누수탐지·하수구·방수·배관 수리까지, 원인을 먼저 찾고 <b>작업 전에 견적을 확정</b>합니다.
+    배관 시공 경력 기사가 직접 방문합니다.</p>
+    {hero_call}
+    <a class="photo-btn" href="#apply">{CAMERA_SVG}사진으로 견적 문의</a>
+    <p class="hero-foot">전화·사진 사전 상담은 무료<br>현장 점검·시공 비용은 작업 전에 안내 · 시공 후 A/S</p>
   </div>
 </section>
 
 <section class="section" id="services">
   <div class="wrap">
-    <p class="kicker">Core services</p>
-    <h2 class="sec-title">배관 계통 5가지, 한 팀이 끝까지</h2>
-    <p class="sec-sub">누수부터 신설까지 서로 이어지는 작업이라, 한 번 맡긴 기사가 다음 공정까지 책임질 수 있습니다.
-    분야를 눌러 작업 범위와 장비 구성을 확인해 보세요.</p>
-    <div class="svc-grid">{services_cards}</div>
+    <h2 class="sec-title">어떤 문제가 있으신가요?</h2>
+    <p class="sec-sub">증상을 고르면 준비할 장비와 방문 순서를 미리 정해 드립니다. 사진 한 장이면 더 정확합니다.</p>
+    <div class="svc-grid">{cards}</div>
   </div>
 </section>
 
-<section class="section" id="work-photos">
+<section class="section soft" id="high">
   <div class="wrap">
-    <p class="kicker">Work photos</p>
-    <h2 class="sec-title">실제 시공 사진으로 보는 작업 범위</h2>
-    <p class="sec-sub">아래는 {BRAND}에서 실제로 진행한 시공 현장입니다. 사진은 업종 대표 사례이며, 방문 전 상담에서 지역·증상에 맞는 범위를 다시 안내합니다.</p>
-    <div class="case-grid three">{home_cases}</div>
+    <h2 class="sec-title">상가·노후 배관은 따로 봅니다</h2>
+    <p class="sec-sub">일반 수리와 공사 단가가 다른 작업입니다. 현장 사진으로 먼저 확인하고 작업 전에 범위와 비용을 정합니다.</p>
+    <div class="hv-grid">{hv_cards}</div>
+    <p style="margin:14px 0 0;font-size:16px;color:var(--ink-muted)">사진은 실제 시공 현장입니다. 같은 공사라도 현장 상황에 따라 범위와 기간이 달라집니다.</p>
   </div>
 </section>
 
-<section class="section soft" id="areas">
+<section class="section" id="apply">
   <div class="wrap">
-    <p class="kicker">Local pages</p>
+    <h2 class="sec-title">지역과 증상만 남겨주세요</h2>
+    <p class="sec-sub">연락처·지역·증상 세 가지만 적으면 됩니다. 사진은 문자로 함께 보내주시면 더 정확히 안내합니다.</p>
+    {request_form(root)}
+  </div>
+</section>
+
+<section class="section soft" id="how">
+  <div class="wrap">
+    <h2 class="sec-title">기술 용어 대신, 실제로 하는 일로 말합니다</h2>
+    <p class="sec-sub">현장에서 하는 일을 그대로 적었습니다.</p>
+    <ul class="plain-list">{plain_items}</ul>
+    <div class="case-grid three" id="work-photos">{home_cases}</div>
+  </div>
+</section>
+
+<section class="section" id="estimate">
+  <div class="wrap">
+    <h2 class="sec-title">총액만 부르지 않고 항목별로 나눕니다</h2>
+    <p class="sec-sub">현장 확인 후 작업 전에 아래 네 가지 기준을 분명히 안내합니다.
+    추가 작업이 필요하면 진행 전에 먼저 승인을 받습니다.</p>
+    <div class="table-card">
+      <table>
+        <caption class="sr-only">바로배관 견적 안내 4단계</caption>
+        <tbody>{estimate_rows}</tbody>
+      </table>
+    </div>
+    <div class="notice" style="margin-top:16px">
+      <strong>왜 나눠서 안내하나요?</strong> 누수는 <b>원인 찾기</b>와 <b>보수</b>, 방수는 <b>철거</b>와 <b>방수·마감</b>이
+      다른 작업입니다. 한 덩어리로 견적을 내면 어디까지 포함됐는지 확인할 수 없어, 항목을 나눠 안내합니다.
+    </div>
+  </div>
+</section>
+
+<section class="section soft" id="trust">
+  <div class="wrap">
+    <h2 class="sec-title">확인하고 맡기세요</h2>
+    <p class="sec-sub">견적·A/S·시공 주체를 미리 확인할 수 있게 적어 두었습니다.</p>
+    <div class="trust-grid">{trust_cards}</div>
+  </div>
+</section>
+
+<section class="section" id="areas">
+  <div class="wrap">
     <h2 class="sec-title">우리 지역 배관 페이지</h2>
     <p class="sec-sub">서울 25개 자치구 · 경기 10개 시 · 인천 5개 구, 지역마다 증상별 안내를 따로 정리했습니다.
     지역을 누르면 그 동네 기준 누수탐지 안내로 이동합니다.</p>
@@ -1542,40 +1838,25 @@ def build_home():
   </div>
 </section>
 
-<section class="section" id="estimate">
+<section class="section soft" id="faq">
   <div class="wrap">
-    <p class="kicker">Transparent estimate</p>
-    <h2 class="sec-title">총액만 부르지 않고 항목별로 나눕니다</h2>
-    <p class="sec-sub">현장 확인 후 작업 전에 아래 네 가지 기준을 분명히 안내합니다.
-    추가 작업이 필요하면 진행 전에 먼저 승인을 받습니다.</p>
-    <div class="table-card">
-      <table>
-        <caption class="sr-only">바로배관 투명 견적 4단계</caption>
-        <tbody>{estimate_rows}</tbody>
-      </table>
-    </div>
-    <div class="notice" style="margin-top:16px">
-      <strong>왜 4단계로 나누나요?</strong> 누수는 <b>탐지</b>와 <b>보수</b>, 방수는 <b>철거</b>와 <b>방수·마감</b>이
-      다른 작업입니다. 한 덩어리로 견적을 내면 어디까지 포함됐는지 확인할 수 없어, 항목을 나눠 안내합니다.
-    </div>
-  </div>
-</section>
-
-<section class="section soft" id="apply">
-  <div class="wrap">
-    <p class="kicker">Fast request</p>
-    <h2 class="sec-title">증상과 지역만 남기시면 바로 연결됩니다</h2>
-    <p class="sec-sub">현장 사진 1~2장을 함께 올리시면 방문 가능 시간과 예상 범위를 더 정확히 안내할 수 있습니다.
-    급한 누수·역류는 사진 없이 접수하셔도 됩니다.</p>
-    {form}
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="wrap">
-    <p class="kicker">AEO · FAQ</p>
     <h2 class="sec-title">자주 묻는 질문</h2>
     <div class="faq">{faq_html}</div>
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2>지금 상태부터 확인하세요</h2>
+        <p>전화 한 통이면 방문 가능 시간과 예상 범위를 바로 안내합니다.</p>
+      </div>
+      <div class="cta-actions">
+        {f'<a class="btn btn-amber" href="{call}">{PHONE_SVG}전화 상담 {e(PHONE)}</a>' if call else ''}
+        <a class="btn btn-ghost" href="#apply">사진으로 견적 문의</a>
+      </div>
+    </div>
   </div>
 </section>
 """
@@ -1638,7 +1919,6 @@ def build_service(svc):
         figs = "".join(case_figure(p, svc, root, n + 1) for n, p in enumerate(picks))
         case_html = f'''<section class="section">
   <div class="wrap">
-    <p class="kicker">Work photos</p>
     <h2 class="sec-title">{e(svc['name'])} 실제 시공 사례</h2>
     <p class="sec-sub">아래는 {BRAND}에서 실제로 진행한 {e(svc['name'])} 시공 현장입니다. 같은 증상이라도 현장마다 범위가 달라, 작업 전에 무엇을 확인하는지 사진으로 보여 드립니다.</p>
     <div class="case-grid three">{figs}</div>
@@ -1654,35 +1934,43 @@ def build_service(svc):
         for r in REGIONS
     )
     other_cards = "".join(
-        f'<a class="svc-card" href="{other["slug"]}.html"><div class="svc-head">'
-        f'<span class="svc-ico">{service_icon(other)}</span><h3>{e(other["name"])}</h3></div>'
-        f'<p>{e(other["home_desc"])}</p><span class="svc-more">{e(other["tag"])} →</span></a>'
+        f'<a class="svc-card" href="{other["slug"]}.html"><div class="svc-body">'
+        f'<span class="svc-ico">{service_icon(other)}</span><h3>{e(other["name"])}</h3>'
+        f'<p>{e(other.get("card_desc", other["home_desc"]))}</p>'
+        f'<span class="svc-more">{e(other["plain"])} →</span></div></a>'
         for other in others
     )
 
     crumbs = crumbs_html([("홈", "index.html"), ("전문 분야", "index.html#services"), (svc["name"], None)], root)
+    call = phone_link()
+    hero_call = (
+        f'<a class="call-big" href="{call}" aria-label="전화 상담 {e(PHONE)}">'
+        f'<span class="call-big-label">전화 상담 바로 연결</span>'
+        f'<span class="call-big-num">{e(PHONE)}</span></a>'
+    ) if call else ""
 
     body = f"""{crumbs}
 <section class="area-hero">
   <div class="wrap">
-    <p class="pin">🛠 {e(BRAND)} · {e(svc['full'])}</p>
-    <h1>{e(svc['name'])}, {e(svc['tag'])}</h1>
-    <p>{e(svc['meta'])}</p>
-    <div class="quick-facts">
+    <p class="pin">{e(BRAND)} · {e(svc['name'])}</p>
+    <h1>{e(svc['name'])},<br>{e(svc['plain'])}</h1>
+    <p>{e(svc['hero_line'])}</p>
+    {hero_call}
+    <a class="photo-btn" href="../index.html?task={quote(svc['name'])}#apply">{CAMERA_SVG}사진으로 견적 문의</a>
+    <p class="hero-foot">전화·사진 사전 상담은 무료<br>현장 점검·시공 비용은 작업 전에 안내 · 시공 후 A/S</p>
+    <div class="quick-facts" style="margin:16px 0 0">
       <span>서울 25개 구 · 경기 10개 시 · 인천 5개 구</span>
       <span>방문 전 담당 기사 안내</span>
       <span>작업 전 견적 확정</span>
     </div>
-    <div class="hero-actions">
-      <a class="btn btn-amber" href="../index.html?task={quote(svc['name'])}#apply">📸 사진 보내고 빠른 견적</a>
-      <a class="btn btn-ghost" href="#work">작업 범위 보기</a>
+    <div class="hero-actions" style="margin-top:14px">
+      <a class="btn btn-ghost" href="#work">진행 순서 보기</a>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <p class="kicker">Overview</p>
     <h2 class="sec-title">{e(svc['name'])} 작업 범위</h2>
     {hero_fig}
     <div class="lead">{lead_html}</div>
@@ -1691,7 +1979,6 @@ def build_service(svc):
 
 <section class="section soft" id="signs">
   <div class="wrap">
-    <p class="kicker">Checklist</p>
     <h2 class="sec-title">이런 증상이라면 {e(svc['name'])} 상담이 필요합니다</h2>
     <p class="sec-sub">하나만 해당해도 원인은 여러 가지일 수 있습니다. 사진과 함께 알려 주시면 필요한 장비를 미리 준비해 방문합니다.</p>
     <ul class="check-list two">{check_html}</ul>
@@ -1700,7 +1987,6 @@ def build_service(svc):
 
 <section class="section">
   <div class="wrap">
-    <p class="kicker">Equipment</p>
     <h2 class="sec-title">현장에 가져가는 장비</h2>
     <p class="sec-sub">증상만으로 장비를 정하면 헛방문이 생깁니다. 접수 단계에서 증상을 확인해 필요한 장비를 먼저 정합니다.</p>
     <div class="equip-grid">{equip_html}</div>
@@ -1709,7 +1995,6 @@ def build_service(svc):
 
 {case_html}<section class="section soft" id="work">
   <div class="wrap">
-    <p class="kicker">Process</p>
     <h2 class="sec-title">접수부터 마무리까지 4단계</h2>
     <div class="steps">{steps_html}</div>
   </div>
@@ -1717,7 +2002,6 @@ def build_service(svc):
 
 <section class="section">
   <div class="wrap">
-    <p class="kicker">Estimate</p>
     <h2 class="sec-title">{e(svc['name'])} 견적 기준</h2>
     <p class="sec-sub">아래 항목을 나눠 안내합니다. 포함·별도 여부는 작업 전에 확정합니다.</p>
     <div class="table-card"><table><tbody>{price_html}</tbody></table></div>
@@ -1726,7 +2010,6 @@ def build_service(svc):
 
 <section class="section soft">
   <div class="wrap">
-    <p class="kicker">Local</p>
     <h2 class="sec-title">{e(svc['name'])} 지역별 안내</h2>
     <p class="sec-sub">지역마다 주거 형태와 배관 상태가 달라, 지역 기준으로 정리한 페이지를 따로 두었습니다.</p>
     <div class="area-strip">{region_links}</div>
@@ -1735,7 +2018,6 @@ def build_service(svc):
 
 <section class="section">
   <div class="wrap">
-    <p class="kicker">FAQ</p>
     <h2 class="sec-title">{e(svc['name'])} 자주 묻는 질문</h2>
     <div class="faq">{faq_html}</div>
   </div>
@@ -1749,8 +2031,8 @@ def build_service(svc):
         <p>지역과 증상만 남겨 주시면 방문 가능 시간과 예상 견적 범위를 먼저 안내합니다.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-amber" href="../index.html?task={quote(svc['name'])}#apply">📸 빠른 견적 접수</a>
-        <a class="btn btn-ghost" href="../area/index.html">📍 지역 찾기</a>
+        <a class="btn btn-amber" href="../index.html?task={quote(svc['name'])}#apply">사진으로 견적 문의</a>
+        <a class="btn btn-ghost" href="../area/index.html">지역별 안내 보기</a>
       </div>
     </div>
   </div>
@@ -1771,6 +2053,7 @@ def build_service(svc):
         depth=1,
         body=body,
         og_image=og_img,
+        apply_href=f"../index.html?task={quote(svc['name'])}#apply",
         jsonld=[
             plumber_ld(),
             breadcrumb_ld([("홈", "index.html"), ("전문 분야", "index.html#services"), (svc["name"], f"services/{svc['slug']}.html")]),
@@ -1808,7 +2091,6 @@ def water_section(region, short: str) -> str:
     )
     return f'''<section class="section soft" id="public-data">
   <div class="wrap">
-    <p class="kicker">Public data</p>
     <h2 class="sec-title">{e(short)} 관할 수도사업소·누수 요금 감면</h2>
     <p class="sec-sub">수도 요금과 누수 신고는 지자체 수도사업소 업무입니다. {e(short)} 기준 공식 안내를 그대로 정리했습니다
       <span class="pub-badge">확인일 {DATA_CHECKED}</span></p>
@@ -1868,7 +2150,6 @@ def build_area(region, svc):
         og_img = url_for(f"assets/cases/{og_rotating(pool, i)['file']}")
         case_section = f'''<section class="section">
   <div class="wrap">
-    <p class="kicker">Work photos</p>
     <h2 class="sec-title">{e(svc['name'])} 실제 시공 사례</h2>
     <p class="sec-sub">아래 사진은 {BRAND}에서 실제로 시공한 {e(svc['name'])} 현장입니다. {e(short)}에서 찍은 사진이 아니라
       업종 대표 사례이며, {e(short)} 현장에서 무엇을 확인하는지 보여 드리기 위해 실었습니다.</p>
@@ -1888,7 +2169,6 @@ def build_area(region, svc):
     if type_cards:
         field_section = f'''<section class="section">
   <div class="wrap">
-    <p class="kicker">Field notes</p>
     <h2 class="sec-title">{e(short)}에서 자주 만나는 현장</h2>
     <p class="sec-sub">같은 증상이라도 건물 형태에 따라 확인 순서가 달랐습니다. {e(short)} 기준으로 자주 만나는 유형입니다.</p>
     <div class="equip-grid">{type_cards}</div>
@@ -1913,30 +2193,31 @@ def build_area(region, svc):
 
     apply_href = f"../index.html?area={quote(name)}&task={quote(svc['name'])}#apply"
     call = phone_link()
-    call_btn = f'<a class="btn btn-ghost" href="{call}">📞 전화 상담</a>' if call else ""
+    hero_call = (
+        f'<a class="call-big" href="{call}" aria-label="전화 상담 {e(PHONE)}">'
+        f'<span class="call-big-label">전화 상담 바로 연결</span>'
+        f'<span class="call-big-num">{e(PHONE)}</span></a>'
+    ) if call else ""
 
     body = f"""{crumbs}
 <section class="area-hero">
   <div class="wrap">
-    <p class="pin">📍 {e(name)} · {e(svc['name'])}</p>
-    <h1>{e(name)} {e(svc['name'])},<br>{e(svc['tag'])}</h1>
-    <p>{e(name)} 전 지역 방문. {e(svc['meta'])}</p>
-    <div class="quick-facts">
+    <p class="pin">{e(name)} · {e(svc['name'])}</p>
+    <h1>{e(name)} {e(svc['name'])}<br>{e(svc['plain'])}</h1>
+    <p>{e(name)} 방문 시공. {e(svc['hero_line'])}</p>
+    {hero_call}
+    <a class="photo-btn" href="{apply_href}">{CAMERA_SVG}사진으로 견적 문의</a>
+    <p class="hero-foot">전화·사진 사전 상담은 무료 · 현장 점검·시공 비용은 작업 전 안내<br>{e(short)} 당일 방문 가능 여부는 전화로 바로 확인</p>
+    <div class="quick-facts" style="margin:16px 0 0">
       <span>{e(svc['full'])}</span>
       <span>방문 전 담당 기사 안내</span>
       <span>작업 전 견적 확정</span>
-      <span>{e(short)} 당일 방문 상담</span>
-    </div>
-    <div class="hero-actions">
-      <a class="btn btn-amber" href="{apply_href}">📸 {e(short)} 사진 보내고 빠른 견적</a>
-      {call_btn}
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <p class="kicker">Local insight</p>
     <h2 class="sec-title">{e(short)} {e(svc['name'])}, 이런 점부터 확인합니다</h2>
     <p class="lead">{e(intro)}</p>
     <div class="table-card" style="margin-top:18px">
@@ -1954,7 +2235,6 @@ def build_area(region, svc):
 
 {water_section_html}{field_section}{case_section}<section class="section soft">
   <div class="wrap">
-    <p class="kicker">Checklist</p>
     <h2 class="sec-title">{e(short)}에서 이런 증상이면 {e(svc['name'])} 상담</h2>
     <p class="sec-sub">하나만 해당해도 원인은 여러 가지일 수 있습니다. 사진과 함께 알려 주시면 필요한 장비를 미리 준비해 방문합니다.</p>
     <ul class="check-list two">{check_html}</ul>
@@ -1963,7 +2243,6 @@ def build_area(region, svc):
 
 <section class="section">
   <div class="wrap">
-    <p class="kicker">Process</p>
     <h2 class="sec-title">{e(short)} {e(svc['name'])} 진행 순서</h2>
     <div class="steps">{steps_html}</div>
   </div>
@@ -1971,20 +2250,18 @@ def build_area(region, svc):
 
 <section class="section soft">
   <div class="wrap">
-    <p class="kicker">Estimate</p>
     <h2 class="sec-title">{e(name)} {e(svc['name'])} 견적 기준</h2>
     <p class="sec-sub">아래 항목을 나눠 안내합니다. 포함·별도 여부는 작업 전에 확정하고, 추가 작업은 진행 전에 승인을 받습니다.</p>
     <div class="table-card"><table><tbody>{price_html}</tbody></table></div>
     <div class="notice" style="margin-top:16px">
       <strong>금액이 궁금하실 때</strong> 증상 사진과 {e(short)} 기준 위치(동까지)를 알려 주시면
-      방문 전에 예상 범위를 먼저 안내합니다. 방문·상담은 무료이며, 현장 확인 후 확정 견적을 드립니다.
+      방문 전에 예상 범위를 먼저 안내합니다. 전화·사진 사전 상담은 무료이며, 현장 점검과 시공 비용은 작업 전에 안내합니다.
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-    <p class="kicker">FAQ</p>
     <h2 class="sec-title">{e(name)} {e(svc['name'])} 자주 묻는 질문</h2>
     <div class="faq">{faq_html}</div>
   </div>
@@ -1998,8 +2275,8 @@ def build_area(region, svc):
         <p>지역과 증상만 남겨 주시면 {e(short)} 방문 가능 시간과 예상 견적 범위를 먼저 안내합니다.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-amber" href="{apply_href}">📸 빠른 견적 접수</a>
-        <a class="btn btn-ghost" href="../area/index.html">📍 다른 지역 보기</a>
+        <a class="btn btn-amber" href="{apply_href}">사진으로 견적 문의</a>
+        <a class="btn btn-ghost" href="../area/index.html">다른 지역 보기</a>
       </div>
     </div>
   </div>
@@ -2030,6 +2307,7 @@ def build_area(region, svc):
         geo_placename=name,
         geo_region=SIDO_META[region["sido"]]["code"],
         og_image=og_img,
+        apply_href=apply_href,
         jsonld=[
             plumber_ld(area_name=name),
             breadcrumb_ld([
@@ -2057,6 +2335,12 @@ def build_area(region, svc):
 # ══════════════════════════════════════════════════════════════
 def build_area_hub():
     root = "../"
+    call = phone_link()
+    hub_call = (
+        f'<a class="call-big" href="{call}" aria-label="전화 상담 {e(PHONE)}">'
+        f'<span class="call-big-label">전화 상담 바로 연결</span>'
+        f'<span class="call-big-num">{e(PHONE)}</span></a>'
+    ) if call else ""
     groups = []
     for sido in sorted(SIDO_META, key=lambda k: SIDO_META[k]["order"]):
         cards = []
@@ -2081,7 +2365,6 @@ def build_area_hub():
     )
     pub_table = f'''<section class="section tight">
   <div class="wrap">
-    <p class="kicker">Public data</p>
     <h2 class="sec-title">지역별 관할 수도사업소·대표 전화</h2>
     <p class="sec-sub">수도 요금과 누수 신고는 지자체 수도사업소 업무입니다. 40개 지역 기준으로 공식 안내를 정리했습니다(확인일 {DATA_CHECKED}).
       지역을 누르면 해당 지역 누수탐지 안내로 이동합니다.</p>
@@ -2095,10 +2378,13 @@ def build_area_hub():
     body = f"""{crumbs}
 <section class="area-hero">
   <div class="wrap">
-    <p class="pin">📍 지역별 안내</p>
-    <h1>우리 동네 배관, 지역 기준으로 안내합니다</h1>
+    <p class="pin">지역별 안내</p>
+    <h1>우리 동네 배관,<br>지역 기준으로 안내합니다</h1>
     <p>서울 25개 자치구 · 경기 10개 시 · 인천 5개 구, 총 40개 지역의 누수탐지·하수구·방수·배관 수리·배관 신설 안내입니다.
     지역마다 주거 형태와 배관 상태가 달라 증상 대응이 다릅니다.</p>
+    {hub_call}
+    <a class="photo-btn" href="../index.html#apply">{CAMERA_SVG}사진으로 견적 문의</a>
+    <p class="hero-foot">전화·사진 사전 상담은 무료<br>현장 점검·시공 비용은 작업 전에 안내</p>
   </div>
 </section>
 <div class="wrap">
@@ -2186,7 +2472,7 @@ def build_privacy():
 
     <div class="card">
       <h2 style="font-size:17px;margin-bottom:8px">7. 개인정보 관련 문의</h2>
-      <p class="lead">{e(BRAND)} 고객 상담 채널로 문의해 주시면 확인 후 답변드립니다.</p>
+      <p class="lead">{e(BRAND)} 고객 상담(전화·문자 <b>010-9802-7755</b>)으로 문의해 주시면 확인 후 답변드립니다.</p>
     </div>
   </div>
 </section>
@@ -2210,8 +2496,8 @@ def build_404():
     <h1>찾으시는 페이지가 없습니다</h1>
     <p>주소가 바뀌었거나 삭제된 페이지입니다. 지역별 안내에서 다시 찾으시거나 바로 접수해 주세요.</p>
     <div class="hero-actions">
-      <a class="btn btn-amber" href="index.html#apply">📸 빠른 견적 접수</a>
-      <a class="btn btn-ghost" href="area/index.html">📍 지역별 안내</a>
+      <a class="btn btn-amber" href="index.html#apply">문자로 견적 문의</a>
+      <a class="btn btn-ghost" href="area/index.html">지역별 안내 보기</a>
     </div>
   </div>
 </section>
@@ -2297,6 +2583,7 @@ def build(out_root: Path):
             if mt.resolve() != mf.resolve():
                 mt.write_text(mf.read_text(encoding="utf-8"), encoding="utf-8")
             written.append("assets/cases/cases.json")
+        build_case_thumbs(out_root, written)
     write("index.html", build_home(), out_root, written)
     write("privacy.html", build_privacy(), out_root, written)
     write("404.html", build_404(), out_root, written)
