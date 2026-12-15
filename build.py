@@ -1778,8 +1778,8 @@ def build_home():
 
 <section class="section soft" id="high">
   <div class="wrap">
-    <h2 class="sec-title">상가·노후 배관은 따로 봅니다</h2>
-    <p class="sec-sub">일반 수리와 공사 단가가 다른 작업입니다. 현장 사진으로 먼저 확인하고 작업 전에 범위와 비용을 정합니다.</p>
+    <h2 class="sec-title">상가·노후 배관 공사</h2>
+    <p class="sec-sub">현장 사진이나 도면으로 먼저 확인하고, 작업 전에 시공 범위와 일정을 정합니다.</p>
     <div class="hv-grid">{hv_cards}</div>
     <p style="margin:14px 0 0;font-size:16px;color:var(--ink-muted)">사진은 실제 시공 현장입니다. 같은 공사라도 현장 상황에 따라 범위와 기간이 달라집니다.</p>
   </div>
