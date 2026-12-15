@@ -126,7 +126,7 @@ SERVICES = [
             ("{name} 아파트 층간 누수는 어디까지 제 책임인가요?",
              "세대 내부 급수·난방 배관은 세대주 책임인 경우가 많고, 공용 배관과 입상관은 관리사무소 협의가 필요합니다. 탐지 결과로 책임 구간을 먼저 구분해 드립니다."),
         ],
-        "local_angle": "이런 {short} 환경에서는 세대 내부 배관과 공용 입상관을 먼저 구분해야 층간 누수 책임 구간을 정확히 잡을 수 있습니다.",
+        "local_angle": "층간 누수는 세대 내부 배관과 공용 입상관을 먼저 구분해야 책임 구간을 정확히 잡을 수 있습니다.",
     },
     {
         "slug": "hasugu",
@@ -178,7 +178,7 @@ SERVICES = [
             ("상가 주방 하수구는 얼마나 자주 관리해야 하나요?",
              "기름 사용량이 많은 주방은 6~12개월 간격 고압세척을 권합니다. {short}에서 배수 사용이 많은 현장은 정기 세척만으로 긴급 막힘 비용을 줄일 수 있습니다."),
         ],
-        "local_angle": "이런 {short} 환경에서는 반복 막힘의 원인을 내시경으로 먼저 확인해 관경·구배·기름 슬러지 중 무엇이 문제인지 나눠야 재발을 줄일 수 있습니다.",
+        "local_angle": "반복되는 막힘은 원인을 내시경으로 먼저 확인해 관경·구배·기름 슬러지 중 무엇이 문제인지 나눠야 재발을 줄일 수 있습니다.",
     },
     {
         "slug": "bangsu",
@@ -230,7 +230,7 @@ SERVICES = [
             ("방수 후 보증은 어떻게 되나요?",
              "사용 재료와 시공 범위에 따라 보증 기간을 문서로 안내하고, 하자 발생 시 무상 재시공 또는 보수로 처리합니다."),
         ],
-        "local_angle": "이런 {short} 환경에서는 배관 누수와 방수층 파손을 먼저 구분해야 불필요한 전체 철거를 피할 수 있습니다.",
+        "local_angle": "배관 누수와 방수층 파손을 먼저 구분해야 불필요한 전체 철거를 피할 수 있습니다.",
     },
     {
         "slug": "suri",
@@ -282,7 +282,7 @@ SERVICES = [
             ("겨울철 동파는 어떻게 대응해야 하나요?",
              "밸브를 잠그고 급히 데우지 말고 먼저 문의해 주세요. 토치로 직접 녹이면 관이 터질 수 있어, 해빙 후 교체 여부를 판단해야 합니다."),
         ],
-        "local_angle": "이런 {short} 환경에서는 노후 배관 재질(PB·XL·동관·PVC)을 확인해 부속 규격을 맞춰야 재수리 없이 마무리됩니다.",
+        "local_angle": "노후 배관은 재질(PB·XL·동관·PVC)을 확인해 부속 규격을 맞춰야 재수리 없이 마무리됩니다.",
     },
     {
         "slug": "sinseol",
@@ -334,7 +334,7 @@ SERVICES = [
             ("신설 후 누수 테스트는 어떻게 하나요?",
              "가압 테스트와 통수 테스트를 진행하고 결과를 사진으로 남겨 드립니다. 검사나 인테리어 업체 확인에 필요하면 자료로 정리해 드립니다."),
         ],
-        "local_angle": "이런 {short} 환경에서는 기존 설비 용량과 구배, 통기관 조건을 먼저 확인해야 증설 후 역류·배수 지연이 생기지 않습니다.",
+        "local_angle": "기존 설비 용량과 구배, 통기관 조건을 먼저 확인해야 증설 후 역류·배수 지연이 생기지 않습니다.",
     },
 ]
 
@@ -343,30 +343,40 @@ SERVICES = [
 #   화면에 보이는 문구만 쉬운 말로 따로 둡니다.
 SVC_EXTRA = {
     "nusu": {
+        "chip": "누수탐지",
+        "hero_short": "어디서 새는지 먼저 찾고, 필요한 곳만 고칩니다.",
         "plain": "누수 원인을 찾아 수리합니다",
         "card_desc": "천장·벽·바닥 누수",
         "photo": "case-nusu-02.jpg",
         "hero_line": "아랫집 천장 물 자국, 계량기 회전, 보일러 압력 저하. 어디에서 새는지 먼저 찾고 필요한 곳만 고칩니다.",
     },
     "hasugu": {
+        "chip": "하수구 막힘",
+        "hero_short": "막힌 곳을 확인해 뚫고, 다시 막히지 않게 점검합니다.",
         "plain": "막힌 곳을 확인하고 뚫습니다",
         "card_desc": "변기·싱크대·역류",
         "photo": "case-hasugu-13.jpg",
         "hero_line": "싱크대·화장실·상가 주방이 반복해서 막히면, 막힌 곳을 눈으로 확인하고 뚫은 뒤 다시 막히지 않게 점검합니다.",
     },
     "bangsu": {
+        "chip": "방수공사",
+        "hero_short": "배관 문제인지 방수 문제인지부터 확인합니다.",
         "plain": "철거가 필요한지부터 확인합니다",
         "card_desc": "욕실·베란다·옥상",
         "photo": "case-bangsu-08.jpg",
         "hero_line": "욕실·베란다·옥상 물 샘은 배관 문제인지 방수 문제인지에 따라 공사 범위가 달라집니다. 철거가 필요한지부터 확인합니다.",
     },
     "suri": {
+        "chip": "배관 수리",
+        "hero_short": "수도꼭지·밸브·동파를 그날 안에 고칩니다.",
         "plain": "물 새는 곳을 바로 고칩니다",
         "card_desc": "노후·파손·동파",
         "photo": "case-suri-10.jpg",
         "hero_line": "수도꼭지·밸브·변기·분배기 고장과 겨울철 동파를 그날 바로 고칩니다.",
     },
     "sinseol": {
+        "chip": "배관 신설",
+        "hero_short": "급배수 신설과 배관 이설을 구배까지 맞춰 시공합니다.",
         "plain": "물이 잘 빠지도록 시공합니다",
         "card_desc": "상가·주방·화장실",
         "photo": "case-sinseol-05.jpg",
@@ -419,48 +429,50 @@ HIGH_VALUE = [
 # ══════════════════════════════════════════════════════════════
 REGIONS = [
     # ── 서울 25개 자치구
-    ("seoul-gangnam-gu", "강남구", "서울", "대형 아파트와 오피스텔, 상가가 밀집해 층간 누수와 상가 주방 배수 문의가 꾸준합니다."),
-    ("seoul-gangdong-gu", "강동구", "서울", "고덕·암사 일대 신축 아파트와 노후 빌라가 섞여 있어 배관 상태 편차가 큰 지역입니다."),
-    ("seoul-gangbuk-gu", "강북구", "서울", "수유·미아 일대 다세대·단독주택이 많아 노후 급수관 교체와 동파 수리가 자주 발생합니다."),
-    ("seoul-gangseo-gu", "강서구", "서울", "마곡 신축 오피스텔·아파트와 화곡동 빌라촌이 함께 있어 증상별로 필요한 장비가 크게 갈립니다."),
-    ("seoul-gwanak-gu", "관악구", "서울", "봉천·신림 대학가 원룸과 다세대가 밀집해 하수구 막힘과 소규모 배관 수리가 많은 지역입니다."),
-    ("seoul-gwangjin-gu", "광진구", "서울", "건대입구 상가·오피스텔과 자양·구의 아파트가 인접해 상가 배수와 세대 배관 문의가 함께 들어옵니다."),
-    ("seoul-guro-gu", "구로구", "서울", "구로디지털단지 업무용 건물과 개봉·고척 주거지가 섞여 있어 건물마다 배관 노후도가 다릅니다."),
-    ("seoul-geumcheon-gu", "금천구", "서울", "시흥대로변 상가·공장형 건물과 독산동 주택이 밀집해 배수관 용량과 구배 문제가 자주 나옵니다."),
-    ("seoul-nowon-gu", "노원구", "서울", "상계·중계 대단지 아파트가 많아 노후 급수관 교체와 층간 누수 상담이 꾸준합니다."),
-    ("seoul-dobong-gu", "도봉구", "서울", "쌍문·방학의 노후 아파트와 빌라가 많아 겨울철 동파와 배관 수리 문의가 집중됩니다."),
-    ("seoul-dongdaemun-gu", "동대문구", "서울", "장안·전농 재개발 신축과 청량리 상가가 섞여 있어 신설 공사와 누수 진단이 함께 필요합니다."),
-    ("seoul-dongjak-gu", "동작구", "서울", "사당·노량진 역세권 원룸·상가 비중이 높아 배수구 막힘과 소규모 교체가 잦습니다."),
-    ("seoul-mapo-gu", "마포구", "서울", "공덕 업무지구와 망원·연남의 다세대·상가가 섞여 있어 상가 주방 배관과 주거 누수 문의가 다양합니다."),
-    ("seoul-seodaemun-gu", "서대문구", "서울", "신촌·홍제 일대 노후 주택과 아파트가 혼재해 배관 재질이 제각각인 경우가 많습니다."),
-    ("seoul-seocho-gu", "서초구", "서울", "반포·서초 고층 아파트와 방배 단독·빌라가 함께 있어 마감까지 신경 써야 하는 누수 보수가 자주 있습니다."),
-    ("seoul-seongdong-gu", "성동구", "서울", "성수동 카페·상가 신설과 옥수·금호 아파트 수리가 함께 들어오는 지역입니다."),
-    ("seoul-seongbuk-gu", "성북구", "서울", "길음·정릉 아파트와 노후 주택이 섞여 있어 동파와 노후 배관 교체 문의가 많습니다."),
-    ("seoul-songpa-gu", "송파구", "서울", "잠실 대단지 아파트와 문정·가락 상가가 밀집해 층간 누수와 상가 배수 문제가 모두 발생합니다."),
-    ("seoul-yangcheon-gu", "양천구", "서울", "목동 아파트 단지와 신월동 빌라가 함께 있어 세대 배관과 공용 배관 구분이 중요한 지역입니다."),
-    ("seoul-yeongdeungpo-gu", "영등포구", "서울", "여의도 오피스와 대림·신길 노후 주택이 섞여 있어 업무용 배관과 주거 배관 문의가 함께 옵니다."),
-    ("seoul-yongsan-gu", "용산구", "서울", "이촌·한남 고급 주거와 원효로 오피스텔이 섞여 있어 마감 복구까지 포함한 상담이 많은 지역입니다."),
-    ("seoul-eunpyeong-gu", "은평구", "서울", "응암·불광 노후 다세대와 새절 신축이 함께 있어 배관 상태 차이가 큰 지역입니다."),
-    ("seoul-jongno-gu", "종로구", "서울", "도심 상가와 한옥·노후 건물이 많아 배관 위치 확인이 까다로운 현장이 자주 있습니다."),
-    ("seoul-jung-gu", "중구", "서울", "을지로·명동 상가와 오래된 업무용 건물이 밀집해 배관 도면이 없는 현장이 많습니다."),
-    ("seoul-jungnang-gu", "중랑구", "서울", "면목·상봉 노후 주택과 아파트가 섞여 있어 하수구 막힘과 동파 수리가 꾸준합니다."),
+    # profile: 그 지역의 건물 구성만 담백하게 적습니다.
+    #   확인되지 않은 '시공 경험·문의량·지역 특성'은 사실처럼 쓰지 않습니다(요구 9).
+    ("seoul-gangnam-gu", "강남구", "서울", "아파트·오피스텔·상가가 함께 있어, 같은 증상이라도 세대 내부 배관인지 공용 배관인지부터 나눠 확인합니다."),
+    ("seoul-gangdong-gu", "강동구", "서울", "고덕·암사 일대 아파트 단지와 빌라가 함께 있어 건물 연식에 따라 배관 상태가 다를 수 있습니다."),
+    ("seoul-gangbuk-gu", "강북구", "서울", "수유·미아 일대 다세대·단독주택 비중이 높아 급수관 교체와 겨울철 동파 대비를 함께 확인합니다."),
+    ("seoul-gangseo-gu", "강서구", "서울", "마곡 일대 신축 오피스텔·아파트와 화곡동 빌라가 함께 있어 현장마다 배관 구조가 다릅니다."),
+    ("seoul-gwanak-gu", "관악구", "서울", "봉천·신림 대학가 원룸·다세대가 많아 좁은 배관 구간과 배수 조건을 먼저 봅니다."),
+    ("seoul-gwangjin-gu", "광진구", "서울", "건대입구 상가·오피스텔과 자양·구의 아파트가 인접해 상가 배수와 세대 배관을 나눠 확인합니다."),
+    ("seoul-guro-gu", "구로구", "서울", "구로디지털단지 업무용 건물과 개봉·고척 주거지가 섞여 있어 건물 용도에 따라 점검 항목이 다릅니다."),
+    ("seoul-geumcheon-gu", "금천구", "서울", "시흥대로변 상가·공장형 건물과 독산동 주택이 함께 있어 배수관 용량과 구배를 먼저 확인합니다."),
+    ("seoul-nowon-gu", "노원구", "서울", "상계·중계 대단지 아파트가 많아 급수관 교체와 층간 누수 책임 구간을 함께 확인합니다."),
+    ("seoul-dobong-gu", "도봉구", "서울", "쌍문·방학의 아파트와 빌라가 함께 있어 겨울철 동파 여부를 먼저 살핍니다."),
+    ("seoul-dongdaemun-gu", "동대문구", "서울", "장안·전농 일대 신축과 청량리 상가가 섞여 있어 신설과 보수를 나눠 상담합니다."),
+    ("seoul-dongjak-gu", "동작구", "서울", "사당·노량진 역세권 원룸·상가 비중이 높아 배수구 막힘과 소규모 교체를 우선 확인합니다."),
+    ("seoul-mapo-gu", "마포구", "서울", "공덕 업무지구와 망원·연남의 다세대·상가가 함께 있어 상가 주방 배관과 주거 누수를 나눠 봅니다."),
+    ("seoul-seodaemun-gu", "서대문구", "서울", "신촌·홍제 일대 주택과 아파트가 섞여 있어 배관 재질 확인을 먼저 합니다."),
+    ("seoul-seocho-gu", "서초구", "서울", "반포·서초 고층 아파트와 방배 단독·빌라가 함께 있어 마감 복구 범위까지 미리 정합니다."),
+    ("seoul-seongdong-gu", "성동구", "서울", "성수동 카페·상가와 옥수·금호 아파트가 함께 있어 영업 일정을 고려해 공정을 잡습니다."),
+    ("seoul-seongbuk-gu", "성북구", "서울", "길음·정릉 아파트와 노후 주택이 섞여 있어 동파와 노후 배관 교체를 함께 확인합니다."),
+    ("seoul-songpa-gu", "송파구", "서울", "잠실 대단지 아파트와 문정·가락 상가가 함께 있어 층간 누수와 상가 배수를 각각 확인합니다."),
+    ("seoul-yangcheon-gu", "양천구", "서울", "목동 아파트 단지와 신월동 빌라가 함께 있어 세대 배관과 공용 배관을 구분합니다."),
+    ("seoul-yeongdeungpo-gu", "영등포구", "서울", "여의도 오피스와 대림·신길 주택이 섞여 있어 업무용 배관과 주거 배관을 나눠 봅니다."),
+    ("seoul-yongsan-gu", "용산구", "서울", "이촌·한남 주거지와 원효로 오피스텔이 함께 있어 마감 복구까지 포함해 상담합니다."),
+    ("seoul-eunpyeong-gu", "은평구", "서울", "응암·불광의 다세대와 새절 일대 신축이 함께 있어 배관 상태 차이를 먼저 확인합니다."),
+    ("seoul-jongno-gu", "종로구", "서울", "도심 상가와 한옥·노후 건물이 함께 있어 배관 위치 확인이 까다로운 현장이 있습니다."),
+    ("seoul-jung-gu", "중구", "서울", "을지로·명동 상가와 오래된 업무용 건물이 함께 있어 도면이 없는 현장은 계통부터 확인합니다."),
+    ("seoul-jungnang-gu", "중랑구", "서울", "면목·상봉의 주택과 아파트가 섞여 있어 배수 막힘과 동파를 함께 확인합니다."),
     # ── 경기 10개 시
-    ("gyeonggi-bucheon-si", "부천시", "경기", "원미·상동 아파트와 노후 빌라, 상가가 함께 있어 배수와 누수 문의가 모두 많은 지역입니다."),
-    ("gyeonggi-seongnam-si", "성남시", "경기", "분당 아파트 단지와 수정구 노후 주택이 나뉘어 있어 단지별 배관 연식 차이가 큽니다."),
-    ("gyeonggi-suwon-si", "수원시", "경기", "영통·광교 신축 아파트와 매산 노후 상가가 함께 있어 신설과 보수 수요가 같이 있습니다."),
-    ("gyeonggi-yongin-si", "용인시", "경기", "수지·기흥 대단지 아파트와 처인 단독·전원주택이 섞여 있어 현장 조건이 크게 다릅니다."),
-    ("gyeonggi-goyang-si", "고양시", "경기", "일산 아파트 단지와 화정·원당 상가가 함께 있어 층간 누수와 상가 배수 문의가 꾸준합니다."),
-    ("gyeonggi-anyang-si", "안양시", "경기", "평촌 아파트와 만안 노후 주택이 나뉘어 있어 노후 배관 교체 수요가 많습니다."),
-    ("gyeonggi-gwangmyeong-si", "광명시", "경기", "철산·하안 아파트와 광명역세권 신축이 함께 있어 신축 하자와 노후 보수가 같이 들어옵니다."),
-    ("gyeonggi-gimpo-si", "김포시", "경기", "장기·구래 신축 아파트와 한강신도시 단지가 많아 입주 초기 배관 점검 문의가 잦습니다."),
-    ("gyeonggi-hanam-si", "하남시", "경기", "미사·위례 신축 단지와 덕풍 노후 주택이 섞여 있어 배관 상태가 크게 갈립니다."),
-    ("gyeonggi-namyangju-si", "남양주시", "경기", "다산·별내 신축과 호평·평내 기존 단지가 함께 있어 단지별로 다른 대응이 필요합니다."),
+    ("gyeonggi-bucheon-si", "부천시", "경기", "원미·상동 아파트와 빌라, 상가가 섞여 있어 배수와 누수를 나눠 확인합니다."),
+    ("gyeonggi-seongnam-si", "성남시", "경기", "분당 아파트 단지와 수정구 주택이 나뉘어 있어 단지별 배관 연식을 확인합니다."),
+    ("gyeonggi-suwon-si", "수원시", "경기", "영통·광교 신축 아파트와 매산동 상가가 함께 있어 신설과 보수를 구분합니다."),
+    ("gyeonggi-yongin-si", "용인시", "경기", "수지·기흥 아파트 단지와 처인 단독·전원주택이 섞여 있어 현장 조건을 먼저 확인합니다."),
+    ("gyeonggi-goyang-si", "고양시", "경기", "일산 아파트 단지와 화정·원당 상가가 함께 있어 층간 누수와 상가 배수를 나눠 봅니다."),
+    ("gyeonggi-anyang-si", "안양시", "경기", "평촌 아파트와 만안구 주택이 나뉘어 있어 노후 배관 교체 여부를 먼저 확인합니다."),
+    ("gyeonggi-gwangmyeong-si", "광명시", "경기", "철산·하안 아파트와 광명역세권 신축이 함께 있어 신축 하자와 노후 보수를 구분합니다."),
+    ("gyeonggi-gimpo-si", "김포시", "경기", "장기·구래 신축 아파트와 한강신도시 단지가 많아 입주 초기 배관 점검을 함께 합니다."),
+    ("gyeonggi-hanam-si", "하남시", "경기", "미사·위례 신축 단지와 덕풍동 주택이 섞여 있어 배관 상태를 먼저 확인합니다."),
+    ("gyeonggi-namyangju-si", "남양주시", "경기", "다산·별내 신축과 호평·평내 기존 단지가 함께 있어 단지별로 다르게 접근합니다."),
     # ── 인천 5개 구
-    ("incheon-bupyeong-gu", "부평구", "인천", "부평역 상가·원룸과 부개·삼산 아파트가 섞여 있어 배수 막힘과 세대 누수 문의가 함께 옵니다."),
-    ("incheon-namdong-gu", "남동구", "인천", "구월·논현 아파트와 남동공단 배관이 함께 있어 상가·공장형 배수 문의가 많은 지역입니다."),
-    ("incheon-seo-gu", "서구", "인천", "검단 신축 아파트와 가정·석남 노후 주택이 나뉘어 있어 신축 점검과 노후 교체가 같이 필요합니다."),
-    ("incheon-yeonsu-gu", "연수구", "인천", "송도 고층 아파트·오피스와 옥련 노후 주택이 섞여 있어 층간 누수와 배관 교체 문의가 꾸준합니다."),
-    ("incheon-yeongjong-gu", "영종구", "인천", "영종하늘도시 아파트와 공항 배후 상가가 많아 입주 초기 점검과 상가 배관 신설 수요가 있습니다."),
+    ("incheon-bupyeong-gu", "부평구", "인천", "부평역 상가·원룸과 부개·삼산 아파트가 섞여 있어 배수 막힘과 세대 누수를 나눠 봅니다."),
+    ("incheon-namdong-gu", "남동구", "인천", "구월·논현 아파트와 남동공단 배관이 함께 있어 상가·공장형 배수를 따로 확인합니다."),
+    ("incheon-seo-gu", "서구", "인천", "검단 신축 아파트와 가정·석남 주택이 나뉘어 있어 신축 점검과 노후 교체를 구분합니다."),
+    ("incheon-yeonsu-gu", "연수구", "인천", "송도 고층 아파트·오피스와 옥련 주택이 섞여 있어 층간 누수와 배관 교체를 함께 확인합니다."),
+    ("incheon-yeongjong-gu", "영종구", "인천", "영종하늘도시 아파트와 공항 배후 상가가 함께 있어 입주 초기 점검과 상가 배관 신설을 나눠 봅니다."),
 ]
 
 REGIONS = [
@@ -604,6 +616,10 @@ CONTACT_SEOUL = ("누수 신고·문의는 120 다산콜센터(휴대폰 02-120)
 SOURCE_SEOUL = ("서울아리수본부 수도사업소 안내", "https://arisu.seoul.go.kr/home/sub?menukey=8261")
 SOURCE_SEOUL_RELIEF = ("아리수 요금고객센터 누수요금 감면", "https://i121.seoul.go.kr/cs/cyber/front/cgcalc/NR_chargeReduceInfo.do")
 
+# 자료가 없는 상위 지역(동 단위 확장)에서 쓰는 기본 문구 — 시·군마다 기준이 달라 확인이 필요합니다.
+RELIEF_GYEONGGI_DEFAULT = ("지자체 수도 부서 기준을 따릅니다. 누수량이 반영된 고지서를 받은 뒤 기한 안에 "
+                           "관할 상하수도 부서에 감면을 신청해야 하며, 대상·비율·기한은 시·군마다 다릅니다. ")
+
 RELIEF_GYEONGGI = {
     "gyeonggi-bucheon-si": ("지하(땅속) 매설 급수관 누수만 대상(양변기·수도꼭지·물탱크·보일러 등 노출 배관 제외). "
                             "누수 전 4개월 평균 사용량을 넘는 누수량의 2분의 1을 경감하며, 고지서를 받은 날부터 90일 이내 "
@@ -687,11 +703,23 @@ OFFICE_INCHEON = {
 SOURCE_INCHEON = ("인천시 상수도사업본부 옥내누수 안내", "https://minwon.waterworksh.incheon.kr/cvpl/guid/CCS01021.do")
 
 
-def water_info(region) -> dict:
-    """지역별 관할 수도사업소·전화·누수 감면·출처"""
+def water_info(region) -> dict | None:
+    """지역별 관할 수도사업소·전화·누수 감면·출처
+
+    동 단위로 페이지를 늘릴 때(4,300개 확장)를 대비해 상위 지역(parent) 정보로 대체합니다.
+    확인된 자료가 없으면 None을 돌려주고, 그때는 공공데이터 안내를 넣지 않습니다.
+    """
     slug, short = region["slug"], region["short"]
+    parent = region.get("parent")
+    if parent and parent in REGION_BY_SLUG:
+        pshort = REGION_BY_SLUG[parent]["short"]
+    else:
+        pshort = None
+
     if region["sido"] == "서울":
-        office = SEOUL_REGION_OFFICE[short]
+        office = SEOUL_REGION_OFFICE.get(short) or (SEOUL_REGION_OFFICE.get(pshort) if pshort else None)
+        if not office:
+            return None
         info = SEOUL_OFFICES[office]
         return {
             "org": "서울아리수본부",
@@ -703,17 +731,24 @@ def water_info(region) -> dict:
             "sources": [SOURCE_SEOUL, SOURCE_SEOUL_RELIEF],
         }
     if region["sido"] == "경기":
-        name, phone, note, contact, src = OFFICE_GYEONGGI[slug]
+        row = OFFICE_GYEONGGI.get(slug) or (OFFICE_GYEONGGI.get(parent) if parent else None)
+        if not row:
+            return None
+        name, phone, note, contact, src = row
+        relief = RELIEF_GYEONGGI.get(slug) or RELIEF_GYEONGGI.get(parent) or RELIEF_GYEONGGI_DEFAULT
         return {
             "org": "경기도",
             "office": name,
             "phone": phone,
             "phone_note": note,
-            "relief": RELIEF_GYEONGGI[slug],
+            "relief": relief,
             "contact": contact,
             "sources": [src],
         }
-    name, phone, note = OFFICE_INCHEON[slug]
+    row = OFFICE_INCHEON.get(slug) or (OFFICE_INCHEON.get(parent) if parent else None)
+    if not row:
+        return None
+    name, phone, note = row
     return {
         "org": "인천광역시 상수도사업본부",
         "office": name,
@@ -1087,6 +1122,77 @@ textarea{resize:vertical;min-height:100px}
 .crumbs a{color:var(--ink-muted)}
 .crumbs span.sep{opacity:.6}
 .crumbs strong{color:var(--ink);font-weight:800}
+
+/* ── 지역 상세 상단(히어로) + 설비 메뉴 + 사진 ── */
+.area-hero .hero-grid{display:grid;gap:14px}
+.area-hero h1 .h1-sub{display:block;font-size:clamp(17px,4.4vw,23px);color:rgba(255,255,255,.9);font-weight:800;margin-top:5px;letter-spacing:-.02em}
+.area-hero .hero-line{font-size:16.5px;color:rgba(255,255,255,.87);margin:0 0 13px;max-width:58ch}
+.avail{display:flex;align-items:flex-start;gap:8px;font-size:15.5px;font-weight:800;color:#fff;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:11px;
+  padding:9px 12px;margin:11px 0 13px;line-height:1.45}
+.avail-dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;margin-top:6px;flex:0 0 auto;
+  box-shadow:0 0 0 3px rgba(61,220,132,.22)}
+.svc-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+.chips-cap{display:block;width:100%;font-size:14px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:1px}
+.svc-chips .chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:999px;
+  font-size:15.5px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);color:#fff}
+.svc-chips a.chip:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.svc-chips .chip.is-on{background:var(--yellow);border-color:var(--yellow);color:#10243a}
+.svc-chips .chip-hub{background:transparent;border-style:dashed;border-color:rgba(255,224,137,.75);color:#ffe089}
+.hero-photos{min-width:0}
+.photo-strip{display:grid;grid-auto-flow:column;grid-auto-columns:47%;gap:8px;overflow-x:auto;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.hero-photo{margin:0;border-radius:11px;overflow:hidden;background:rgba(255,255,255,.08);scroll-snap-align:start}
+.hero-photo img{display:block;width:100%;height:118px;object-fit:cover}
+.hero-photo-note{font-size:13px;color:rgba(255,255,255,.72);margin:6px 0 0!important;line-height:1.45}
+.photo-btn .pb-hint{font-size:12.5px;font-weight:800;background:var(--yellow-soft);color:#6b4300;
+  border-radius:999px;padding:3px 9px;margin-left:2px}
+@media(min-width:760px){
+  .area-hero .hero-grid{grid-template-columns:1.12fr .88fr;gap:24px;align-items:start}
+  .hero-photo img{height:142px}
+  .photo-strip{grid-auto-columns:1fr;grid-template-columns:repeat(2,1fr);grid-auto-flow:row}
+  .photo-strip .hero-photo:first-child{grid-column:1/-1}
+  .photo-strip .hero-photo:first-child img{height:180px}
+}
+
+/* ── 접기/펼치기 참고 정보 ─────────────── */
+.acc-list{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+details.acc{padding:0;box-shadow:var(--shadow);min-width:0}
+details.acc>summary{padding:6px 16px;flex-wrap:wrap;row-gap:4px}
+details.acc>summary::after{margin-left:10px}
+.acc-hint{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--ink-muted);
+  background:var(--surface-soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;
+  white-space:normal;text-align:right}
+.acc-body{padding:0 16px 16px}
+.acc-body .table-card{box-shadow:none;border-radius:10px}
+@media(max-width:600px){
+  .acc-body table,.acc-body tbody,.acc-body tr,.acc-body th,.acc-body td{display:block;width:100%}
+  .acc-body th{background:transparent;padding:11px 12px 0;font-size:15px;color:var(--ink-muted);border-bottom:0}
+  .acc-body td{padding:3px 12px 12px;border-bottom:1px solid var(--line)}
+  .acc-body tr:last-child td{border-bottom:0}
+  .acc-body th,.acc-body td{word-break:keep-all}
+}
+.acc-lead{font-size:16.5px;color:var(--ink-muted);margin:2px 0 12px;line-height:1.6}
+.acc-note{font-size:15.5px;color:var(--ink-muted);margin:10px 0 0}
+
+/* ── 지역 종합 페이지 설비 카드 ─────────── */
+.hub-grid{display:grid;gap:11px}
+@media(min-width:640px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hub-card{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;box-shadow:var(--shadow);color:inherit;min-height:112px}
+.hub-card:hover{border-color:var(--navy-2);text-decoration:none}
+.hub-photo{flex:0 0 38%;max-width:168px;background:var(--surface-soft)}
+.hub-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hub-body{display:flex;flex-direction:column;gap:3px;padding:12px 13px}
+.hub-card strong{font-size:17.5px;font-weight:900;color:var(--ink)}
+.hub-desc{font-size:15.5px;color:var(--ink-muted);line-height:1.5}
+.hub-more{margin-top:auto;padding-top:4px;font-size:14.5px;font-weight:800;color:var(--blue)}
+.area-card h4 a{color:inherit}
+.area-card h4 a:hover{color:var(--blue);text-decoration:none}
+.area-card-go{font-size:12.5px;font-weight:800;color:var(--blue);background:var(--blue-soft);
+  border-radius:999px;padding:2px 8px;vertical-align:middle}
+.area-card-note{font-size:14.5px;color:var(--ink-muted);margin:0 0 10px;line-height:1.5}
 
 /* ── 지역 페이지 상단 ──────────────────── */
 .area-hero{background:linear-gradient(165deg,#123556 0%,#123556 62%,#1b4f7d 100%);color:#fff;padding:16px 0 24px}
@@ -1659,13 +1765,29 @@ HOME_FAQ = [
 ]
 
 
-def request_form(root: str) -> str:
-    """접수 폼 — 필수 3항목(지역·증상·연락처) + 문자 전송/복사"""
+def request_form(root: str, area_value: str = "", task_value: str = "",
+                 task_select: bool = False) -> str:
+    """접수 폼 — 필수 3항목(지역·증상·연락처) + 문자 전송/복사
+
+    area_value / task_value 를 주면 그 값으로 미리 채워집니다(지역 상세 페이지).
+    task_select=True 이면 작업 종류를 숨은 필드 대신 선택 목록으로 보여 줍니다.
+    """
+    if task_select:
+        opts = "".join(
+            f'<option value="{e(sv["name"])}"{" selected" if sv["name"] == task_value else ""}>{e(sv["chip"])}</option>'
+            for sv in SERVICES
+        )
+        task_field = f'''<div class="field">
+    <label for="fType">작업 종류 <span class="hint">(선택 · 이 페이지 기준으로 자동 선택)</span></label>
+    <select id="fType" name="task">{opts}</select>
+  </div>'''
+    else:
+        task_field = f'<input type="hidden" id="fType" name="task" value="{e(task_value or "누수탐지")}">'
     return f"""<form class="form-card" id="reqForm" novalidate>
-  <input type="hidden" id="fType" name="task" value="누수탐지">
+  {task_field}
   <div class="field">
     <label for="fArea">지역 <span class="hint">(필수) 시·구·동까지</span></label>
-    <input type="text" id="fArea" name="area" placeholder="예: 서울 강서구 화곡동" autocomplete="address-level2" required>
+    <input type="text" id="fArea" name="area" value="{e(area_value)}" placeholder="예: 서울 강서구 화곡동" autocomplete="address-level2" required>
   </div>
   <div class="field">
     <label for="fDesc">증상 <span class="hint">(필수) 언제부터, 어디서, 어느 정도인지</span></label>
@@ -2076,25 +2198,36 @@ def build_service(svc):
 # 3) 지역×증상 페이지 (40 × 5 = 200)
 # ══════════════════════════════════════════════════════════════
 def nearby_regions(region, n=4):
+    """가까운 지역 — 동 단위 페이지(확장)에서는 같은 상위 지역을 먼저 보여 줍니다."""
+    parent = region.get("parent")
+    if parent:
+        sibs = [r for r in REGIONS if r.get("parent") == parent and r["slug"] != region["slug"]]
+        if len(sibs) >= 2:
+            return sibs[:n]
     same = [r for r in REGIONS if r["sido"] == region["sido"]]
     idx = same.index(region)
     order = same[idx + 1:] + same[:idx]
     return order[:n]
 
 
-def water_section(region, short: str) -> str:
-    """관할 수도사업소·대표 전화·누수 요금 감면 안내 (지역 공공데이터)"""
+def water_accordion(region, short: str) -> str:
+    """관할 수도사업소·대표 전화·누수 요금 감면 안내 (지역 공공데이터)
+
+    긴 참고 정보라서 페이지 하단에서 <details>로 접어 둡니다.
+    접힌 상태에서도 크롤러가 표 안의 내용을 읽을 수 있도록 HTML은 그대로 둡니다.
+    """
     w = water_info(region)
+    if not w:
+        return ""
     tel = tel_href(w["phone"])
     src_links = " · ".join(
         f'<a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in w["sources"]
     )
-    return f'''<section class="section soft" id="public-data">
-  <div class="wrap">
-    <h2 class="sec-title">{e(short)} 관할 수도사업소·누수 요금 감면</h2>
-    <p class="sec-sub">수도 요금과 누수 신고는 지자체 수도사업소 업무입니다. {e(short)} 기준 공식 안내를 그대로 정리했습니다
-      <span class="pub-badge">확인일 {DATA_CHECKED}</span></p>
-    <div class="table-card" style="margin-top:16px">
+    return f'''<details class="acc" id="public-data">
+  <summary>관할 수도사업소 · 누수 요금 감면 안내<span class="acc-hint">공식 안내 · 확인일 {DATA_CHECKED}</span></summary>
+  <div class="acc-body">
+    <p class="acc-lead">수도 요금과 누수 신고는 지자체 수도사업소 업무입니다. {e(short)} 기준 공식 안내를 그대로 정리했습니다.</p>
+    <div class="table-card">
       <table><tbody>
         <tr><th>관할 수도사업소</th><td>{e(w["org"])} {e(w["office"])}</td></tr>
         <tr><th>대표 전화</th><td><a class="pub-tel" href="{tel}">{e(w["phone"])}</a>
@@ -2104,21 +2237,62 @@ def water_section(region, short: str) -> str:
       </tbody></table>
     </div>
     <p class="pub-src">출처(확인일 {DATA_CHECKED}) — {src_links}</p>
-    <div class="notice" style="margin-top:14px">
+    <div class="notice">
       <strong>감면은 자동이 아닙니다.</strong> 수도계량기 별침으로 누수를 확인하고 → 관할 수도사업소에 신고 → 수리 후 영수증과 전·후 사진을 갖춰 기한 안에 감면을 신청합니다.
       감면 대상과 금액은 수도사업소 심사로 정해지며, 이 부분은 업체(시공사)가 대신 결정할 수 없습니다.
     </div>
   </div>
-</section>
+</details>'''
 
-'''
+
+def area_hub_path(region) -> str:
+    """지역 종합(허브) 페이지 경로 — 지역 × 서비스 상세 페이지와 구분되는 페이지"""
+    return f"area/{region['slug']}/index.html"
+
+
+def svc_chips(region, svc, up: str = "") -> str:
+    """같은 지역의 다른 설비 서비스로 바로 이동하는 상단 메뉴 (요구 1)
+
+    상세 페이지(area/ 안)에서 쓰이므로 형제 파일은 바로, 지역 종합은 {지역}/index.html 로 연결합니다.
+    """
+    items = []
+    for s in SERVICES:
+        if s["slug"] == svc["slug"]:
+            items.append(f'<span class="chip is-on" aria-current="page">{e(s["chip"])}</span>')
+        else:
+            items.append(f'<a class="chip" href="{up}{region["slug"]}-{s["slug"]}.html">{e(s["chip"])}</a>')
+    items.append(
+        f'<a class="chip chip-hub" href="{up}{region["slug"]}/index.html">'
+        f'{e(region["short"])} 배관 안내 전체 →</a>'
+    )
+    return (f'<nav class="svc-chips" aria-label="{e(region["name"])} 설비 서비스 바로가기">'
+            f'<span class="chips-cap">{e(region["short"])}에서 다른 설비도 함께 봅니다</span>'
+            + "".join(items) + "</nav>")
+
+
+def hero_photo(item: dict, svc: dict, root: str, no: int, eager: bool = False) -> str:
+    """첫 화면용 시공 사진 — 업종 대표 사례이며 지역 촬영본으로 표기하지 않습니다."""
+    w = item.get("w") or 900
+    h = item.get("h") or 675
+    hh = max(1, round(520 * h / w))
+    alt = f"{BRAND} 실제 {svc['name']} 시공 현장 사진 {no} — 업종 대표 사례"
+    return (f'<figure class="hero-photo"><img src="{case_thumb_src(root, item["file"])}" alt="{e(alt)}" '
+            f'width="520" height="{hh}" loading="{"eager" if eager else "lazy"}" decoding="async"></figure>')
+
+
+def accordion(summary: str, body: str, hint: str = "", open_: bool = False) -> str:
+    """긴 참고 정보 접기/펼치기 — 접힌 상태에서도 내용은 DOM에 남습니다(요구 4)"""
+    hint_html = f'<span class="acc-hint">{e(hint)}</span>' if hint else ""
+    return (f'<details class="acc"{" open" if open_ else ""}>'
+            f"<summary>{e(summary)}{hint_html}</summary>"
+            f'<div class="acc-body">{body}</div></details>')
 
 
 def build_area(region, svc):
     root = "../"
     name, short = region["name"], region["short"]
     task_slug = svc["slug"]
-    water_section_html = water_section(region, short)
+    hub_href = f"{region['slug']}/index.html"
 
     check_html = "".join(f"<li>{e(c)}</li>" for c in svc["check"])
     steps_html = "".join(
@@ -2132,28 +2306,49 @@ def build_area(region, svc):
         for q, a in svc["faq"]
     ]
     faq_html = "".join(
-        f'<details{" open" if i == 0 else ""}><summary>{e(q)}</summary><p>{e(a)}</p></details>'
+        f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>'
         for i, (q, a) in enumerate(faq)
     )
 
-    intro = f"{region['profile']} {svc['local_angle'].format(short=short)}"
+    intro = f"{region['profile']} {svc['local_angle']}"
 
     # 시공 사례 사진 — 업종 풀에서 지역 순서로 돌려 배치(지역 촬영본으로 표기하지 않음)
     pool = case_pool(task_slug)
-    area_figs, og_img, case_section = "", None, ""
+    og_img = None
+    hero_html, case_html = "", ""
     if pool:
         i = REGION_INDEX[region["slug"]]
-        picks = [pool[i % len(pool)]]
-        if len(pool) > 1:
-            picks.append(pool[(i + 5) % len(pool)])
-        area_figs = "".join(case_figure(p, svc, root, n + 1) for n, p in enumerate(picks))
+
+        def pick(off):
+            return pool[off % len(pool)]
+
+        seen, uniq = set(), []
+        for it in [pick(i), pick(i + 3), pick(i + 7)]:
+            if it["file"] not in seen:
+                seen.add(it["file"])
+                uniq.append(it)
+        hero_html = "".join(
+            hero_photo(it, svc, root, n + 1, eager=(n == 0)) for n, it in enumerate(uniq)
+        )
         og_img = url_for(f"assets/cases/{og_rotating(pool, i)['file']}")
-        case_section = f'''<section class="section">
+
+        cseen, cuniq = set(), []
+        for it in [pick(i + 1), pick(i + 5)]:
+            if it["file"] not in cseen and it["file"] not in seen:
+                cseen.add(it["file"])
+                cuniq.append(it)
+        if not cuniq:
+            cuniq = [pick(i + 1)]
+        case_html = "".join(case_figure(p, svc, root, n + 1) for n, p in enumerate(cuniq[:2]))
+
+    case_section = ""
+    if case_html:
+        case_section = f'''<section class="section" id="cases">
   <div class="wrap">
-    <h2 class="sec-title">{e(svc['name'])} 실제 시공 사례</h2>
+    <h2 class="sec-title">실제 시공 사례</h2>
     <p class="sec-sub">아래 사진은 {BRAND}에서 실제로 시공한 {e(svc['name'])} 현장입니다. {e(short)}에서 찍은 사진이 아니라
-      업종 대표 사례이며, {e(short)} 현장에서 무엇을 확인하는지 보여 드리기 위해 실었습니다.</p>
-    <div class="case-grid">{area_figs}</div>
+      업종 대표 사례이며, 같은 증상일 때 무엇을 확인하는지 보여 드리기 위해 실었습니다.</p>
+    <div class="case-grid">{case_html}</div>
   </div>
 </section>
 
@@ -2165,24 +2360,20 @@ def build_area(region, svc):
         f'<div class="equip"><strong>{e(t)}</strong><span>{e(notes.get(t, DEFAULT_TYPE_NOTES[task_slug]))}</span></div>'
         for t in types
     )
-    field_section = ""
+    types_body = ""
     if type_cards:
-        field_section = f'''<section class="section">
-  <div class="wrap">
-    <h2 class="sec-title">{e(short)}에서 자주 만나는 현장</h2>
-    <p class="sec-sub">같은 증상이라도 건물 형태에 따라 확인 순서가 달랐습니다. {e(short)} 기준으로 자주 만나는 유형입니다.</p>
-    <div class="equip-grid">{type_cards}</div>
-  </div>
-</section>
-
-'''
+        types_body = (
+            '<p class="acc-lead">같은 증상이라도 건물 형태에 따라 확인 순서가 다릅니다. '
+            "아래 항목을 기준으로 현장에서 확인합니다.</p>"
+            f'<div class="equip-grid">{type_cards}</div>'
+        )
 
     same_region = "".join(
-        f'<li><a href="{region["slug"]}-{other["slug"]}.html"><span>{e(other["name"])}</span><span>→</span></a></li>'
+        f'<li><a href="{region["slug"]}-{other["slug"]}.html"><span>{e(other["chip"])}</span><span>→</span></a></li>'
         for other in SERVICES if other["slug"] != task_slug
     )
     near = "".join(
-        f'<li><a href="{r["slug"]}-{task_slug}.html"><span>{e(r["name"])} {e(svc["name"])}</span><span>→</span></a></li>'
+        f'<li><a href="{r["slug"]}-{task_slug}.html"><span>{e(r["name"])} {e(svc["chip"])}</span><span>→</span></a></li>'
         for r in nearby_regions(region)
     )
 
@@ -2191,7 +2382,15 @@ def build_area(region, svc):
         root,
     )
 
-    apply_href = f"../index.html?area={quote(name)}&task={quote(svc['name'])}#apply"
+    visit_body = f'''<div class="table-card"><table><tbody>
+          <tr><th>방문 지역</th><td>{e(name)} 일대 (동 단위까지 확인 후 방문 시간 안내)</td></tr>
+          <tr><th>상담 시간</th><td>평일·주말 접수 가능, 방문 시간은 접수 후 조율</td></tr>
+          <tr><th>작업 원칙</th><td>원인 확인 → 작업 범위·견적 확정 → 시공 → 테스트</td></tr>
+          <tr><th>접수</th><td><a href="#apply">증상 사진과 연락처 남기기</a></td></tr>
+        </tbody></table></div>'''
+
+    water_html = water_accordion(region, short)
+
     call = phone_link()
     hero_call = (
         f'<a class="call-big" href="{call}" aria-label="전화 상담 {e(PHONE)}">'
@@ -2199,70 +2398,83 @@ def build_area(region, svc):
         f'<span class="call-big-num">{e(PHONE)}</span></a>'
     ) if call else ""
 
+    env_body = (f'<p class="acc-lead">{e(intro)}</p>'
+                '<p class="acc-note">건물 형태와 배관 상태는 현장마다 다릅니다. 확인 결과에 따라 작업 범위를 정합니다.</p>')
+
     body = f"""{crumbs}
 <section class="area-hero">
   <div class="wrap">
-    <p class="pin">{e(name)} · {e(svc['name'])}</p>
-    <h1>{e(name)} {e(svc['name'])}<br>{e(svc['plain'])}</h1>
-    <p>{e(name)} 방문 시공. {e(svc['hero_line'])}</p>
-    {hero_call}
-    <a class="photo-btn" href="{apply_href}">{CAMERA_SVG}사진으로 견적 문의</a>
-    <p class="hero-foot">전화·사진 사전 상담은 무료 · 현장 점검·시공 비용은 작업 전 안내<br>{e(short)} 당일 방문 가능 여부는 전화로 바로 확인</p>
-    <div class="quick-facts" style="margin:16px 0 0">
-      <span>{e(svc['full'])}</span>
-      <span>방문 전 담당 기사 안내</span>
-      <span>작업 전 견적 확정</span>
+    <div class="hero-grid">
+      <div class="hero-main">
+        <p class="pin">{e(name)} · {e(svc['name'])}</p>
+        <h1>{e(name)} {e(svc['name'])}<br><span class="h1-sub">{e(svc['plain'])}</span></h1>
+        <p class="hero-line">{e(svc['hero_short'])}</p>
+        {hero_call}
+        <p class="avail"><span class="avail-dot"></span>{e(name)} 방문 상담 가능 · 당일 방문 여부는 전화로 바로 확인</p>
+        {svc_chips(region, svc)}
+      </div>
+      <div class="hero-photos">
+        <div class="photo-strip">{hero_html}</div>
+        <p class="hero-photo-note">실제 시공 사진 · 업종 대표 사례 (이 지역에서 찍은 사진이 아닙니다)</p>
+      </div>
     </div>
+    <a class="photo-btn" href="#apply">{CAMERA_SVG}<span>사진으로 견적 문의</span><span class="pb-hint">지역·작업 자동 입력</span></a>
+    <p class="hero-foot">전화·사진 사전 상담은 무료 · 현장 점검·시공 비용은 작업 전 안내</p>
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="symptoms">
   <div class="wrap">
-    <h2 class="sec-title">{e(short)} {e(svc['name'])}, 이런 점부터 확인합니다</h2>
-    <p class="lead">{e(intro)}</p>
-    <div class="table-card" style="margin-top:18px">
-      <table>
-        <tbody>
-          <tr><th>방문 지역</th><td>{e(name)} 일대 (동 단위까지 확인 후 방문 시간 안내)</td></tr>
-          <tr><th>상담 시간</th><td>평일·주말 접수 가능, 방문 시간은 접수 후 조율</td></tr>
-          <tr><th>작업 원칙</th><td>원인 확인 → 작업 범위·견적 확정 → 시공 → 테스트</td></tr>
-          <tr><th>상담 연결</th><td><a href="{apply_href}">{e(short)} {e(svc['name'])} 접수 바로가기</a></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-{water_section_html}{field_section}{case_section}<section class="section soft">
-  <div class="wrap">
-    <h2 class="sec-title">{e(short)}에서 이런 증상이면 {e(svc['name'])} 상담</h2>
+    <h2 class="sec-title">이런 증상이면 상담하세요</h2>
     <p class="sec-sub">하나만 해당해도 원인은 여러 가지일 수 있습니다. 사진과 함께 알려 주시면 필요한 장비를 미리 준비해 방문합니다.</p>
     <ul class="check-list two">{check_html}</ul>
   </div>
 </section>
 
-<section class="section">
+<section class="section soft" id="process">
   <div class="wrap">
-    <h2 class="sec-title">{e(short)} {e(svc['name'])} 진행 순서</h2>
+    <h2 class="sec-title">진행 순서</h2>
+    <p class="sec-sub">원인 확인부터 테스트까지 순서대로 진행하고, 작업 범위는 시작 전에 정합니다.</p>
     <div class="steps">{steps_html}</div>
   </div>
 </section>
 
-<section class="section soft">
+{case_section}<section class="section soft" id="price">
   <div class="wrap">
-    <h2 class="sec-title">{e(name)} {e(svc['name'])} 견적 기준</h2>
+    <h2 class="sec-title">견적 기준</h2>
     <p class="sec-sub">아래 항목을 나눠 안내합니다. 포함·별도 여부는 작업 전에 확정하고, 추가 작업은 진행 전에 승인을 받습니다.</p>
     <div class="table-card"><table><tbody>{price_html}</tbody></table></div>
     <div class="notice" style="margin-top:16px">
-      <strong>금액이 궁금하실 때</strong> 증상 사진과 {e(short)} 기준 위치(동까지)를 알려 주시면
+      <strong>금액이 궁금하실 때</strong> 증상 사진과 위치(동까지)를 알려 주시면
       방문 전에 예상 범위를 먼저 안내합니다. 전화·사진 사전 상담은 무료이며, 현장 점검과 시공 비용은 작업 전에 안내합니다.
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="apply">
   <div class="wrap">
-    <h2 class="sec-title">{e(name)} {e(svc['name'])} 자주 묻는 질문</h2>
+    <h2 class="sec-title">사진으로 견적 문의</h2>
+    <p class="sec-sub">지역(<b>{e(name)}</b>)과 작업 종류(<b>{e(svc['chip'])}</b>)는 미리 채워 두었습니다. 증상과 연락처만 남겨 주세요.</p>
+    {request_form(root, area_value=name, task_value=svc["name"], task_select=True)}
+  </div>
+</section>
+
+<section class="section soft" id="info">
+  <div class="wrap">
+    <h2 class="sec-title">지역 참고 정보</h2>
+    <p class="sec-sub">필요할 때 펼쳐 보세요. 방문 안내, 관할 수도사업소, 건물 형태별 확인 포인트를 모았습니다.</p>
+    <div class="acc-list">
+      {accordion("방문·상담 안내", visit_body, hint=f"{short} 기준")}
+      {water_html}
+      {accordion("건물 형태별 확인 포인트", types_body, hint="공통 확인 항목") if types_body else ""}
+      {accordion(f"{short} 배관 환경", env_body, hint="참고")}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <h2 class="sec-title">자주 묻는 질문</h2>
     <div class="faq">{faq_html}</div>
   </div>
 </section>
@@ -2271,12 +2483,12 @@ def build_area(region, svc):
   <div class="wrap">
     <div class="cta-band">
       <div>
-        <h2>{e(name)} {e(svc['name'])} 접수</h2>
-        <p>지역과 증상만 남겨 주시면 {e(short)} 방문 가능 시간과 예상 견적 범위를 먼저 안내합니다.</p>
+        <h2>방문 가능 시간부터 확인하세요</h2>
+        <p>{e(short)} 기준 방문 가능 여부와 예상 견적 범위를 먼저 안내합니다.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-amber" href="{apply_href}">사진으로 견적 문의</a>
-        <a class="btn btn-ghost" href="../area/index.html">다른 지역 보기</a>
+        {f'<a class="btn btn-amber" href="{call}">{PHONE_SVG}전화 상담</a>' if call else ''}
+        <a class="btn btn-ghost" href="#apply">사진으로 견적 문의</a>
       </div>
     </div>
   </div>
@@ -2286,14 +2498,16 @@ def build_area(region, svc):
   <div class="wrap">
     <div class="related">
       <div class="related-card">
-        <h3>{e(name)} 다른 증상</h3>
+        <h3>{e(short)} 다른 설비 서비스</h3>
         <ul>{same_region}</ul>
       </div>
       <div class="related-card">
-        <h3>인근 지역 {e(svc['name'])}</h3>
+        <h3>가까운 지역 {e(svc['chip'])}</h3>
         <ul>{near}</ul>
       </div>
     </div>
+    <p style="margin-top:14px"><a class="btn btn-line btn-sm" href="{hub_href}">{e(short)} 배관 안내 전체 보기 →</a>
+      <a class="btn btn-line btn-sm" href="../area/index.html" style="margin-left:8px">지역별 안내 전체 목록</a></p>
   </div>
 </section>
 """
@@ -2307,7 +2521,7 @@ def build_area(region, svc):
         geo_placename=name,
         geo_region=SIDO_META[region["sido"]]["code"],
         og_image=og_img,
-        apply_href=apply_href,
+        apply_href="#apply",
         jsonld=[
             plumber_ld(area_name=name),
             breadcrumb_ld([
@@ -2329,6 +2543,147 @@ def build_area(region, svc):
         ],
     )
 
+def build_region_hub(region):
+    """지역 종합 페이지 — 한 지역의 5개 설비를 한눈에 보고 상세 페이지로 이동 (요구 2)
+
+    지역 × 서비스 상세 페이지(area/{지역}-{업종}.html)와 역할이 다릅니다.
+    - 지역 종합: 이 지역에서 어떤 설비를 볼 수 있는지, 어디로 가면 되는지 안내
+    - 서비스 상세: 그 설비의 증상·진행 순서·견적 기준·사례
+    """
+    root = "../../"   # area/{지역}/index.html — 사이트 루트까지 두 단계
+    name, short = region["name"], region["short"]
+
+    cards = []
+    for s in SERVICES:
+        photo = s.get("photo") or (case_pool(s["slug"])[0]["file"] if case_pool(s["slug"]) else None)
+        img = (f'<span class="hub-photo"><img src="{case_thumb_src(root, photo)}" '
+               f'alt="{BRAND} 실제 {e(s["name"])} 시공 현장 — 업종 대표 사례" width="720" height="540" '
+               f'loading="lazy" decoding="async"></span>') if photo else ""
+        cards.append(
+            f'<a class="hub-card" href="../{region["slug"]}-{s["slug"]}.html">{img}'
+            f'<span class="hub-body"><strong>{e(s["chip"])}</strong>'
+            f'<span class="hub-desc">{e(s["plain"])}</span>'
+            f'<span class="hub-more">{e(s["chip"])} 안내 →</span></span></a>'
+        )
+
+    near = "".join(
+        f'<li><a href="../{r["slug"]}/index.html"><span>{e(r["name"])}</span><span>→</span></a></li>'
+        for r in nearby_regions(region, n=6)
+    )
+
+    crumbs = ('<div class="wrap"><nav class="crumbs" aria-label="현재 위치">'
+              f'<a href="../../index.html">홈</a><span class="sep">›</span>'
+              f'<a href="../index.html">지역별 안내</a><span class="sep">›</span>'
+              f'<strong>{e(name)}</strong></nav></div>')
+
+    call = phone_link()
+    hero_call = (
+        f'<a class="call-big" href="{call}" aria-label="전화 상담 {e(PHONE)}">'
+        f'<span class="call-big-label">전화 상담 바로 연결</span>'
+        f'<span class="call-big-num">{e(PHONE)}</span></a>'
+    ) if call else ""
+
+    env_body = (f'<p class="acc-lead">{e(region["profile"])}</p>'
+                '<p class="acc-note">건물 형태와 배관 상태는 현장마다 다릅니다. 확인 결과에 따라 작업 범위를 정합니다.</p>')
+
+    body = f"""{crumbs}
+<section class="area-hero">
+  <div class="wrap">
+    <p class="pin">지역별 안내 · {e(SIDO_META[region['sido']]['full'])}</p>
+    <h1>{e(name)} 배관·누수 안내<br><span class="h1-sub">설비 5종을 한 페이지에서</span></h1>
+    <p class="hero-line">누수탐지 · 하수구 막힘 · 방수공사 · 배관 수리 · 배관 신설. 필요한 설비를 고르면 {e(short)} 기준 상세 안내로 이동합니다.</p>
+    {hero_call}
+    <p class="avail"><span class="avail-dot"></span>{e(name)} 방문 상담 가능 · 당일 방문 여부는 전화로 바로 확인</p>
+    <nav class="svc-chips" aria-label="{e(name)} 설비 서비스 바로가기">
+      <span class="chips-cap">{e(short)} 설비 서비스</span>
+      {"".join(f'<a class="chip" href="../{region["slug"]}-{s["slug"]}.html">{e(s["chip"])}</a>' for s in SERVICES)}
+    </nav>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <h2 class="sec-title">{e(short)}에서 볼 수 있는 설비 5종</h2>
+    <p class="sec-sub">증상이 정해져 있다면 해당 페이지로 바로 가세요. 각 페이지에 증상 확인 목록, 진행 순서, 견적 기준, 실제 시공 사례가 정리되어 있습니다.</p>
+    <div class="hub-grid">{"".join(cards)}</div>
+  </div>
+</section>
+
+<section class="section soft" id="info">
+  <div class="wrap">
+    <h2 class="sec-title">지역 참고 정보</h2>
+    <p class="sec-sub">방문 안내와 관할 수도사업소 정보는 필요할 때 펼쳐 보세요.</p>
+    <div class="acc-list">
+      {accordion("방문·상담 안내", f'<div class="table-card"><table><tbody><tr><th>방문 지역</th><td>{e(name)} 일대 (동 단위까지 확인 후 방문 시간 안내)</td></tr><tr><th>상담 시간</th><td>평일·주말 접수 가능, 방문 시간은 접수 후 조율</td></tr><tr><th>작업 원칙</th><td>원인 확인 → 작업 범위·견적 확정 → 시공 → 테스트</td></tr></tbody></table></div>', hint=f"{short} 기준")}
+      {water_accordion(region, short)}
+      {accordion(f"{short} 배관 환경", env_body, hint="참고")}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apply">
+  <div class="wrap">
+    <h2 class="sec-title">사진으로 견적 문의</h2>
+    <p class="sec-sub">지역(<b>{e(name)}</b>)은 미리 채워 두었습니다. 어떤 설비인지 고르고 증상·연락처만 남겨 주세요.</p>
+    {request_form(root, area_value=name, task_value="누수탐지", task_select=True)}
+  </div>
+</section>
+
+<section class="section tight">
+  <div class="wrap">
+    <div class="related">
+      <div class="related-card">
+        <h3>가까운 지역</h3>
+        <ul>{near}</ul>
+      </div>
+      <div class="related-card">
+        <h3>다른 지역 찾기</h3>
+        <ul>
+          <li><a href="../index.html"><span>지역별 안내 전체 목록 (서울·경기·인천 40개 지역)</span><span>→</span></a></li>
+          <li><a href="../../index.html#areas"><span>홈에서 지역 찾기</span><span>→</span></a></li>
+          <li><a href="../../index.html#apply"><span>지역 상관없이 사진으로 문의</span><span>→</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+
+    return page(
+        title=f"{name} 배관·누수 안내 | 누수탐지·하수구·방수·배관 수리·신설 · {BRAND}",
+        description=f"{name} 배관·누수 설비 5종 안내. 누수탐지, 하수구 막힘, 방수공사, 배관 수리, 배관 신설을 한 페이지에서 비교하고 "
+                    f"{short} 기준 상세 안내로 이동합니다. 전화·사진 사전 상담 무료.",
+        canonical_path=f"area/{region['slug']}/index.html",
+        depth=2,
+        body=body,
+        geo_placename=name,
+        geo_region=SIDO_META[region["sido"]]["code"],
+        og_image=url_for(f"assets/cases/{og_pick(case_pool('nusu'))['file']}") if case_pool("nusu") else None,
+        apply_href="#apply",
+        jsonld=[
+            plumber_ld(area_name=name),
+            breadcrumb_ld([
+                ("홈", "index.html"),
+                ("지역별 안내", "area/index.html"),
+                (name, f"area/{region['slug']}/index.html"),
+            ]),
+            {
+                "@context": "https://schema.org",
+                "@type": "ItemList",
+                "name": f"{name} 배관·누수 설비 안내",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": n + 1,
+                        "name": f"{name} {s['name']}",
+                        "url": url_for(f"area/{region['slug']}-{s['slug']}.html"),
+                    }
+                    for n, s in enumerate(SERVICES)
+                ],
+            },
+        ],
+    )
+
 
 # ══════════════════════════════════════════════════════════════
 # 4) 지역 허브
@@ -2346,9 +2701,14 @@ def build_area_hub():
         cards = []
         for r in [x for x in REGIONS if x["sido"] == sido]:
             links = "".join(
-                f'<li><a href="{r["slug"]}-{s["slug"]}.html">{e(s["name"])}</a></li>' for s in SERVICES
+                f'<li><a href="{r["slug"]}-{s["slug"]}.html">{e(s["chip"])}</a></li>' for s in SERVICES
             )
-            cards.append(f'<div class="area-card"><h4>{e(r["name"])}</h4><ul>{links}</ul></div>')
+            cards.append(
+                f'<div class="area-card">'
+                f'<h4><a href="{r["slug"]}/index.html">{e(r["name"])} <span class="area-card-go">지역 종합 →</span></a></h4>'
+                f'<p class="area-card-note">설비를 고르면 그 설비의 상세 안내로 이동합니다.</p>'
+                f'<ul>{links}</ul></div>'
+            )
         groups.append(
             f'<section class="section tight">'
             f'<h2 class="sec-title">{e(SIDO_META[sido]["full"])} <span style="font-size:14px;color:var(--ink-muted);font-weight:600">'
@@ -2367,7 +2727,7 @@ def build_area_hub():
   <div class="wrap">
     <h2 class="sec-title">지역별 관할 수도사업소·대표 전화</h2>
     <p class="sec-sub">수도 요금과 누수 신고는 지자체 수도사업소 업무입니다. 40개 지역 기준으로 공식 안내를 정리했습니다(확인일 {DATA_CHECKED}).
-      지역을 누르면 해당 지역 누수탐지 안내로 이동합니다.</p>
+      지역 이름을 누르면 그 지역 종합 안내로 이동합니다.</p>
     <div class="table-card"><table>
       <thead><tr><th>지역</th><th>관할 수도사업소</th><th>대표 전화</th></tr></thead>
       <tbody>{pub_rows}</tbody>
@@ -2380,8 +2740,8 @@ def build_area_hub():
   <div class="wrap">
     <p class="pin">지역별 안내</p>
     <h1>우리 동네 배관,<br>지역 기준으로 안내합니다</h1>
-    <p>서울 25개 자치구 · 경기 10개 시 · 인천 5개 구, 총 40개 지역의 누수탐지·하수구·방수·배관 수리·배관 신설 안내입니다.
-    지역마다 주거 형태와 배관 상태가 달라 증상 대응이 다릅니다.</p>
+    <p>서울 25개 자치구 · 경기 10개 시 · 인천 5개 구, 총 40개 지역입니다.
+    지역 이름을 누르면 그 지역의 설비 5종을 모은 <b>지역 종합 안내</b>로, 아래 설비 이름을 누르면 <b>설비별 상세 안내</b>로 이동합니다.</p>
     {hub_call}
     <a class="photo-btn" href="../index.html#apply">{CAMERA_SVG}사진으로 견적 문의</a>
     <p class="hero-foot">전화·사진 사전 상담은 무료<br>현장 점검·시공 비용은 작업 전에 안내</p>
@@ -2521,6 +2881,7 @@ def sitemap_paths():
     for s in SERVICES:
         paths.append((f"services/{s['slug']}.html", "0.9", "monthly"))
     for r in REGIONS:
+        paths.append((f"area/{r['slug']}/index.html", "0.8", "monthly"))
         for s in SERVICES:
             paths.append((f"area/{r['slug']}-{s['slug']}.html", "0.7", "monthly"))
     paths.append(("privacy.html", "0.2", "yearly"))
@@ -2591,6 +2952,7 @@ def build(out_root: Path):
     for s in SERVICES:
         write(f"services/{s['slug']}.html", build_service(s), out_root, written)
     for r in REGIONS:
+        write(f"area/{r['slug']}/index.html", build_region_hub(r), out_root, written)
         for s in SERVICES:
             write(f"area/{r['slug']}-{s['slug']}.html", build_area(r, s), out_root, written)
     write("sitemap.xml", build_sitemap(), out_root, written)
@@ -2604,15 +2966,19 @@ def build(out_root: Path):
 def verify(out_root: Path) -> int:
     problems = []
     html_files = sorted(p.relative_to(out_root).as_posix() for p in out_root.rglob("*.html"))
-    area_files = [f for f in html_files if f.startswith("area/") and f != "area/index.html"]
+    area_all = [f for f in html_files if f.startswith("area/") and f != "area/index.html"]
+    area_hubs = [f for f in area_all if f.endswith("/index.html")]
+    area_files = [f for f in area_all if not f.endswith("/index.html")]
     service_files = [f for f in html_files if f.startswith("services/")]
 
     print(f"[파일] HTML {len(html_files)}개 "
-          f"(지역 {len(area_files)} + 분야 {len(service_files)} + 메인·허브·약관·404 "
-          f"{len(html_files)-len(area_files)-len(service_files)})")
+          f"(지역·설비 상세 {len(area_files)} + 지역 종합 {len(area_hubs)} + 분야 {len(service_files)} + 메인·허브·약관·404 "
+          f"{len(html_files)-len(area_files)-len(area_hubs)-len(service_files)})")
 
     if len(area_files) != len(REGIONS) * len(SERVICES):
         problems.append(f"지역 페이지 수 불일치: {len(area_files)} != {len(REGIONS)*len(SERVICES)}")
+    if len(area_hubs) != len(REGIONS):
+        problems.append(f"지역 종합 페이지 수 불일치: {len(area_hubs)} != {len(REGIONS)}")
     if len(service_files) != len(SERVICES):
         problems.append(f"분야 페이지 수 불일치: {len(service_files)}")
 
@@ -2655,8 +3021,8 @@ def verify(out_root: Path) -> int:
                 og_local = out_root / og_path[len(BASE_URL) + 1:]
                 if not og_local.exists():
                     problems.append(f"og:image 파일 없음 {rel_path}: {og_path}")
-        # 지역 페이지 공공데이터(수도사업소·누수 감면) 확인
-        if rel_path.startswith("area/") and rel_path != "area/index.html":
+        # 지역 페이지 공공데이터(수도사업소·누수 감면) 확인 — 상세·지역 종합 모두
+        if rel_path in area_all:
             if 'id="public-data"' not in text or "pub-tel" not in text or "관할 수도사업소" not in text:
                 area_no_public.append(rel_path)
         for href in href_re.findall(text):
@@ -2706,14 +3072,36 @@ def verify(out_root: Path) -> int:
     if dup_desc:
         problems.append(f"중복 description {len(dup_desc)}종 (예: {list(dup_desc.values())[0][:3]})")
 
-    # 지역 페이지 필수 요소
+    # 지역·설비 상세 페이지 필수 요소 (요구 1·3·4·6·7)
     for rel_path in area_files[:]:
         text = (out_root / rel_path).read_text(encoding="utf-8")
         for needle, label in [
             ("FAQPage", "FAQPage JSON-LD"),
             ('"@type":"Plumber"', "Plumber JSON-LD"),
-            ("index.html?area=", "메인 접수 폼 링크"),
             ('class="crumbs"', "브레드크럼"),
+            ('class="svc-chips"', "상단 지역 설비 메뉴"),
+            ('class="hero-photo"', "첫 화면 시공 사진"),
+            ('href="#apply"', "#apply 상담 폼 링크"),
+            ('id="reqForm"', "페이지 내 접수 폼"),
+            ('id="fArea" name="area" value="', "지역 자동 입력"),
+            ('<select id="fType" name="task">', "작업 종류 자동 선택"),
+            ('class="acc"', "접기/펼치기 참고 정보"),
+        ]:
+            if needle not in text:
+                problems.append(f"{rel_path}: {label} 누락")
+        # 접힌 참고 정보 안에도 공공데이터 표가 그대로 남아 있어야 합니다(크롤러 대응)
+        if 'id="public-data"' in text and "<details" not in text:
+            problems.append(f"{rel_path}: 공공데이터가 details 밖에 있습니다")
+
+    # 지역 종합 페이지 필수 요소
+    for rel_path in area_hubs[:]:
+        text = (out_root / rel_path).read_text(encoding="utf-8")
+        for needle, label in [
+            ('"@type":"Plumber"', "Plumber JSON-LD"),
+            ('class="crumbs"', "브레드크럼"),
+            ('class="hub-grid"', "설비 5종 카드"),
+            ('href="#apply"', "#apply 상담 폼 링크"),
+            ('id="reqForm"', "페이지 내 접수 폼"),
         ]:
             if needle not in text:
                 problems.append(f"{rel_path}: {label} 누락")

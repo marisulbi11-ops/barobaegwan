@@ -259,6 +259,77 @@ textarea{resize:vertical;min-height:100px}
 .crumbs span.sep{opacity:.6}
 .crumbs strong{color:var(--ink);font-weight:800}
 
+/* ── 지역 상세 상단(히어로) + 설비 메뉴 + 사진 ── */
+.area-hero .hero-grid{display:grid;gap:14px}
+.area-hero h1 .h1-sub{display:block;font-size:clamp(17px,4.4vw,23px);color:rgba(255,255,255,.9);font-weight:800;margin-top:5px;letter-spacing:-.02em}
+.area-hero .hero-line{font-size:16.5px;color:rgba(255,255,255,.87);margin:0 0 13px;max-width:58ch}
+.avail{display:flex;align-items:flex-start;gap:8px;font-size:15.5px;font-weight:800;color:#fff;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:11px;
+  padding:9px 12px;margin:11px 0 13px;line-height:1.45}
+.avail-dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;margin-top:6px;flex:0 0 auto;
+  box-shadow:0 0 0 3px rgba(61,220,132,.22)}
+.svc-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0}
+.chips-cap{display:block;width:100%;font-size:14px;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:1px}
+.svc-chips .chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:999px;
+  font-size:15.5px;font-weight:800;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);color:#fff}
+.svc-chips a.chip:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.svc-chips .chip.is-on{background:var(--yellow);border-color:var(--yellow);color:#10243a}
+.svc-chips .chip-hub{background:transparent;border-style:dashed;border-color:rgba(255,224,137,.75);color:#ffe089}
+.hero-photos{min-width:0}
+.photo-strip{display:grid;grid-auto-flow:column;grid-auto-columns:47%;gap:8px;overflow-x:auto;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.hero-photo{margin:0;border-radius:11px;overflow:hidden;background:rgba(255,255,255,.08);scroll-snap-align:start}
+.hero-photo img{display:block;width:100%;height:118px;object-fit:cover}
+.hero-photo-note{font-size:13px;color:rgba(255,255,255,.72);margin:6px 0 0!important;line-height:1.45}
+.photo-btn .pb-hint{font-size:12.5px;font-weight:800;background:var(--yellow-soft);color:#6b4300;
+  border-radius:999px;padding:3px 9px;margin-left:2px}
+@media(min-width:760px){
+  .area-hero .hero-grid{grid-template-columns:1.12fr .88fr;gap:24px;align-items:start}
+  .hero-photo img{height:142px}
+  .photo-strip{grid-auto-columns:1fr;grid-template-columns:repeat(2,1fr);grid-auto-flow:row}
+  .photo-strip .hero-photo:first-child{grid-column:1/-1}
+  .photo-strip .hero-photo:first-child img{height:180px}
+}
+
+/* ── 접기/펼치기 참고 정보 ─────────────── */
+.acc-list{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+details.acc{padding:0;box-shadow:var(--shadow);min-width:0}
+details.acc>summary{padding:6px 16px;flex-wrap:wrap;row-gap:4px}
+details.acc>summary::after{margin-left:10px}
+.acc-hint{margin-left:auto;font-size:12.5px;font-weight:800;color:var(--ink-muted);
+  background:var(--surface-soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px;
+  white-space:normal;text-align:right}
+.acc-body{padding:0 16px 16px}
+.acc-body .table-card{box-shadow:none;border-radius:10px}
+@media(max-width:600px){
+  .acc-body table,.acc-body tbody,.acc-body tr,.acc-body th,.acc-body td{display:block;width:100%}
+  .acc-body th{background:transparent;padding:11px 12px 0;font-size:15px;color:var(--ink-muted);border-bottom:0}
+  .acc-body td{padding:3px 12px 12px;border-bottom:1px solid var(--line)}
+  .acc-body tr:last-child td{border-bottom:0}
+  .acc-body th,.acc-body td{word-break:keep-all}
+}
+.acc-lead{font-size:16.5px;color:var(--ink-muted);margin:2px 0 12px;line-height:1.6}
+.acc-note{font-size:15.5px;color:var(--ink-muted);margin:10px 0 0}
+
+/* ── 지역 종합 페이지 설비 카드 ─────────── */
+.hub-grid{display:grid;gap:11px}
+@media(min-width:640px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.hub-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hub-card{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;box-shadow:var(--shadow);color:inherit;min-height:112px}
+.hub-card:hover{border-color:var(--navy-2);text-decoration:none}
+.hub-photo{flex:0 0 38%;max-width:168px;background:var(--surface-soft)}
+.hub-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hub-body{display:flex;flex-direction:column;gap:3px;padding:12px 13px}
+.hub-card strong{font-size:17.5px;font-weight:900;color:var(--ink)}
+.hub-desc{font-size:15.5px;color:var(--ink-muted);line-height:1.5}
+.hub-more{margin-top:auto;padding-top:4px;font-size:14.5px;font-weight:800;color:var(--blue)}
+.area-card h4 a{color:inherit}
+.area-card h4 a:hover{color:var(--blue);text-decoration:none}
+.area-card-go{font-size:12.5px;font-weight:800;color:var(--blue);background:var(--blue-soft);
+  border-radius:999px;padding:2px 8px;vertical-align:middle}
+.area-card-note{font-size:14.5px;color:var(--ink-muted);margin:0 0 10px;line-height:1.5}
+
 /* ── 지역 페이지 상단 ──────────────────── */
 .area-hero{background:linear-gradient(165deg,#123556 0%,#123556 62%,#1b4f7d 100%);color:#fff;padding:16px 0 24px}
 .area-hero .pin{font-size:16px;font-weight:800;color:var(--yellow);margin-bottom:8px;display:flex;align-items:center;gap:6px}
