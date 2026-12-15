@@ -1,0 +1,69 @@
+# 도메인 등록 여부 확인 원문 (2026-12-16, WHOIS 43번 포트 직접 조회)
+
+## barobaegwan.kr — whois.kr
+======================================================================
+QUERY: barobaegwan.kr  (server=whois.kr)
+query : barobaegwan.kr
+
+
+# KOREAN(UTF8)
+
+상기 도메인이름은 등록되어 있지 않습니다.
+상기 도메인이름의 사용을 원하실 경우 도메인이름 등록대행자를 통해 
+등록 신청하시기 바랍니다.
+
+
+
+# ENGLISH
+
+The requested domain was not found in the Registry or Registrar’s WHOIS Server.
+
+
+
+- KISA/KRNIC WHOIS Service -
+
+## barobaegwan.com — whois.verisign-grs.com
+======================================================================
+QUERY: barobaegwan.com  (server=whois.verisign-grs.com)
+No match for "BAROBAEGWAN.COM".
+>>> Last update of whois database: 2026-12-15T20:47:00Z <<<
+
+NOTICE: The expiration date displayed in this record is the date the
+registrar's sponsorship of the domain name registration in the registry is
+currently set to expire. This date does not necessarily reflect the expiration
+date of the domain name registrant's agreement with the sponsoring
+registrar.  Users may consult the sponsoring registrar's Whois database to
+view the registrar's reported date of expiration for this registration.
+
+
+## barobaegwan.co.kr — whois.kr (등록됨)
+======================================================================
+QUERY: barobaegwan.co.kr  (server=whois.kr)
+query : barobaegwan.co.kr
+
+
+# KOREAN(UTF8)
+
+도메인이름                  : barobaegwan.co.kr
+등록인                      : 김태균
+책임자                      : 김태균
+책임자 전자우편             : ktg4385@kakao.com
+등록일                      : 2024. 07. 23.
+최근 정보 변경일            : 2024. 07. 23.
+사용 종료일                 : 2027. 07. 23.
+정보공개여부                : N
+등록대행자                  : (주)가비아(http://www.gabia.co.kr)
+DNSSEC                      : 미서명
+등록정보 보호               : clientTransferProhibited
+
+1차 네임서버 정보
+   호스트이름               : ns.gabia.co.kr
+   IP 주소                  : 43.201.170.100
+
+2차 네임서버 정보
+   호스트이름               : ns1.gabia.co.kr
+   IP 주소                  : 20.200.205.248
+   호스트이름               : ns.gabia.net
+
+네임서버 이름이 .kr이 아닌 경우는 IP주소가 보이지 않습니다.
+
