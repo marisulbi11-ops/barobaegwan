@@ -1501,7 +1501,7 @@ def footer_html(root: str) -> str:
 
 def bottom_bar(root: str, apply_href: str | None = None) -> str:
     call = phone_link()
-    form_href = apply_href or f"{root}index.html#apply"
+    form_href = apply_href or (f"{root}index.html#apply" if root else "#apply")
     first = (
         f'<a class="bar-call" href="{call}">전화 상담<small>{e(PHONE)}</small></a>'
         if call else
