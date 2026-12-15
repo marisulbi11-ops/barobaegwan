@@ -50,8 +50,8 @@ BRAND_TAGLINE = "누수 · 하수구 · 방수 · 배관 전문"
 PHONE = "010-9802-7755"   # 대표 상담 번호 (비우면 전화 버튼이 자동으로 숨겨집니다)
 
 # ── 검색·분석 연동 슬롯 (값을 채우면 전 페이지 <head>에 자동 삽입) ──
-GA4_ID = ""              # 예: "G-XXXXXXXXXX"  (Google Analytics 4 측정 ID)
-GSC_VERIFICATION = ""    # 예: "abc123..."  (Google Search Console 소유 확인 코드)
+GA4_ID = "G-1S8FNJFCHY"              # 예: "G-XXXXXXXXXX"  (Google Analytics 4 측정 ID)
+GSC_VERIFICATION = "RyfzUdaL8nzNSQOvSmasjVDNV-4jzEVXsfPPsJVnG2U"    # 예: "abc123..."  (Google Search Console 소유 확인 코드)
 NAVER_VERIFICATION = ""  # 예: "abcd1234..."  (네이버 서치어드바이저 소유 확인 코드)
 KAKAO_URL = ""        # 예: "https://pf.kakao.com/_xxxxxxxx"
 FORM_ENDPOINT = ""    # 예: "https://formspree.io/f/xxxxxxxx" (비우면 문자 전송/복사 안내로 동작)
