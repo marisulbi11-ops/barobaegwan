@@ -2797,7 +2797,7 @@ def build_area(region, svc):
 <section class="section soft" id="info">
   <div class="wrap">
     <h2 class="sec-title">지역 참고 정보</h2>
-    <p class="sec-sub">필요할 때 펼쳐 보세요. 방문 안내, 관할 수도사업소, 건물 형태별 확인 포인트를 모았습니다.</p>
+    <p class="sec-sub">필요할 때 펼쳐 보세요. 방문 안내, 수도 요금·누수 감면 확인 방법, 지역 배관 환경을 모았습니다.</p>
     <div class="acc-list">
       {accordion("방문·상담 안내", visit_body, hint=f"{short} 기준")}
       {water_html}
@@ -2968,7 +2968,7 @@ def build_region_hub(region):
 <section class="section soft" id="info">
   <div class="wrap">
     <h2 class="sec-title">지역 참고 정보</h2>
-    <p class="sec-sub">방문 안내와 관할 수도사업소 정보는 필요할 때 펼쳐 보세요.</p>
+    <p class="sec-sub">방문 안내와 수도 요금·누수 감면 확인 방법은 필요할 때 펼쳐 보세요.</p>
     <div class="acc-list">
       {accordion("방문·상담 안내", f'<div class="table-card"><table><tbody><tr><th>방문 지역</th><td>{e(name)} 일대 (동 단위까지 확인 후 방문 시간 안내)</td></tr><tr><th>상담 시간</th><td>평일·주말 접수 가능, 방문 시간은 접수 후 조율</td></tr><tr><th>작업 원칙</th><td>원인 확인 → 작업 범위·견적 확정 → 시공 → 테스트</td></tr></tbody></table></div>', hint=f"{short} 기준")}
       {water_guide(region, short)}
