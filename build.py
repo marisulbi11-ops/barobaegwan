@@ -18,7 +18,7 @@
 생성 결과
   index.html                 메인 (5대 분야 / 투명 견적 4단계 / 빠른 견적 폼 / FAQ)
   services/{slug}.html       분야별 상세 5개
-  area/index.html            지역별 안내 허브 (40개 지역 × 5개 업종 링크)
+  area/index.html            지역별 안내 허브 (전국 17개 시·도 · 시·군·구 × 5개 업종 링크)
   area/{지역}-{업종}.html    지역×증상 페이지 200개
   privacy.html               개인정보처리방침
   404.html                   오류 페이지
@@ -66,10 +66,36 @@ BIZ = {
     "이메일": "",
 }
 
+# 17개 시·도 — ISO 3166-2:KR 코드, 지역별 안내 허브의 표시 순서(order)
+# 2026-12-16 기준 행정구역: 인천은 2026-07-01 개편(2군 9구 — 제물포·영종·서해·검단구 신설),
+# 대구는 2023-07-01 군위군 편입을 반영했습니다.
 SIDO_META = {
     "서울": {"code": "KR-11", "order": 0, "full": "서울특별시"},
     "경기": {"code": "KR-41", "order": 1, "full": "경기도"},
     "인천": {"code": "KR-28", "order": 2, "full": "인천광역시"},
+    "부산": {"code": "KR-26", "order": 3, "full": "부산광역시"},
+    "대구": {"code": "KR-27", "order": 4, "full": "대구광역시"},
+    "광주": {"code": "KR-29", "order": 5, "full": "광주광역시"},
+    "대전": {"code": "KR-30", "order": 6, "full": "대전광역시"},
+    "울산": {"code": "KR-31", "order": 7, "full": "울산광역시"},
+    "세종": {"code": "KR-50", "order": 8, "full": "세종특별자치시"},
+    "강원": {"code": "KR-42", "order": 9, "full": "강원특별자치도"},
+    "충북": {"code": "KR-43", "order": 10, "full": "충청북도"},
+    "충남": {"code": "KR-44", "order": 11, "full": "충청남도"},
+    "전북": {"code": "KR-45", "order": 12, "full": "전북특별자치도"},
+    "전남": {"code": "KR-46", "order": 13, "full": "전라남도"},
+    "경북": {"code": "KR-47", "order": 14, "full": "경상북도"},
+    "경남": {"code": "KR-48", "order": 15, "full": "경상남도"},
+    "제주": {"code": "KR-49", "order": 16, "full": "제주특별자치도"},
+}
+
+# 시·도 단위 안내 페이지 slug (예: 부산광역시 → area/busan/index.html)
+SIDO_SLUG = {
+    "서울": "seoul", "부산": "busan", "대구": "daegu", "인천": "incheon",
+    "광주": "gwangju", "대전": "daejeon", "울산": "ulsan", "세종": "sejong",
+    "경기": "gyeonggi", "강원": "gangwon", "충북": "chungbuk", "충남": "chungnam",
+    "전북": "jeonbuk", "전남": "jeonnam", "경북": "gyeongbuk", "경남": "gyeongnam",
+    "제주": "jeju",
 }
 
 # ══════════════════════════════════════════════════════════════
@@ -425,9 +451,9 @@ HIGH_VALUE = [
 ]
 
 # ══════════════════════════════════════════════════════════════
-# 지역 (서울 25 + 경기 10 + 인천 5 = 40)
+# 지역 — 전국 17개 시·도 + 기초지자체 (기존 서울 25 + 경기 10 + 인천 5 = 40개는 순서·문구 그대로)
 # ══════════════════════════════════════════════════════════════
-REGIONS = [
+REGIONS_RAW = [
     # ── 서울 25개 자치구
     # profile: 그 지역의 건물 구성만 담백하게 적습니다.
     #   확인되지 않은 '시공 경험·문의량·지역 특성'은 사실처럼 쓰지 않습니다(요구 9).
@@ -473,15 +499,263 @@ REGIONS = [
     ("incheon-seo-gu", "서구", "인천", "검단 신축 아파트와 가정·석남 주택이 나뉘어 있어 신축 점검과 노후 교체를 구분합니다."),
     ("incheon-yeonsu-gu", "연수구", "인천", "송도 고층 아파트·오피스와 옥련 주택이 섞여 있어 층간 누수와 배관 교체를 함께 확인합니다."),
     ("incheon-yeongjong-gu", "영종구", "인천", "영종하늘도시 아파트와 공항 배후 상가가 함께 있어 입주 초기 점검과 상가 배관 신설을 나눠 봅니다."),
+
+    # ══════════════════════════════════════════════════════════
+    # 전국 확장 (2026-12-16) — 기존 40개 지역은 위 목록 그대로 보존하고 아래에 덧붙입니다.
+    #   튜플: (slug, 표시이름, 시·도)  · profile을 쓰지 않습니다.
+    #   확인되지 않은 지역별 시공 경험·문의량·건물 특성은 쓰지 않습니다(9번 원칙).
+    # ══════════════════════════════════════════════════════════
+    # ── 인천광역시 추가 (2026-07-01 2군 9구 개편 반영: 제물포·영종·서해·검단구)
+    ("incheon-jemulpo-gu", "제물포구", "인천"),
+    ("incheon-michuhol-gu", "미추홀구", "인천"),
+    ("incheon-gyeyang-gu", "계양구", "인천"),
+    ("incheon-geomdan-gu", "검단구", "인천"),
+    ("incheon-ganghwa-gun", "강화군", "인천"),
+    ("incheon-ongjin-gun", "옹진군", "인천"),
+    # ── 경기도 추가 (28시 3군)
+    ("gyeonggi-uijeongbu-si", "의정부시", "경기"),
+    ("gyeonggi-pyeongtaek-si", "평택시", "경기"),
+    ("gyeonggi-dongducheon-si", "동두천시", "경기"),
+    ("gyeonggi-ansan-si", "안산시", "경기"),
+    ("gyeonggi-gwacheon-si", "과천시", "경기"),
+    ("gyeonggi-guri-si", "구리시", "경기"),
+    ("gyeonggi-osan-si", "오산시", "경기"),
+    ("gyeonggi-siheung-si", "시흥시", "경기"),
+    ("gyeonggi-gunpo-si", "군포시", "경기"),
+    ("gyeonggi-uiwang-si", "의왕시", "경기"),
+    ("gyeonggi-paju-si", "파주시", "경기"),
+    ("gyeonggi-icheon-si", "이천시", "경기"),
+    ("gyeonggi-anseong-si", "안성시", "경기"),
+    ("gyeonggi-hwaseong-si", "화성시", "경기"),
+    ("gyeonggi-gwangju-si", "광주시", "경기"),
+    ("gyeonggi-yangju-si", "양주시", "경기"),
+    ("gyeonggi-pocheon-si", "포천시", "경기"),
+    ("gyeonggi-yeoju-si", "여주시", "경기"),
+    ("gyeonggi-yeoncheon-gun", "연천군", "경기"),
+    ("gyeonggi-gapyeong-gun", "가평군", "경기"),
+    ("gyeonggi-yangpyeong-gun", "양평군", "경기"),
+    # ── 부산광역시 (15구 1군)
+    ("busan-jung-gu", "중구", "부산"),
+    ("busan-seo-gu", "서구", "부산"),
+    ("busan-dong-gu", "동구", "부산"),
+    ("busan-yeongdo-gu", "영도구", "부산"),
+    ("busan-busanjin-gu", "부산진구", "부산"),
+    ("busan-dongnae-gu", "동래구", "부산"),
+    ("busan-nam-gu", "남구", "부산"),
+    ("busan-buk-gu", "북구", "부산"),
+    ("busan-haeundae-gu", "해운대구", "부산"),
+    ("busan-saha-gu", "사하구", "부산"),
+    ("busan-geumjeong-gu", "금정구", "부산"),
+    ("busan-gangseo-gu", "강서구", "부산"),
+    ("busan-yeonje-gu", "연제구", "부산"),
+    ("busan-suyeong-gu", "수영구", "부산"),
+    ("busan-sasang-gu", "사상구", "부산"),
+    ("busan-gijang-gun", "기장군", "부산"),
+    # ── 대구광역시 (7구 2군 — 2023-07-01 군위군 편입)
+    ("daegu-jung-gu", "중구", "대구"),
+    ("daegu-dong-gu", "동구", "대구"),
+    ("daegu-seo-gu", "서구", "대구"),
+    ("daegu-nam-gu", "남구", "대구"),
+    ("daegu-buk-gu", "북구", "대구"),
+    ("daegu-suseong-gu", "수성구", "대구"),
+    ("daegu-dalseo-gu", "달서구", "대구"),
+    ("daegu-dalseong-gun", "달성군", "대구"),
+    ("daegu-gunwi-gun", "군위군", "대구"),
+    # ── 광주광역시 (5구)
+    ("gwangju-dong-gu", "동구", "광주"),
+    ("gwangju-seo-gu", "서구", "광주"),
+    ("gwangju-nam-gu", "남구", "광주"),
+    ("gwangju-buk-gu", "북구", "광주"),
+    ("gwangju-gwangsan-gu", "광산구", "광주"),
+    # ── 대전광역시 (5구)
+    ("daejeon-dong-gu", "동구", "대전"),
+    ("daejeon-jung-gu", "중구", "대전"),
+    ("daejeon-seo-gu", "서구", "대전"),
+    ("daejeon-yuseong-gu", "유성구", "대전"),
+    ("daejeon-daedeok-gu", "대덕구", "대전"),
+    # ── 울산광역시 (4구 1군)
+    ("ulsan-jung-gu", "중구", "울산"),
+    ("ulsan-nam-gu", "남구", "울산"),
+    ("ulsan-dong-gu", "동구", "울산"),
+    ("ulsan-buk-gu", "북구", "울산"),
+    ("ulsan-ulju-gun", "울주군", "울산"),
+    # ── 강원특별자치도 (7시 11군)
+    ("gangwon-chuncheon-si", "춘천시", "강원"),
+    ("gangwon-wonju-si", "원주시", "강원"),
+    ("gangwon-gangneung-si", "강릉시", "강원"),
+    ("gangwon-donghae-si", "동해시", "강원"),
+    ("gangwon-taebaek-si", "태백시", "강원"),
+    ("gangwon-sokcho-si", "속초시", "강원"),
+    ("gangwon-samcheok-si", "삼척시", "강원"),
+    ("gangwon-hongcheon-gun", "홍천군", "강원"),
+    ("gangwon-hoengseong-gun", "횡성군", "강원"),
+    ("gangwon-yeongwol-gun", "영월군", "강원"),
+    ("gangwon-pyeongchang-gun", "평창군", "강원"),
+    ("gangwon-jeongseon-gun", "정선군", "강원"),
+    ("gangwon-cheorwon-gun", "철원군", "강원"),
+    ("gangwon-hwacheon-gun", "화천군", "강원"),
+    ("gangwon-yanggu-gun", "양구군", "강원"),
+    ("gangwon-inje-gun", "인제군", "강원"),
+    ("gangwon-goseong-gun", "고성군", "강원"),
+    ("gangwon-yangyang-gun", "양양군", "강원"),
+    # ── 충청북도 (3시 8군)
+    ("chungbuk-cheongju-si", "청주시", "충북"),
+    ("chungbuk-chungju-si", "충주시", "충북"),
+    ("chungbuk-jecheon-si", "제천시", "충북"),
+    ("chungbuk-boeun-gun", "보은군", "충북"),
+    ("chungbuk-okcheon-gun", "옥천군", "충북"),
+    ("chungbuk-yeongdong-gun", "영동군", "충북"),
+    ("chungbuk-jeungpyeong-gun", "증평군", "충북"),
+    ("chungbuk-jincheon-gun", "진천군", "충북"),
+    ("chungbuk-goesan-gun", "괴산군", "충북"),
+    ("chungbuk-eumseong-gun", "음성군", "충북"),
+    ("chungbuk-danyang-gun", "단양군", "충북"),
+    # ── 충청남도 (8시 7군)
+    ("chungnam-cheonan-si", "천안시", "충남"),
+    ("chungnam-gongju-si", "공주시", "충남"),
+    ("chungnam-boryeong-si", "보령시", "충남"),
+    ("chungnam-asan-si", "아산시", "충남"),
+    ("chungnam-seosan-si", "서산시", "충남"),
+    ("chungnam-nonsan-si", "논산시", "충남"),
+    ("chungnam-gyeryong-si", "계룡시", "충남"),
+    ("chungnam-dangjin-si", "당진시", "충남"),
+    ("chungnam-geumsan-gun", "금산군", "충남"),
+    ("chungnam-buyeo-gun", "부여군", "충남"),
+    ("chungnam-seocheon-gun", "서천군", "충남"),
+    ("chungnam-cheongyang-gun", "청양군", "충남"),
+    ("chungnam-hongseong-gun", "홍성군", "충남"),
+    ("chungnam-yesan-gun", "예산군", "충남"),
+    ("chungnam-taean-gun", "태안군", "충남"),
+    # ── 전북특별자치도 (6시 8군)
+    ("jeonbuk-jeonju-si", "전주시", "전북"),
+    ("jeonbuk-gunsan-si", "군산시", "전북"),
+    ("jeonbuk-iksan-si", "익산시", "전북"),
+    ("jeonbuk-jeongeup-si", "정읍시", "전북"),
+    ("jeonbuk-namwon-si", "남원시", "전북"),
+    ("jeonbuk-gimje-si", "김제시", "전북"),
+    ("jeonbuk-wanju-gun", "완주군", "전북"),
+    ("jeonbuk-jinan-gun", "진안군", "전북"),
+    ("jeonbuk-muju-gun", "무주군", "전북"),
+    ("jeonbuk-jangsu-gun", "장수군", "전북"),
+    ("jeonbuk-imsil-gun", "임실군", "전북"),
+    ("jeonbuk-sunchang-gun", "순창군", "전북"),
+    ("jeonbuk-gochang-gun", "고창군", "전북"),
+    ("jeonbuk-buan-gun", "부안군", "전북"),
+    # ── 전라남도 (5시 17군)
+    ("jeonnam-mokpo-si", "목포시", "전남"),
+    ("jeonnam-yeosu-si", "여수시", "전남"),
+    ("jeonnam-suncheon-si", "순천시", "전남"),
+    ("jeonnam-naju-si", "나주시", "전남"),
+    ("jeonnam-gwangyang-si", "광양시", "전남"),
+    ("jeonnam-damyang-gun", "담양군", "전남"),
+    ("jeonnam-gokseong-gun", "곡성군", "전남"),
+    ("jeonnam-gurye-gun", "구례군", "전남"),
+    ("jeonnam-goheung-gun", "고흥군", "전남"),
+    ("jeonnam-boseong-gun", "보성군", "전남"),
+    ("jeonnam-hwasun-gun", "화순군", "전남"),
+    ("jeonnam-jangheung-gun", "장흥군", "전남"),
+    ("jeonnam-gangjin-gun", "강진군", "전남"),
+    ("jeonnam-haenam-gun", "해남군", "전남"),
+    ("jeonnam-yeongam-gun", "영암군", "전남"),
+    ("jeonnam-muan-gun", "무안군", "전남"),
+    ("jeonnam-hampyeong-gun", "함평군", "전남"),
+    ("jeonnam-yeonggwang-gun", "영광군", "전남"),
+    ("jeonnam-jangseong-gun", "장성군", "전남"),
+    ("jeonnam-wando-gun", "완도군", "전남"),
+    ("jeonnam-jindo-gun", "진도군", "전남"),
+    ("jeonnam-sinan-gun", "신안군", "전남"),
+    # ── 경상북도 (10시 12군)
+    ("gyeongbuk-pohang-si", "포항시", "경북"),
+    ("gyeongbuk-gyeongju-si", "경주시", "경북"),
+    ("gyeongbuk-gimcheon-si", "김천시", "경북"),
+    ("gyeongbuk-andong-si", "안동시", "경북"),
+    ("gyeongbuk-gumi-si", "구미시", "경북"),
+    ("gyeongbuk-yeongju-si", "영주시", "경북"),
+    ("gyeongbuk-yeongcheon-si", "영천시", "경북"),
+    ("gyeongbuk-sangju-si", "상주시", "경북"),
+    ("gyeongbuk-mungyeong-si", "문경시", "경북"),
+    ("gyeongbuk-gyeongsan-si", "경산시", "경북"),
+    ("gyeongbuk-uiseong-gun", "의성군", "경북"),
+    ("gyeongbuk-cheongsong-gun", "청송군", "경북"),
+    ("gyeongbuk-yeongyang-gun", "영양군", "경북"),
+    ("gyeongbuk-yeongdeok-gun", "영덕군", "경북"),
+    ("gyeongbuk-cheongdo-gun", "청도군", "경북"),
+    ("gyeongbuk-goryeong-gun", "고령군", "경북"),
+    ("gyeongbuk-seongju-gun", "성주군", "경북"),
+    ("gyeongbuk-chilgok-gun", "칠곡군", "경북"),
+    ("gyeongbuk-yecheon-gun", "예천군", "경북"),
+    ("gyeongbuk-bonghwa-gun", "봉화군", "경북"),
+    ("gyeongbuk-uljin-gun", "울진군", "경북"),
+    ("gyeongbuk-ulleung-gun", "울릉군", "경북"),
+    # ── 경상남도 (8시 10군)
+    ("gyeongnam-changwon-si", "창원시", "경남"),
+    ("gyeongnam-jinju-si", "진주시", "경남"),
+    ("gyeongnam-tongyeong-si", "통영시", "경남"),
+    ("gyeongnam-sacheon-si", "사천시", "경남"),
+    ("gyeongnam-gimhae-si", "김해시", "경남"),
+    ("gyeongnam-miryang-si", "밀양시", "경남"),
+    ("gyeongnam-geoje-si", "거제시", "경남"),
+    ("gyeongnam-yangsan-si", "양산시", "경남"),
+    ("gyeongnam-uiryeong-gun", "의령군", "경남"),
+    ("gyeongnam-haman-gun", "함안군", "경남"),
+    ("gyeongnam-changnyeong-gun", "창녕군", "경남"),
+    ("gyeongnam-goseong-gun", "고성군", "경남"),
+    ("gyeongnam-namhae-gun", "남해군", "경남"),
+    ("gyeongnam-hadong-gun", "하동군", "경남"),
+    ("gyeongnam-sancheong-gun", "산청군", "경남"),
+    ("gyeongnam-hamyang-gun", "함양군", "경남"),
+    ("gyeongnam-geochang-gun", "거창군", "경남"),
+    ("gyeongnam-hapcheon-gun", "합천군", "경남"),
+    # ── 제주특별자치도 (2행정시)
+    ("jeju-jeju-si", "제주시", "제주"),
+    ("jeju-seogwipo-si", "서귀포시", "제주"),
+    # ── 시·도 단위 안내 페이지 (5번째 값 "sido")
+    ("seoul", "서울특별시", "서울", None, "sido"),
+    ("gyeonggi", "경기도", "경기", None, "sido"),
+    ("incheon", "인천광역시", "인천", None, "sido"),
+    ("busan", "부산광역시", "부산", None, "sido"),
+    ("daegu", "대구광역시", "대구", None, "sido"),
+    ("gwangju", "광주광역시", "광주", None, "sido"),
+    ("daejeon", "대전광역시", "대전", None, "sido"),
+    ("ulsan", "울산광역시", "울산", None, "sido"),
+    ("sejong", "세종특별자치시", "세종", None, "sido"),
+    ("gangwon", "강원특별자치도", "강원", None, "sido"),
+    ("chungbuk", "충청북도", "충북", None, "sido"),
+    ("chungnam", "충청남도", "충남", None, "sido"),
+    ("jeonbuk", "전북특별자치도", "전북", None, "sido"),
+    ("jeonnam", "전라남도", "전남", None, "sido"),
+    ("gyeongbuk", "경상북도", "경북", None, "sido"),
+    ("gyeongnam", "경상남도", "경남", None, "sido"),
+    ("jeju", "제주특별자치도", "제주", None, "sido"),
 ]
 
-REGIONS = [
-    {"slug": s, "short": short, "sido": sido, "name": f"{sido} {short}", "profile": profile}
-    for (s, short, sido, profile) in REGIONS
-]
+# 확인된 지역 자료가 없을 때 쓰는 공통 문구 — 지역별 시공 경험·특성으로 읽힐 내용은 넣지 않습니다.
+DEFAULT_PROFILE = (
+    "이 지역은 확인된 지역 자료를 지역 소개로 싣지 않았습니다. 상담하시면 건물 연식·급수 방식·누수 위치를 확인한 뒤 "
+    "필요한 작업만 안내합니다."
+)
+
+CORE_REGION_COUNT = 40   # 기존 서울 25구 · 경기 10시 · 인천 5구
+
+REGIONS = []
+for _i, _row in enumerate(REGIONS_RAW):
+    _slug, _short, _sido = _row[0], _row[1], _row[2]
+    _profile = _row[3] if len(_row) > 3 and _row[3] else None
+    _level = _row[4] if len(_row) > 4 else "basic"
+    REGIONS.append({
+        "slug": _slug,
+        "short": _short,
+        "sido": _sido,
+        "name": _short if _level == "sido" else f"{_sido} {_short}",
+        "profile": _profile or DEFAULT_PROFILE,
+        "level": _level,
+        "core": _i < CORE_REGION_COUNT,
+    })
 REGION_BY_SLUG = {r["slug"]: r for r in REGIONS}
 REGION_INDEX = {r["slug"]: i for i, r in enumerate(REGIONS)}
 SERVICE_BY_SLUG = {s["slug"]: s for s in SERVICES}
+BASIC_REGIONS = [r for r in REGIONS if r["level"] != "sido"]
+SIDO_REGION = {s: REGION_BY_SLUG.get(slug) for s, slug in SIDO_SLUG.items()}
 
 # 지역별 주요 현장 유형 (지역마다 실제로 많이 만나는 건물 형태)
 REGION_TYPES = {
@@ -695,8 +969,10 @@ RELIEF_INCHEON = ("고의·과실이 없는 지하·벽체 속 관노후 누수�
                   "고지서를 받은 날부터 90일 이내 관할 수도사업소에 신청합니다.")
 OFFICE_INCHEON = {
     "incheon-bupyeong-gu": ("북부수도사업소", "032-720-3600", "부평구·계양구 관할"),
+    "incheon-gyeyang-gu": ("북부수도사업소", "032-720-3600", "부평구·계양구 관할"),
     "incheon-namdong-gu": ("남동부수도사업소", "032-720-3500", "남동구·연수구·옹진군 영흥면 관할"),
     "incheon-seo-gu": ("서부수도사업소", "032-720-3800", "2026.7.1. 서해구·검단구 분구, 서부수도사업소 관할"),
+    "incheon-geomdan-gu": ("서부수도사업소", "032-720-3800", "2026.7.1. 서해구·검단구 분구, 서부수도사업소 관할"),
     "incheon-yeonsu-gu": ("남동부수도사업소", "032-720-3500", "남동구·연수구·옹진군 영흥면 관할"),
     "incheon-yeongjong-gu": ("영종옹진수도사업소", "032-720-3700", "영종구·옹진군 관할"),
 }
@@ -745,19 +1021,23 @@ def water_info(region) -> dict | None:
             "contact": contact,
             "sources": [src],
         }
-    row = OFFICE_INCHEON.get(slug) or (OFFICE_INCHEON.get(parent) if parent else None)
-    if not row:
-        return None
-    name, phone, note = row
-    return {
-        "org": "인천광역시 상수도사업본부",
-        "office": name,
-        "phone": phone,
-        "phone_note": note,
-        "relief": RELIEF_INCHEON,
-        "contact": "인천콜센터 032-120 · 관할 수도사업소",
-        "sources": [SOURCE_INCHEON],
-    }
+    if region["sido"] == "인천":
+        row = OFFICE_INCHEON.get(slug) or (OFFICE_INCHEON.get(parent) if parent else None)
+        if not row:
+            return None
+        name, phone, note = row
+        return {
+            "org": "인천광역시 상수도사업본부",
+            "office": name,
+            "phone": phone,
+            "phone_note": note,
+            "relief": RELIEF_INCHEON,
+            "contact": "인천콜센터 032-120 · 관할 수도사업소",
+            "sources": [SOURCE_INCHEON],
+        }
+    # 서울·경기·인천 외 지역은 관할 수도사업소·감면 기준을 아직 확인하지 않았습니다.
+    #   확인되지 않은 번호를 지어내지 않고 None을 돌려줍니다(9번 원칙).
+    return None
 
 
 # 동작 확인용 상수
@@ -1193,6 +1473,10 @@ details.acc>summary::after{margin-left:10px}
 .area-card-go{font-size:12.5px;font-weight:800;color:var(--blue);background:var(--blue-soft);
   border-radius:999px;padding:2px 8px;vertical-align:middle}
 .area-card-note{font-size:14.5px;color:var(--ink-muted);margin:0 0 10px;line-height:1.5}
+.sido-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+.sido-jump a{display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);font-size:15.5px;font-weight:800;color:var(--navy)}
+.sido-jump a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
 
 /* ── 지역 페이지 상단 ──────────────────── */
 .area-hero{background:linear-gradient(165deg,#123556 0%,#123556 62%,#1b4f7d 100%);color:#fff;padding:16px 0 24px}
@@ -1491,7 +1775,7 @@ def plumber_ld(area_name: str | None = None) -> dict:
         "@id": url_for("") + "#organization",
         "name": BRAND,
         "url": url_for(""),
-        "description": "서울·경기·인천 누수탐지, 하수구 고압세척, 방수공사, 배관 수리, 배관 신설 전문 시공",
+        "description": "전국 누수탐지, 하수구 고압세척, 방수공사, 배관 수리, 배관 신설 전문 시공",
         "areaServed": [{"@type": "AdministrativeArea", "name": f"{k} {v['full']}"} for k, v in SIDO_META.items()],
         "serviceType": [s["name"] for s in SERVICES],
         "knowsLanguage": "ko",
@@ -1581,7 +1865,7 @@ def footer_html(root: str) -> str:
   <div class="footer-in">
     <div>
       <h4>{BRAND}</h4>
-      <p>서울 · 경기 · 인천 배관 전문<br>누수탐지 · 하수구·고압세척 · 방수공사 · 배관 수리 · 배관 신설</p>
+      <p>전국 배관 전문 · 서울·경기·인천 우선 방문<br>누수탐지 · 하수구·고압세척 · 방수공사 · 배관 수리 · 배관 신설</p>
       {contact}
       <p style="margin-top:8px;font-size:16px;color:rgba(255,255,255,.72)">전화·사진 사전 상담은 무료 · 현장 점검·시공 비용은 작업 전 안내</p>
     </div>
@@ -1726,6 +2010,21 @@ def svc_card(svc, root: str) -> str:
 </a>"""
 
 
+def sido_links_html(depth: int) -> str:
+    """홈 — 전국 17개 시·도 바로가기 (지역 전체를 홈에 늘어놓지 않고 허브의 시·도 위치로 이동)"""
+    root = rel(depth)
+    blocks = []
+    for sido in sorted(SIDO_META, key=lambda k: SIDO_META[k]["order"]):
+        n = len([r for r in BASIC_REGIONS if r["sido"] == sido])
+        tail = (f'<span style="color:var(--ink-muted);font-size:13px;font-weight:700">{n}곳</span>'
+                if n else '')
+        blocks.append(
+            f'<a class="area-link" href="{root}area/index.html#{SIDO_SLUG[sido]}">'
+            f'{e(SIDO_META[sido]["full"])} {tail}</a>'
+        )
+    return '<div class="area-strip">' + "".join(blocks) + "</div>"
+
+
 def area_groups_html(depth: int, link_fn) -> str:
     """link_fn(region) -> href 문자열"""
     root = rel(depth)
@@ -1760,8 +2059,8 @@ HOME_FAQ = [
      "출장·진단, 원인 확인, 배관 시공, 마감·A/S 네 항목으로 나눠 안내합니다. 현장 확인 후 작업 전에 "
      "포함·별도 항목을 확정하고, 추가 작업이 필요하면 먼저 승인을 받습니다."),
     ("서울·경기·인천 어디까지 방문하나요?",
-     "서울 25개 자치구, 경기 10개 시(부천·성남·수원·용인·고양·안양·광명·김포·하남·남양주), "
-     "인천 5개 구(부평·남동·서·연수·영종)를 기본 방문 지역으로 합니다. 그 밖의 지역은 접수 후 가능 여부를 안내합니다."),
+     "전국에서 접수받습니다. 서울·경기·인천은 방문 일정을 비교적 빠르게 잡고, 그 밖의 지역은 지역·증상·일정을 확인한 뒤 "
+     "방문 가능일과 출장비를 먼저 안내합니다. 먼 지역은 사진·통화 상담 후 일정을 정합니다."),
 ]
 
 
@@ -1849,7 +2148,7 @@ def build_home():
         ]
     )
 
-    area_links = area_groups_html(0, lambda r: f"area/{r['slug']}-nusu.html")
+    area_links = sido_links_html(0)
 
     home_pairs = [(s, case_pool(s["slug"])[0]) for s in SERVICES if case_pool(s["slug"])]
     home_cases = "".join(case_figure(p, s, root, 1, thumb=True) for s, p in home_pairs[:3])
@@ -1880,7 +2179,7 @@ def build_home():
     body = f"""
 <section class="hero">
   <div class="wrap">
-    <p class="hero-tag">서울·경기·인천 방문 시공 · 배관 전문</p>
+    <p class="hero-tag">전국 방문 접수 · 배관 전문</p>
     <h1>물이 새나요?<br>배관이 막혔나요?</h1>
     <p class="hero-sub">누수탐지·하수구·방수·배관 수리까지, 원인을 먼저 찾고 <b>작업 전에 견적을 확정</b>합니다.
     배관 시공 경력 기사가 직접 방문합니다.</p>
@@ -1953,10 +2252,10 @@ def build_home():
 <section class="section" id="areas">
   <div class="wrap">
     <h2 class="sec-title">우리 지역 배관 페이지</h2>
-    <p class="sec-sub">서울 25개 자치구 · 경기 10개 시 · 인천 5개 구, 지역마다 증상별 안내를 따로 정리했습니다.
-    지역을 누르면 그 동네 기준 누수탐지 안내로 이동합니다.</p>
+    <p class="sec-sub">전국 17개 시·도, 시·군·구 {len(BASIC_REGIONS)}개 지역을 시·도별로 정리했습니다.
+    시·도를 누르면 그 시·도의 지역 목록으로 이동합니다.</p>
     {area_links}
-    <p style="margin-top:20px"><a class="btn btn-line btn-sm" href="area/index.html">지역별 안내 전체 보기 (40개 지역 × 5개 분야) →</a></p>
+    <p style="margin-top:20px"><a class="btn btn-line btn-sm" href="area/index.html">지역별 안내 전체 보기 (17개 시·도 × 5개 분야) →</a></p>
   </div>
 </section>
 
@@ -1984,7 +2283,7 @@ def build_home():
 """
     return page(
         title=f"{BRAND} | 누수탐지·하수구·방수·배관 수리·신설 전문",
-        description="서울·경기·인천 누수탐지, 하수구 고압세척, 화장실·옥상 방수, 배관 수리 및 배관 신설 전문 바로배관. "
+        description="전국 누수탐지, 하수구 고압세척, 화장실·옥상 방수, 배관 수리 및 배관 신설 전문 바로배관. "
                     "원인 진단부터 시공·마감·A/S까지 한 팀이 책임지고, 작업 전 항목별 견적을 확정합니다.",
         canonical_path="",
         depth=0,
@@ -2081,7 +2380,7 @@ def build_service(svc):
     <a class="photo-btn" href="../index.html?task={quote(svc['name'])}#apply">{CAMERA_SVG}사진으로 견적 문의</a>
     <p class="hero-foot">전화·사진 사전 상담은 무료<br>현장 점검·시공 비용은 작업 전에 안내 · 시공 후 A/S</p>
     <div class="quick-facts" style="margin:16px 0 0">
-      <span>서울 25개 구 · 경기 10개 시 · 인천 5개 구</span>
+      <span>전국 17개 시·도 · 시·군·구 {len(BASIC_REGIONS)}개 지역</span>
       <span>방문 전 담당 기사 안내</span>
       <span>작업 전 견적 확정</span>
     </div>
@@ -2170,7 +2469,7 @@ def build_service(svc):
 
     return page(
         title=f"{svc['name']} 전문 | {svc['tag']} · {BRAND}",
-        description=f"{svc['meta']} 서울·경기·인천 방문, 작업 전 항목별 견적 확정. {BRAND} {svc['name']} 상담.",
+        description=f"{svc['meta']} 전국 방문 접수(서울·경기·인천 우선), 작업 전 항목별 견적 확정. {BRAND} {svc['name']} 상담.",
         canonical_path=f"services/{svc['slug']}.html",
         depth=1,
         body=body,
@@ -2197,14 +2496,25 @@ def build_service(svc):
 # ══════════════════════════════════════════════════════════════
 # 3) 지역×증상 페이지 (40 × 5 = 200)
 # ══════════════════════════════════════════════════════════════
+def avail_line(region) -> str:
+    """방문 가능 안내 — 기존 40개 지역 문구는 그대로, 그 밖의 지역은 일정·출장비를 접수 후 안내로 적습니다."""
+    if region["core"]:
+        text = f"{region['name']} 방문 상담 가능 · 당일 방문 여부는 전화로 바로 확인"
+    else:
+        text = f"{region['name']} 방문 상담 접수 · 방문 일정과 출장비는 접수 후 안내"
+    return f'<p class="avail"><span class="avail-dot"></span>{e(text)}</p>'
+
+
 def nearby_regions(region, n=4):
-    """가까운 지역 — 동 단위 페이지(확장)에서는 같은 상위 지역을 먼저 보여 줍니다."""
-    parent = region.get("parent")
-    if parent:
-        sibs = [r for r in REGIONS if r.get("parent") == parent and r["slug"] != region["slug"]]
-        if len(sibs) >= 2:
-            return sibs[:n]
-    same = [r for r in REGIONS if r["sido"] == region["sido"]]
+    """같은 시·도의 다른 기초지자체 — 목록 순서대로 돌려 보여 줍니다.
+
+    시·도 단위 안내 페이지는 기초지자체 목록에서 뺀 뒤 돌립니다(시·도 페이지끼리 서로 연결하지 않도록).
+    """
+    same = [r for r in BASIC_REGIONS if r["sido"] == region["sido"]]
+    if not same:
+        return []
+    if region["level"] == "sido" or region not in same:
+        return same[:n]
     idx = same.index(region)
     order = same[idx + 1:] + same[:idx]
     return order[:n]
@@ -2240,6 +2550,28 @@ def water_accordion(region, short: str) -> str:
     <div class="notice">
       <strong>감면은 자동이 아닙니다.</strong> 수도계량기 별침으로 누수를 확인하고 → 관할 수도사업소에 신고 → 수리 후 영수증과 전·후 사진을 갖춰 기한 안에 감면을 신청합니다.
       감면 대상과 금액은 수도사업소 심사로 정해지며, 이 부분은 업체(시공사)가 대신 결정할 수 없습니다.
+    </div>
+  </div>
+</details>'''
+
+
+def water_guide(region, short: str) -> str:
+    """수도 요금·누수 감면 참고 정보
+
+    확인된 관할 수도사업소 자료가 있으면 표로, 없으면 번호·감면율을 싣지 않은
+    공통 확인 방법만 넣습니다(9번 원칙).
+    """
+    html = water_accordion(region, short)
+    if html:
+        return html
+    return f'''<details class="acc" id="public-guide">
+  <summary>수도 요금·누수 감면 확인 방법<span class="acc-hint">공통 안내</span></summary>
+  <div class="acc-body">
+    <p class="acc-lead">수도 요금과 누수 신고·감면은 {e(short)}를 관할하는 지자체 수도사업소(상수도 부서) 업무입니다.
+      담당 부서·전화·감면 기준은 해당 지자체 홈페이지에서 확인할 수 있습니다. 확인되지 않은 번호와 감면 비율은 이 페이지에 싣지 않았습니다.</p>
+    <div class="notice">
+      <strong>감면은 자동이 아닙니다.</strong> 수도계량기 별침으로 누수를 확인하고 → 관할 수도사업소에 신고 → 수리 후 영수증과 전·후 사진을 갖춰 기한 안에 감면을 신청합니다.
+      대상·비율·기한은 지자체마다 다르고, 감면 여부는 수도사업소 심사로 정해집니다. 이 부분은 업체(시공사)가 대신 결정할 수 없습니다.
     </div>
   </div>
 </details>'''
@@ -2372,10 +2704,13 @@ def build_area(region, svc):
         f'<li><a href="{region["slug"]}-{other["slug"]}.html"><span>{e(other["chip"])}</span><span>→</span></a></li>'
         for other in SERVICES if other["slug"] != task_slug
     )
+    near_title = "가까운 지역" if region["core"] else "같은 시·도 다른 지역"
     near = "".join(
         f'<li><a href="{r["slug"]}-{task_slug}.html"><span>{e(r["name"])} {e(svc["chip"])}</span><span>→</span></a></li>'
         for r in nearby_regions(region)
     )
+    near_block = (f'<div class="related-card">\n        <h3>{near_title} {e(svc["chip"])}</h3>\n'
+                  f'        <ul>{near}</ul>\n      </div>' if near else "")
 
     crumbs = crumbs_html(
         [("홈", "index.html"), ("지역별 안내", "area/index.html"), (f"{name} {svc['name']}", None)],
@@ -2389,7 +2724,7 @@ def build_area(region, svc):
           <tr><th>접수</th><td><a href="#apply">증상 사진과 연락처 남기기</a></td></tr>
         </tbody></table></div>'''
 
-    water_html = water_accordion(region, short)
+    water_html = water_guide(region, short)
 
     call = phone_link()
     hero_call = (
@@ -2410,7 +2745,7 @@ def build_area(region, svc):
         <h1>{e(name)} {e(svc['name'])}<br><span class="h1-sub">{e(svc['plain'])}</span></h1>
         <p class="hero-line">{e(svc['hero_short'])}</p>
         {hero_call}
-        <p class="avail"><span class="avail-dot"></span>{e(name)} 방문 상담 가능 · 당일 방문 여부는 전화로 바로 확인</p>
+        {avail_line(region)}
         {svc_chips(region, svc)}
       </div>
       <div class="hero-photos">
@@ -2501,10 +2836,7 @@ def build_area(region, svc):
         <h3>{e(short)} 다른 설비 서비스</h3>
         <ul>{same_region}</ul>
       </div>
-      <div class="related-card">
-        <h3>가까운 지역 {e(svc['chip'])}</h3>
-        <ul>{near}</ul>
-      </div>
+      {near_block}
     </div>
     <p style="margin-top:14px"><a class="btn btn-line btn-sm" href="{hub_href}">{e(short)} 배관 안내 전체 보기 →</a>
       <a class="btn btn-line btn-sm" href="../area/index.html" style="margin-left:8px">지역별 안내 전체 목록</a></p>
@@ -2566,10 +2898,34 @@ def build_region_hub(region):
             f'<span class="hub-more">{e(s["chip"])} 안내 →</span></span></a>'
         )
 
+    near_title = "가까운 지역" if region["core"] else "같은 시·도 다른 지역"
     near = "".join(
         f'<li><a href="../{r["slug"]}/index.html"><span>{e(r["name"])}</span><span>→</span></a></li>'
         for r in nearby_regions(region, n=6)
     )
+    near_block = (f'<div class="related-card">\n        <h3>{near_title}</h3>\n'
+                  f'        <ul>{near}</ul>\n      </div>' if near else "")
+
+    # 시·도 단위 안내 페이지에는 그 시·도의 시·군·구 목록을 붙입니다.
+    children = ([r for r in BASIC_REGIONS if r["sido"] == region["sido"]]
+                if region["level"] == "sido" else [])
+    child_html = ""
+    if children:
+        child_links = "".join(
+            f'<a class="area-link" href="../{r["slug"]}/index.html">{e(r["short"])}</a>' for r in children
+        )
+        child_html = f'''
+<section class="section tight" id="districts">
+  <div class="wrap">
+    <h2 class="sec-title">{e(SIDO_META[region["sido"]]["full"])} 지역별 안내</h2>
+    <p class="sec-sub">시·군·구를 고르면 그 지역의 설비 5종을 모은 안내로 이동합니다. (총 {len(children)}개 지역)</p>
+    <div class="area-strip">{child_links}</div>
+  </div>
+</section>'''
+
+    sido_region = SIDO_REGION.get(region["sido"]) if region["level"] != "sido" else None
+    up_link = (f'<li><a href="../{sido_region["slug"]}/index.html"><span>{e(sido_region["name"])} 전체 안내</span>'
+               "<span>→</span></a></li>") if (sido_region and not region["core"]) else ""
 
     crumbs = ('<div class="wrap"><nav class="crumbs" aria-label="현재 위치">'
               f'<a href="../../index.html">홈</a><span class="sep">›</span>'
@@ -2593,7 +2949,7 @@ def build_region_hub(region):
     <h1>{e(name)} 배관·누수 안내<br><span class="h1-sub">설비 5종을 한 페이지에서</span></h1>
     <p class="hero-line">누수탐지 · 하수구 막힘 · 방수공사 · 배관 수리 · 배관 신설. 필요한 설비를 고르면 {e(short)} 기준 상세 안내로 이동합니다.</p>
     {hero_call}
-    <p class="avail"><span class="avail-dot"></span>{e(name)} 방문 상담 가능 · 당일 방문 여부는 전화로 바로 확인</p>
+    {avail_line(region)}
     <nav class="svc-chips" aria-label="{e(name)} 설비 서비스 바로가기">
       <span class="chips-cap">{e(short)} 설비 서비스</span>
       {"".join(f'<a class="chip" href="../{region["slug"]}-{s["slug"]}.html">{e(s["chip"])}</a>' for s in SERVICES)}
@@ -2607,7 +2963,7 @@ def build_region_hub(region):
     <p class="sec-sub">증상이 정해져 있다면 해당 페이지로 바로 가세요. 각 페이지에 증상 확인 목록, 진행 순서, 견적 기준, 실제 시공 사례가 정리되어 있습니다.</p>
     <div class="hub-grid">{"".join(cards)}</div>
   </div>
-</section>
+</section>{child_html}
 
 <section class="section soft" id="info">
   <div class="wrap">
@@ -2615,7 +2971,7 @@ def build_region_hub(region):
     <p class="sec-sub">방문 안내와 관할 수도사업소 정보는 필요할 때 펼쳐 보세요.</p>
     <div class="acc-list">
       {accordion("방문·상담 안내", f'<div class="table-card"><table><tbody><tr><th>방문 지역</th><td>{e(name)} 일대 (동 단위까지 확인 후 방문 시간 안내)</td></tr><tr><th>상담 시간</th><td>평일·주말 접수 가능, 방문 시간은 접수 후 조율</td></tr><tr><th>작업 원칙</th><td>원인 확인 → 작업 범위·견적 확정 → 시공 → 테스트</td></tr></tbody></table></div>', hint=f"{short} 기준")}
-      {water_accordion(region, short)}
+      {water_guide(region, short)}
       {accordion(f"{short} 배관 환경", env_body, hint="참고")}
     </div>
   </div>
@@ -2632,14 +2988,11 @@ def build_region_hub(region):
 <section class="section tight">
   <div class="wrap">
     <div class="related">
-      <div class="related-card">
-        <h3>가까운 지역</h3>
-        <ul>{near}</ul>
-      </div>
+      {near_block}
       <div class="related-card">
         <h3>다른 지역 찾기</h3>
-        <ul>
-          <li><a href="../index.html"><span>지역별 안내 전체 목록 (서울·경기·인천 40개 지역)</span><span>→</span></a></li>
+        <ul>{up_link}
+          <li><a href="../index.html"><span>지역별 안내 전체 목록 (전국 {len(REGIONS)}개 지역)</span><span>→</span></a></li>
           <li><a href="../../index.html#areas"><span>홈에서 지역 찾기</span><span>→</span></a></li>
           <li><a href="../../index.html#apply"><span>지역 상관없이 사진으로 문의</span><span>→</span></a></li>
         </ul>
@@ -2696,66 +3049,80 @@ def build_area_hub():
         f'<span class="call-big-label">전화 상담 바로 연결</span>'
         f'<span class="call-big-num">{e(PHONE)}</span></a>'
     ) if call else ""
+
+    sido_order = sorted(SIDO_META, key=lambda k: SIDO_META[k]["order"])
+    basic_total = len(BASIC_REGIONS)
+
+    # 시·도 바로가기 — 모바일에서 17개 시·도로 바로 이동
+    jump_nav = ('<nav class="sido-jump" aria-label="시·도 바로가기">'
+                + "".join(f'<a href="#{SIDO_SLUG[s]}">{e(s)}</a>' for s in sido_order)
+                + "</nav>")
+
     groups = []
-    for sido in sorted(SIDO_META, key=lambda k: SIDO_META[k]["order"]):
+    for sido in sido_order:
+        sido_region = SIDO_REGION.get(sido)
+        basics = [x for x in BASIC_REGIONS if x["sido"] == sido]
         cards = []
-        for r in [x for x in REGIONS if x["sido"] == sido]:
+        for r in ([sido_region] if sido_region else []) + basics:
             links = "".join(
                 f'<li><a href="{r["slug"]}-{s["slug"]}.html">{e(s["chip"])}</a></li>' for s in SERVICES
             )
             cards.append(
                 f'<div class="area-card">'
                 f'<h4><a href="{r["slug"]}/index.html">{e(r["name"])} <span class="area-card-go">지역 종합 →</span></a></h4>'
-                f'<p class="area-card-note">설비를 고르면 그 설비의 상세 안내로 이동합니다.</p>'
                 f'<ul>{links}</ul></div>'
             )
+        count = len(basics)
+        count_txt = f"{count}개 시·군·구" if count else "시·도 단위 안내"
         groups.append(
-            f'<section class="section tight">'
+            f'<section class="section tight" id="{SIDO_SLUG[sido]}">'
             f'<h2 class="sec-title">{e(SIDO_META[sido]["full"])} <span style="font-size:14px;color:var(--ink-muted);font-weight:600">'
-            f'{len([x for x in REGIONS if x["sido"] == sido])}개 지역</span></h2>'
+            f'{count_txt}</span></h2>'
             f'<div class="area-cards">{"".join(cards)}</div></section>'
         )
 
     crumbs = crumbs_html([("홈", "index.html"), ("지역별 안내", None)], root)
+    pub_regions = [r for s in sido_order for r in REGIONS if r["sido"] == s and water_info(r)]
     pub_rows = "".join(
-        f'<tr><td><a href="{r["slug"]}-nusu.html">{e(r["name"])}</a></td>'
+        f'<tr><td><a href="{r["slug"]}/index.html">{e(r["name"])}</a></td>'
         f'<td>{e(water_info(r)["office"])}</td>'
         f'<td><a href="{tel_href(water_info(r)["phone"])}">{e(water_info(r)["phone"])}</a></td></tr>'
-        for r in REGIONS
+        for r in pub_regions
     )
     pub_table = f'''<section class="section tight">
   <div class="wrap">
-    <h2 class="sec-title">지역별 관할 수도사업소·대표 전화</h2>
-    <p class="sec-sub">수도 요금과 누수 신고는 지자체 수도사업소 업무입니다. 40개 지역 기준으로 공식 안내를 정리했습니다(확인일 {DATA_CHECKED}).
+    <h2 class="sec-title">관할 수도사업소·대표 전화 (확인된 {len(pub_regions)}개 지역)</h2>
+    <p class="sec-sub">수도 요금과 누수 신고는 지자체 수도사업소 업무입니다. 공식 안내로 확인된 지역만 표로 실었습니다(확인일 {DATA_CHECKED}).
+      확인되지 않은 지역은 번호를 지어내지 않고, 각 지역 페이지에 확인 방법만 안내합니다.
       지역 이름을 누르면 그 지역 종합 안내로 이동합니다.</p>
     <div class="table-card"><table>
       <thead><tr><th>지역</th><th>관할 수도사업소</th><th>대표 전화</th></tr></thead>
       <tbody>{pub_rows}</tbody>
     </table></div>
   </div>
-</section>
-'''
+</section>'''
     body = f"""{crumbs}
 <section class="area-hero">
   <div class="wrap">
     <p class="pin">지역별 안내</p>
     <h1>우리 동네 배관,<br>지역 기준으로 안내합니다</h1>
-    <p>서울 25개 자치구 · 경기 10개 시 · 인천 5개 구, 총 40개 지역입니다.
-    지역 이름을 누르면 그 지역의 설비 5종을 모은 <b>지역 종합 안내</b>로, 아래 설비 이름을 누르면 <b>설비별 상세 안내</b>로 이동합니다.</p>
+    <p>전국 17개 시·도와 시·군·구 {basic_total}개 지역을 같은 기준으로 정리했습니다.
+    지역 이름을 누르면 그 지역의 설비 5종을 모은 <b>지역 종합 안내</b>로, 설비 이름을 누르면 <b>설비별 상세 안내</b>로 이동합니다.</p>
     {hub_call}
     <a class="photo-btn" href="../index.html#apply">{CAMERA_SVG}사진으로 견적 문의</a>
     <p class="hero-foot">전화·사진 사전 상담은 무료<br>현장 점검·시공 비용은 작업 전에 안내</p>
   </div>
 </section>
 <div class="wrap">
+{jump_nav}
 {''.join(groups)}
 {pub_table}
 </div>
 """
     return page(
-        title=f"지역별 배관 안내 — 서울·경기·인천 40개 지역 | {BRAND}",
-        description="서울 25개 자치구, 경기 10개 시, 인천 5개 구의 누수탐지·하수구·방수·배관 수리·배관 신설 지역별 안내. "
-                    "지역을 선택하면 증상별 페이지로 이동합니다.",
+        title=f"지역별 배관 안내 — 전국 17개 시·도 · {basic_total}개 지역 | {BRAND}",
+        description=f"전국 17개 시·도, 시·군·구 {basic_total}개 지역의 누수탐지·하수구·방수·배관 수리·배관 신설 안내. "
+                    "시·도별로 지역을 찾아 설비별 상세 페이지로 이동합니다.",
         canonical_path="area/index.html",
         depth=1,
         body=body,
@@ -2979,6 +3346,9 @@ def verify(out_root: Path) -> int:
         problems.append(f"지역 페이지 수 불일치: {len(area_files)} != {len(REGIONS)*len(SERVICES)}")
     if len(area_hubs) != len(REGIONS):
         problems.append(f"지역 종합 페이지 수 불일치: {len(area_hubs)} != {len(REGIONS)}")
+    sido_missing = [s for s, sl in SIDO_SLUG.items() if f"area/{sl}/index.html" not in area_hubs]
+    if sido_missing:
+        problems.append(f"시·도 안내 페이지 누락: {sido_missing}")
     if len(service_files) != len(SERVICES):
         problems.append(f"분야 페이지 수 불일치: {len(service_files)}")
 
@@ -3005,6 +3375,14 @@ def verify(out_root: Path) -> int:
     descriptions = {}
     og_missing = []
     area_no_public = []
+    area_no_guide = []
+    # 관할 수도사업소·누수 감면 자료가 확인된 지역만 표(pub-tel)를 요구합니다.
+    public_needed = set()
+    for r in REGIONS:
+        if water_info(r):
+            public_needed.add(f"area/{r['slug']}/index.html")
+            for s in SERVICES:
+                public_needed.add(f"area/{r['slug']}-{s['slug']}.html")
     og_ok = 0
     for rel_path in html_files:
         text = (out_root / rel_path).read_text(encoding="utf-8")
@@ -3021,10 +3399,13 @@ def verify(out_root: Path) -> int:
                 og_local = out_root / og_path[len(BASE_URL) + 1:]
                 if not og_local.exists():
                     problems.append(f"og:image 파일 없음 {rel_path}: {og_path}")
-        # 지역 페이지 공공데이터(수도사업소·누수 감면) 확인 — 상세·지역 종합 모두
-        if rel_path in area_all:
+        # 지역 페이지 공공데이터 확인 — 확인된 지역은 표, 나머지는 공통 안내만
+        if rel_path in public_needed:
             if 'id="public-data"' not in text or "pub-tel" not in text or "관할 수도사업소" not in text:
                 area_no_public.append(rel_path)
+        elif rel_path in area_all:
+            if 'id="public-guide"' not in text:
+                area_no_guide.append(rel_path)
         for href in href_re.findall(text):
             href = href.split("?")[0]
             if href.startswith(("http", "//", "mailto:", "tel:", "data:", "javascript:")):
@@ -3056,11 +3437,14 @@ def verify(out_root: Path) -> int:
     print(f"[JSON-LD] 블록 {jsonld_count}개 파싱 확인")
     print(f"[시공 사례] og:image {og_ok}개 페이지 · "
           f"사진 파일 {len(list((out_root / 'assets' / 'cases').glob('*.jpg'))) if (out_root / 'assets' / 'cases').exists() else 0}장")
-    print(f"[공공데이터] 지역 페이지 {len(area_files)-len(area_no_public)}/{len(area_files)}개에 수도사업소·누수 감면 안내")
+    print(f"[공공데이터] 수도사업소·누수 감면 표 {len(public_needed)-len(area_no_public)}/{len(public_needed)}개 페이지 · "
+          f"공통 확인 안내만 넣은 지역 페이지 {len(area_all)-len(public_needed)-len(area_no_guide)}")
     if og_missing:
         problems.append(f"og:image 누락 {len(og_missing)}건 (예: {og_missing[:3]})")
     if area_no_public:
         problems.append(f"공공데이터 누락 {len(area_no_public)}건 (예: {area_no_public[:3]})")
+    if area_no_guide:
+        problems.append(f"수도 안내 누락 {len(area_no_guide)}건 (예: {area_no_guide[:3]})")
     if missing:
         problems.append(f"깨진 내부 링크 {len(missing)}건: " + ", ".join(sorted(missing)[:6]))
 
@@ -3105,6 +3489,15 @@ def verify(out_root: Path) -> int:
         ]:
             if needle not in text:
                 problems.append(f"{rel_path}: {label} 누락")
+
+    # 지역 허브 — 17개 시·도 바로가기 앵커와 시·도 이름 확인
+    hub_text = (out_root / "area/index.html").read_text(encoding="utf-8")
+    for sido, sl in SIDO_SLUG.items():
+        if f'id="{sl}"' not in hub_text:
+            problems.append(f"지역 허브에 {sido} 바로가기 앵커가 없습니다")
+        if SIDO_META[sido]["full"] not in hub_text:
+            problems.append(f"지역 허브에 {SIDO_META[sido]['full']} 표시가 없습니다")
+    print(f"[지역 허브] 시·도 {len(SIDO_SLUG)}개 · 기초지자체 {len(BASIC_REGIONS)}개 · 지역 {len(REGIONS)}개")
 
     print(f"[robots.txt] {len((out_root / 'robots.txt').read_text(encoding='utf-8').splitlines())}줄")
     print(f"[파일 크기] {(sum(p.stat().st_size for p in out_root.rglob('*') if p.is_file())/1024/1024):.2f} MB")

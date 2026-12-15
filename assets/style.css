@@ -329,6 +329,10 @@ details.acc>summary::after{margin-left:10px}
 .area-card-go{font-size:12.5px;font-weight:800;color:var(--blue);background:var(--blue-soft);
   border-radius:999px;padding:2px 8px;vertical-align:middle}
 .area-card-note{font-size:14.5px;color:var(--ink-muted);margin:0 0 10px;line-height:1.5}
+.sido-jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+.sido-jump a{display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);font-size:15.5px;font-weight:800;color:var(--navy)}
+.sido-jump a:hover{border-color:var(--blue);color:var(--blue);text-decoration:none}
 
 /* ── 지역 페이지 상단 ──────────────────── */
 .area-hero{background:linear-gradient(165deg,#123556 0%,#123556 62%,#1b4f7d 100%);color:#fff;padding:16px 0 24px}
