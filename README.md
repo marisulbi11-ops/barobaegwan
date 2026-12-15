@@ -1,4 +1,17 @@
-# 바로배관 정적 사이트
+# 바로배관
+
+**서울·경기·인천 누수탐지 · 하수구 고압세척 · 방수 · 배관 수리 · 배관 신설** 현장 서비스 사이트입니다.
+
+- 사이트: <https://barobaegwan.com>
+- 상담: 010-9802-7755 (전화·사진 사전 상담 무료 / 현장 점검·시공 비용은 작업 전 안내)
+- 지역별 안내: <https://barobaegwan.com/area/>
+- 업종별 상세: [누수탐지](https://barobaegwan.com/services/nusu.html) · [하수구·고압세척](https://barobaegwan.com/services/hasugu.html) · [방수공사](https://barobaegwan.com/services/bangsu.html) · [배관 수리](https://barobaegwan.com/services/suri.html) · [배관 신설](https://barobaegwan.com/services/sinseol.html)
+
+지역 공공데이터(관할 수도사업소·누수 요금 감면 기준)를 함께 정리한 정적 사이트이며, 이 저장소의 `build.py` 하나로 전체 HTML·sitemap·robots를 다시 만들 수 있습니다.
+
+---
+
+## 사이트 구성
 
 전국 17개 시·도 + 시·군·구 229개 지역 × 5개 업종 = **지역×설비 상세 페이지 1,230개**와 지역 종합 246개를 포함한 배포용 정적 사이트입니다.
 `build.py` 하나로 전체 HTML·sitemap·robots를 다시 만들 수 있습니다.
