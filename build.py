@@ -1612,20 +1612,39 @@ MAIN_JS = r"""
     } catch (e) { return location.href; }
   }
 
+  // ── 이벤트 구분 ──
+  // contact_attempt: 전화 걸기·문자 앱 열기·접수 내용 복사처럼 "연락을 시도"한 행동.
+  //   실제 문의 접수·유효 문의·견적·계약·수금이 아니므로 GA4 주요 이벤트로 쓰지 않습니다.
+  // generate_lead: 서버 접수 endpoint가 접수를 확인(HTTP 2xx)한 경우에만 전송.
+  //   문자 앱이 열리기만 한 경우에는 전송하지 않습니다.
+  var attemptSeen = {};
+  function trackContactAttempt(channel, extra) {
+    var key = channel + '|' + location.pathname;
+    if (attemptSeen[key]) return;
+    attemptSeen[key] = 1;
+    var p = withUtm({
+      brand: 'barobaegwan', customer_type: 'new', lead_stage: 'contact_attempt',
+      contact_channel: channel, page: location.pathname
+    });
+    if (extra) for (var k in extra) p[k] = extra[k];
+    track('contact_attempt', p);
+  }
+
   var leadSent = false;
   function trackLead(area, task, method) {
     if (leadSent) return;
     leadSent = true;
     track('generate_lead', withUtm({
-      currency: 'KRW', value: 0, lead_source: 'website_form',
+      currency: 'KRW', value: 0, lead_source: 'website_form', lead_stage: 'inquiry_received',
+      brand: 'barobaegwan', customer_type: 'new',
       form_id: 'reqForm', area: area || '', task: task || '', send_method: method
     }));
   }
 
-  // 전화 걸기 버튼 클릭 추적
+  // 전화 걸기 버튼 클릭 추적 (연락 시도 — 통화 연결·문의 완료 아님)
   document.addEventListener('click', function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="tel:"]') : null;
-    if (a) track('phone_click', withUtm({ page: location.pathname, link_text: (a.textContent || '').trim().slice(0, 40) }));
+    if (a) trackContactAttempt('phone_tel', { link_text: (a.textContent || '').trim().slice(0, 40) });
   }, true);
 
   // 사진 상담(#apply) 버튼 클릭 추적
@@ -1716,7 +1735,7 @@ MAIN_JS = r"""
           result.classList.add('show');
         }
       }).catch(function () {
-        trackLead(area, task, 'sms');
+        trackContactAttempt('sms_app_open', { area: area, task: task });
         if (result) {
           result.textContent = '전송이 지연되고 있습니다. 아래 내용을 복사해 문자로 보내주시면 바로 확인합니다.\n\n' + lastText;
           result.classList.add('show');
@@ -1726,7 +1745,7 @@ MAIN_JS = r"""
       return;
     }
 
-    trackLead(area, task, 'sms');
+    trackContactAttempt('sms_app_open', { area: area, task: task });
     if (result) {
       result.textContent = '문자 앱이 열리면 그대로 보내주세요. 열리지 않으면 아래 [접수 내용 복사] 후 010-9802-7755로 보내주시면 됩니다.\n\n' + lastText;
       result.classList.add('show');
@@ -1739,6 +1758,7 @@ MAIN_JS = r"""
   if (smsBtn) {
     smsBtn.addEventListener('click', function () {
       if (!lastText) { form.requestSubmit ? form.requestSubmit() : form.submit(); return; }
+      trackContactAttempt('sms_app_open', { area: (fArea && fArea.value || '').trim(), task: (fType && fType.value || '').trim() });
       sendText();
     });
   }
@@ -1750,7 +1770,7 @@ MAIN_JS = r"""
       function done() {
         copyBtn.textContent = '복사되었습니다 ✓';
         setTimeout(function () { copyBtn.textContent = '접수 내용 복사'; }, 2200);
-        track('copy_click', withUtm({ page: location.pathname }));
+        trackContactAttempt('copy_text');
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text, done); });
